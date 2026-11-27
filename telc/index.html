@@ -1,0 +1,157 @@
+<!-- Yangi yil kayfiyatidagi xush kelibsiz bloki -->
+<div style="background: linear-gradient(135deg, #ff4e50, #f9d423); padding: 25px; text-align: center; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.3); margin: 20px; font-family: 'Arial', sans-serif;">
+    <h1 style="color: #ffffff; font-size: 26px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); margin: 0;">
+        🎄 Xush kelibsiz, Eng kuchli  platformaga! ❄️
+    </h1>
+    <p style="color: #fffaf0; font-size: 16px; margin-top: 10px; font-weight: bold;">
+        ✨ Yangi yil muborak bo'lsin! Omad va muvaffaqiyat tilaymiz! 🎅
+    </p>
+</div>
+<!-- Sayt burchaklari va sarlavhalari uchun Yangi yil bezaklari va stili -->
+<style>
+/* Burchaklardagi Yangi yil bezaklari /
+.ny-corner-decor {
+position: fixed;
+top: 10px;
+right: 10px;
+font-size: 24px;
+z-index: 9999;
+pointer-events: none;
+text-shadow: 0 0 5px rgba(255,255,255,0.8);
+}
+.ny-bottom-decor {
+position: fixed;
+bottom: 10px;
+left: 10px;
+font-size: 24px;
+z-index: 9999;
+pointer-events: none;
+}
+/ Sarlavha va matnlar atrofi uchun archa shoxlari va o'yinchoqlar */
+h1::before, h2::before {
+content: "🎄 ";
+}
+h1::after, h2::after {
+content: " 🎁";
+}
+</style>
+<!-- Burchaklardagi Qorbobo, chana va archa elementlari -->
+<div class="ny-corner-decor">🎅 🛷 ❄️</div>
+<div class="ny-bottom-decor">🌲 ⛄ 🧸 ✨</div>
+
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>telc B2</title><meta name="robots" content="noindex">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>body{margin:0;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f4f6fb;color:#1b2333;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
+.box{max-width:340px;padding:24px}.sp{width:36px;height:36px;border:4px solid #d7def0;border-top-color:#3b6ef5;border-radius:50%;animation:r 1s linear infinite;margin:0 auto 16px}@keyframes r{to{transform:rotate(360deg)}}
+a.b{display:inline-block;margin-top:14px;background:#3b6ef5;color:#fff;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:600}</style></head>
+<body><div class="box" id="m"><div class="sp"></div>Tekshirilmoqda…</div>
+<script>
+(async function(){
+  const FN="https://yhljeyxcporqienvdjax.supabase.co/functions/v1/platforma";
+  const m=document.getElementById("m");
+  const show=(h)=>{m.innerHTML=h};
+  const W=window.Telegram&&Telegram.WebApp; const init=W?W.initData:"";
+  try{W&&W.ready();W&&W.expand();}catch(e){}
+  try{if(W&&/^(tdesktop|macos|weba|webk|web|unigram)$/.test(W.platform)&&W.isVersionAtLeast&&W.isVersionAtLeast("8.0")&&!W.isFullscreen)W.requestFullscreen();}catch(e){}
+  const fam=""; // 28.11.2026: #k= shaxsiy havolalar (begona server) o'chirildi
+  const DV="https://yhljeyxcporqienvdjax.supabase.co/functions/v1/qurilma";
+  async function getDev(W){
+    var K="telc_dev",a="",b="",DS=null,ok=function(s){return /^[a-f0-9]{32}$/.test(s)};
+    try{a=localStorage.getItem(K)||""}catch(e){}
+    try{if(W&&W.isVersionAtLeast&&W.isVersionAtLeast("9.0")&&W.DeviceStorage)DS=W.DeviceStorage}catch(e){}
+    if(DS)b=await new Promise(function(res){var t=setTimeout(function(){res("")},1500);try{DS.getItem(K,function(e,v){clearTimeout(t);res(e?"":(v||""))})}catch(e){clearTimeout(t);res("")}});
+    var d=ok(b)?b:ok(a)?a:"";
+    if(!d){var u=new Uint8Array(16);crypto.getRandomValues(u);d=[].map.call(u,function(x){return("0"+x.toString(16)).slice(-2)}).join("")}
+    try{localStorage.setItem(K,d)}catch(e){}
+    if(DS&&b!==d){try{DS.setItem(K,d,function(){})}catch(e){}}
+    return d;
+  }
+  // Qurilma qulfi: bitta akkaunt = bitta qurilma. Faqat aniq "device" javobida bloklanadi (server ishlamasa — o'tkazib yuboradi).
+  async function devCheck(W,init){
+    try{
+      var c=new AbortController(),t=setTimeout(function(){c.abort()},7000);
+      var j=await (await fetch(DV+"/check",{method:"POST",headers:{"content-type":"application/json"},signal:c.signal,body:JSON.stringify({initData:init,dev:await getDev(W),plat:W?W.platform:"web"})})).json();
+      clearTimeout(t);return j;
+    }catch(e){return null}
+  }
+  function devMsg(j){if(j&&j.wait)return "Ikkinchi telefoningizga o‘tish so‘rovi qabul qilindi.<br><br><b>"+(+j.wait)+" daqiqadan</b> keyin botni shu telefonda qayta oching. O‘shanda boshqa telefoningizdagi bot avtomatik yopiladi.";return "Bitta akkaunt faqat bitta qurilmada ishlaydi. Bu akkaunt boshqa qurilmaga biriktirilgan.<br><br>Qurilmangizni almashtirgan bo'lsangiz, ustozingizga yozing: <b>@Timur_Rakhmonov</b><br><small>ID: "+String(j.uid||"").replace(/[^\d-]/g,"")+"</small>"}
+  let DJ=null;
+  // 2 telefon tartibidagi o'quvchi (server /check javobida multi:true): ochiq sahifa har 30 soniyada tekshiradi,
+  // akkaunt boshqa telefonga o'tkazilgan bo'lsa shu telefonda bot yopiladi. Boshqa o'quvchilarda bu kod ishlamaydi.
+  function hbScript(dev){
+    var B=JSON.stringify({u:DV+"/alive",b:JSON.stringify({initData:init,dev:dev})}).replace(/</g,"\\u003c");
+    return "<script>(function(){var B="+B+";var t=setInterval(function(){fetch(B.u,{method:'POST',headers:{'content-type':'application/json'},body:B.b}).then(function(r){return r.json()}).then(function(j){if(j&&j.err==='kick'){clearInterval(t);document.body.innerHTML='<div style=\"font:600 17px system-ui,sans-serif;text-align:center;padding:48px 20px;line-height:1.5\">📱 Akkauntingiz boshqa telefonga o‘tkazildi.<br><br>Bu telefonda bot yopildi.</div>'}}).catch(function(){})},30000)})();<\/script>";
+  }
+  // Rad etilgan urinishlar jurnali (17.11.2026): hisobot/attempt — ustoz ro'yxatni so'raganda ko'rinadi
+  const ATT=(reason)=>{try{if(init)fetch("https://yhljeyxcporqienvdjax.supabase.co/functions/v1/hisobot/attempt",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({initData:init,bot:"platforma",reason:reason,plat:W?W.platform:"web"}),keepalive:true}).catch(()=>{})}catch(e){}};
+  if(!fam&&init){const dj=await devCheck(W,init); if(dj&&dj.err==="maint"){ATT("blocked");return show("🛠 Texnik ishlar ketayotgani sababli vaqtinchalik kirib bo‘lmaydi.");} if(dj&&dj.err==="device"){ATT("device");return show("📱 "+devMsg(dj));} DJ=dj;}
+  let r;
+  // 28.11.2026: platforma endi o'z loyihamizdagi platforma funksiyasidan ochiladi (eski tg serveri faqat #k= shaxsiy havolalar uchun)
+  const OQ0="https://yhljeyxcporqienvdjax.supabase.co/functions/v1/platforma";
+  try{ r=await (await fetch((fam?FN:OQ0)+"/open",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(fam?{fam}:{initData:init,plat:W?W.platform:"web"})})).json(); }
+  catch(e){ return show("⚠️ Internet aloqasini tekshiring va qayta oching."); }
+  if(r.err==="notg") return show("🔒 Bu sayt faqat Telegram bot orqali ochiladi."+(r.bot?`<br><a class="b" href="https://t.me/${r.bot}">@${r.bot} ni ochish</a>`:""));
+  // Guruhsiz ruxsat (16.11.2026): asosiy server "guruhda emas" desa, ruxsat ro'yxatidagi ID (main_access) uchun zaxira serverdan ochiladi
+  let FN2=fam?FN:OQ0;
+  if(r.err==="notmember"&&init&&fam){try{const OQ="https://yhljeyxcporqienvdjax.supabase.co/functions/v1/ochiq";const r2=await (await fetch(OQ+"/open",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({initData:init})})).json();if(r2&&r2.ok){r=r2;FN2=OQ}}catch(e){}}
+  if(r.err==="notmember"){ATT("notmember");} if(r.err==="blocked"){ATT("blocked");}
+  if(r.err==="notmember") return show("🔒 Siz o'quvchilar guruhi a'zosi emassiz.<br><br>Ustozingizga murojaat qiling.");
+  if(r.err==="blocked") return show("⛔ Kirish cheklangan. Ustozingizga murojaat qiling.");
+  if(r.err==="badlink") return show("🔒 Havola eskirgan yoki noto'g'ri.");
+  if(r.ok&&r.fam){ document.open(); document.write(r.html); document.close(); return; }
+  if(!r.ok) return show("⚠️ Xatolik: "+(r.msg||r.err||"")+"<br>Keyinroq qayta urinib ko'ring.");
+  const C={fn:FN2,uid:r.uid,vid:r.vid,sid:r.sid};
+  const tag=(r.un?"@"+r.un:r.name).replace(/[<>&"]/g,"");
+  const inj=`<div id="__sh"></div><style>body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}#__sh{position:fixed;inset:0;z-index:2147483646;background:#fff;display:none}@media print{body *{display:none!important}}#__lk{position:fixed;inset:0;z-index:2147483647;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font:16px sans-serif;padding:24px}</style>
+<script>(function(){var C=${JSON.stringify(C)},T=${JSON.stringify(tag)};
+(function(){
+ var T=window.Telegram,u=(T&&T.WebApp&&T.WebApp.initDataUnsafe&&T.WebApp.initDataUnsafe.user)||{},X0=window.__X||{};
+ var nm=X0.name||[u.first_name,u.last_name].filter(Boolean).join(" ")||u.username||"",id=X0.uid||u.id||"";
+ var el=document.createElement("div");el.id="__wm";
+ el.style.cssText="position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;pointer-events:none;background-repeat:repeat";
+ function esc2(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+ function mk(){var d=new Date(),p=function(n){return("0"+n).slice(-2)},t=p(d.getDate())+"."+p(d.getMonth()+1)+" "+p(d.getHours())+":"+p(d.getMinutes());
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="300" height="190"><g transform="rotate(-28 150 95)" font-family="Arial,sans-serif" font-weight="700" fill="#1e2a44" fill-opacity=".12" text-anchor="middle"><text x="150" y="88" font-size="17">'+esc2(nm)+'</text><text x="150" y="110" font-size="13">ID '+esc2(id)+' · '+t+'</text></g></svg>';
+  el.style.backgroundImage='url("data:image/svg+xml;utf8,'+encodeURIComponent(svg)+'")'}
+ mk();setInterval(mk,30000);(document.body||document.documentElement).appendChild(el);
+})(); var last=Date.now(),dead=false;
+["copy","cut","contextmenu","dragstart"].forEach(function(e){document.addEventListener(e,function(x){if(!(x.target.closest&&x.target.closest("input,textarea")))x.preventDefault()},true)});
+var sh=document.getElementById("__sh");function cov(v){if(sh)sh.style.display=v?"block":"none"}
+function sect(){var g=document.querySelector("#drw .dg.on span"),d=document.querySelector("#drw .dsub.open .ds.on"),h=document.getElementById("h");var t=(g?g.textContent.trim():"")+(d?" · "+d.textContent.trim():"");return (t||(h&&h.textContent)||"").trim().slice(0,60)}
+var A={},seen=new Set();
+function marks(){return [].filter.call(document.querySelectorAll("button.good,button.bad,button.miss"),function(e){return !e.closest("#drw")})}
+function scan(count,k){var els=marks();if(!els.length){seen.clear();return}var cs=new Set();els.forEach(function(e){cs.add(e.parentElement)});
+ cs.forEach(function(c){var sig=[].map.call(c.children,function(x){return x.className+":"+x.textContent}).join("|").slice(0,600);if(seen.has(sig))return;seen.add(sig);if(!count)return;
+ var r=A[k]||(A[k]=[0,0]);if(c.querySelector(".bad,.miss"))r[1]++;else r[0]++;})}
+var msgAt=0;function add(k,o,x){if(!(o+x))return;var r=A[k]||(A[k]=[0,0]);r[0]+=o;r[1]+=x}
+function hit(){var k=sect(),t0=Date.now();scan(false);function f(){scan(sect()===k&&msgAt<t0,k)}setTimeout(f,150);setTimeout(f,700)}
+try{new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType!==1)return;var els=n.matches&&n.matches(".msg.ok,.msg.no")?[n]:[].slice.call(n.querySelectorAll?n.querySelectorAll(".msg.ok,.msg.no"):[]);
+ els.forEach(function(el){if(el.closest("#xv"))return;var t=el.textContent;if(!/To'g'ri|Xato/.test(t)||/tugadi|Bitta ham/.test(t))return;msgAt=Date.now();add(sect(),el.classList.contains("ok")?1:0,el.classList.contains("no")?1:0)})})})}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+try{if(typeof renderXRes==="function"){var _rx=renderXRes;renderXRes=function(){var r=_rx.apply(this,arguments);try{var js=JSON.stringify(EX),h=0;for(var i=0;i<js.length;i++)h=(h*31+js.charCodeAt(i))|0;var L=[];try{L=JSON.parse(localStorage.getItem("telc_exc")||"[]")}catch(e){}
+ if(L.indexOf(h)<0){L.push(h);while(L.length>60)L.shift();try{localStorage.setItem("telc_exc",JSON.stringify(L))}catch(e){}var en=1;try{en=exHist().length||1}catch(e){}EXS.forEach(function(x){var sc=exScore(x[0]);add("Imtihon #"+en+" · "+x[1],sc[0],sc[1]-sc[0])})}}catch(e){}return r}}}catch(e){}
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("button"))hit()},true);
+document.addEventListener("keydown",function(e){if(e.key==="Enter")hit()},true);
+scan(false);
+function lock(t){dead=true;document.body.innerHTML='<div id="__lk">'+t+'</div>';}
+function ping(beacon){if(dead)return;var now=Date.now(),sec=Math.round((now-last)/1000);last=now;if(document.visibilityState!=="visible"&&!beacon)return;
+ var body=JSON.stringify({uid:C.uid,vid:C.vid,sid:C.sid,sec:Math.min(sec,120),sect:sect(),ans:A});A={};
+ if(beacon&&navigator.sendBeacon){navigator.sendBeacon(C.fn+"/ping",new Blob([body],{type:"text/plain"}));return}
+ fetch(C.fn+"/ping",{method:"POST",headers:{"content-type":"text/plain"},body:body,keepalive:true}).then(function(r){return r.json()}).then(function(j){
+  if(j.s==="kick")lock("📱 Bu akkaunt boshqa qurilmada ochildi.<br>Bu yerda sessiya yopildi.");
+  else if(j.s==="blocked")lock("⛔ Kirish cheklangan.");
+  else if(j.s==="notmember")lock("🔒 Siz endi guruh a'zosi emassiz.");}).catch(function(){});}
+setInterval(ping,30000);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){cov(1);ping(true)}else{cov(0);last=Date.now()}});
+})();<\/script>`;
+  let html=r.html; const i=html.lastIndexOf("</body>");
+  // Kalit tuzatish (24.11.2026, audioga ko'ra): Hören Teil 2, bilet 32 (Lisa Eisenberg) — falsch: 46, 50, 52, 54, 55 (oldin 47, 49, 52, 54, 55)
+  html=html.replace(/("p":\s*\["h\/h555\.jpg"\],\s*"n":\s*")79245"/g,'$160245"');
+  html = i>=0 ? html.slice(0,i)+inj+html.slice(i) : html+inj;
+  if(DJ&&DJ.multi) html+=hbScript(await getDev(W));
+  // «👥 Hozir kim shug'ullanyapti» (17.11.2026): telc/live.js
+  if(init) html+="<script>window.__LIVE="+JSON.stringify({mode:"tg",initData:init}).replace(/</g,"\\u003c")+"<\/script><script src=\"live.js?v=1\" charset=\"utf-8\"><\/script>";
+  document.open(); document.write(html); document.close();
+})();
+</script></body></html>

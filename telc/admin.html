@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>telc B2 · Admin</title><meta name="robots" content="noindex">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#1b2333;--mu:#6b7489;--ln:#e3e7f0;--ac:#3b6ef5;--ok:#1f9d55;--bad:#d64545}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--tx)}
+header{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--ln);padding:12px 16px;z-index:2}
+h1{font-size:17px;margin:0 0 8px}.stats{display:flex;gap:8px;flex-wrap:wrap}.st{background:var(--bg);border-radius:10px;padding:6px 10px;font-size:12px;color:var(--mu)}.st b{display:block;font-size:16px;color:var(--tx)}
+.tools{display:flex;gap:8px;margin-top:10px}input,select{flex:1;padding:9px 10px;border:1px solid var(--ln);border-radius:9px;font:inherit;background:#fff;min-width:0}
+main{padding:12px 16px 40px;max-width:900px;margin:0 auto}
+.u{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:11px 13px;margin-bottom:8px;cursor:pointer}
+.u .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.u .n{font-weight:600}.u .s{font-size:12px;color:var(--mu);margin-top:3px}
+.bd{font-size:11px;padding:2px 7px;border-radius:20px;background:var(--bg);color:var(--mu);white-space:nowrap}.bd.on{background:#e3f6ea;color:var(--ok)}.bd.x{background:#fbe5e5;color:var(--bad)}.bd.a{background:#e6edff;color:var(--ac)}
+.det{margin-top:10px;border-top:1px dashed var(--ln);padding-top:10px;cursor:default}
+.det table{width:100%;border-collapse:collapse;font-size:12px}.det td,.det th{padding:4px 6px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{border:1px solid var(--ln);background:#fff;border-radius:8px;padding:7px 10px;font:inherit;cursor:pointer}
+.btns .r{color:var(--bad);border-color:#f0c4c4}.btns .g{color:var(--ok);border-color:#bfe3cc}
+.sec{font-size:12px;color:var(--mu);margin:6px 0}.sec span{display:inline-block;background:var(--bg);border-radius:6px;padding:2px 7px;margin:2px}
+h2{font-size:14px;margin:18px 0 8px;color:var(--mu)}.msg{padding:40px 16px;text-align:center;color:var(--mu)}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;border:1px solid var(--ln);background:#fff;border-radius:9px;padding:8px;font:inherit;cursor:pointer}.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.wk{display:flex;align-items:center;gap:8px;margin:4px 0 12px}.wk select{flex:1}
+.grid{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--ln);border-radius:12px;overflow:hidden;font-size:13px}.grid th,.grid td{padding:8px;border-bottom:1px solid var(--ln);text-align:left}.grid th{background:var(--bg);font-size:12px;color:var(--mu)}.grid td.n{text-align:right;white-space:nowrap}
+.ok{color:var(--ok);font-weight:600}.no{color:var(--bad);font-weight:600}.sub td{font-size:12px;color:var(--mu);background:#fafbfe}.tw{overflow-x:auto;margin-bottom:16px}
+.rk{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:11px 13px;margin-bottom:8px}.rk .t{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.rk .m{font-size:20px;width:34px;text-align:center;flex:none}.rk .nm{flex:1;font-weight:600}.rk .tx{font-size:13px;margin-top:6px;line-height:1.45}.rk .sc{font-size:12px;color:var(--mu);margin-top:4px}
+.mv{font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap}.mv.up{background:#e3f6ea;color:var(--ok)}.mv.dn{background:#fbe5e5;color:var(--bad)}.mv.eq{background:var(--bg);color:var(--mu)}.mv.nw{background:#e6edff;color:var(--ac)}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.tc{background:var(--bg);border-radius:9px;padding:6px 4px;text-align:center}.tc small{display:block;font-size:11px;color:var(--mu)}.tc b{font-size:13px;white-space:nowrap}.tc.z b{color:#c3c9d6;font-weight:400}
+.ea{border-top:1px dashed var(--ln);margin-top:10px;padding-top:8px}.eah{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.rk.g1{border-color:#f5c542;background:#fffbea}.rk.g2{border-color:#c9ced8}.rk.g3{border-color:#e0a46b}
+</style></head><body>
+<header><h1>📊 telc B2 — admin</h1><div class="tabs"><button id="t1" class="on">👥 Foydalanuvchilar</button><button id="t3">🏆 Kunlik reyting</button><button id="t2">📅 Haftalik</button></div><div class="stats" id="stats"></div>
+<div class="tools" id="tools"><input id="q" placeholder="Ism yoki @username…"><select id="sort"><option value="last">Oxirgi kirish</option><option value="time">Ko'p vaqt</option><option value="visits">Ko'p kirish</option><option value="first">Yangi qo'shilgan</option></select></div></header>
+<main id="main"><div class="msg">Yuklanmoqda…</div></main><main id="wmain" hidden></main><main id="dmain" hidden></main>
+<script>
+const FN="https://yhljeyxcporqienvdjax.supabase.co/functions/v1/platforma/admin";
+const W=window.Telegram&&Telegram.WebApp;try{W.ready();W.expand()}catch(e){}
+  try{if(W&&/^(tdesktop|macos|weba|webk|web|unigram)$/.test(W.platform)&&W.isVersionAtLeast&&W.isVersionAtLeast("8.0")&&!W.isFullscreen)W.requestFullscreen();}catch(e){}
+const api=(op,x={})=>fetch(FN,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({initData:W?W.initData:"",op,...x})}).then(r=>r.json());
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dur=s=>{s=s||0;const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h} soat ${m} daq`:m?`${m} daq`:`${s} s`};
+const dt=d=>{if(!d)return"—";const x=new Date(d);return x.toLocaleString("uz-UZ",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})};
+const ago=d=>{if(!d)return"hech qachon";const m=(Date.now()-new Date(d))/60000;return m<3?"hozir onlayn":m<60?Math.round(m)+" daq oldin":m<1440?Math.round(m/60)+" soat oldin":Math.round(m/1440)+" kun oldin"};
+let D={users:[]},open=null;
+async function load(){const r=await api("list");if(r.err){document.getElementById("main").innerHTML=`<div class="msg">${r.err==="notadmin"?"⛔ Siz admin emassiz":"⚠️ Panelni bot ichidan oching (/panel)"}</div>`;return}D=r;render()}
+function render(){
+  const U=D.users||[],now=Date.now();
+  const on=U.filter(u=>u.last_seen&&now-new Date(u.last_seen)<180000).length,today=U.filter(u=>u.last_seen&&now-new Date(u.last_seen)<86400000).length;
+  const tot=U.reduce((a,u)=>a+(u.seconds||0),0);
+  document.getElementById("stats").innerHTML=`<div class="st"><b>${U.length}</b>jami</div><div class="st"><b>${on}</b>onlayn</div><div class="st"><b>${today}</b>bugun</div><div class="st"><b>${dur(tot)}</b>umumiy vaqt</div><div class="st"><b>${(D.groups||[]).length}</b>guruh</div>`;
+  const q=document.getElementById("q").value.trim().toLowerCase(),so=document.getElementById("sort").value;
+  let L=U.filter(u=>!q||`${u.first_name} ${u.last_name} ${u.username} ${u.id}`.toLowerCase().includes(q));
+  const k={last:u=>-(new Date(u.last_seen||0)),time:u=>-(u.seconds||0),visits:u=>-(u.visits||0),first:u=>-(new Date(u.first_seen))}[so];L.sort((a,b)=>k(a)-k(b));
+  let h=L.map(u=>{const nm=esc([u.first_name,u.last_name].filter(Boolean).join(" ")||u.id),onl=u.last_seen&&now-new Date(u.last_seen)<180000;
+    return `<div class="u" data-id="${u.id}"><div class="t"><div><span class="n">${nm}</span> ${u.username?`<span class="s">@${esc(u.username)}</span>`:""}</div><div>${u.is_admin?'<span class="bd a">admin</span> ':""}${u.blocked?'<span class="bd x">bloklangan</span>':onl?'<span class="bd on">onlayn</span>':`<span class="bd">${ago(u.last_seen)}</span>`}</div></div>
+    <div class="s">🔁 ${u.visits||0} marta · ⏱ ${dur(u.seconds)} · 📍 ${esc(u.last_section||"—")}${u.member_status&&u.member_status!=="member"&&!u.is_admin?` · <span style="color:var(--bad)">guruhda emas</span>`:""}</div>
+    ${open==u.id?`<div class="det" id="det"></div>`:""}</div>`}).join("")||'<div class="msg">Hali hech kim kirmagan</div>';
+  if((D.denied||[]).length)h+=`<h2>🚫 Kirolmaganlar (guruhda emas)</h2>`+D.denied.slice(0,20).map(d=>`<div class="u" style="cursor:default"><div class="t"><span>${esc(d.name)} ${d.username?"@"+esc(d.username):""}</span><span class="bd">${dt(d.at)}</span></div></div>`).join("");
+  document.getElementById("main").innerHTML=h;
+  if(open)detail(open);
+}
+async function detail(id){
+  const u=D.users.find(x=>x.id==id),el=document.getElementById("det");if(!el)return;
+  el.innerHTML="…";const r=await api("user",{id});const V=r.visits||[];
+  const sec={};V.forEach(v=>Object.entries(v.sections||{}).forEach(([k,s])=>sec[k]=(sec[k]||0)+s));
+  const top=Object.entries(sec).sort((a,b)=>b[1]-a[1]);
+  el.innerHTML=`<div class="s">ID: ${u.id} · Birinchi kirish: ${dt(u.first_seen)} · Oxirgi: ${dt(u.last_seen)} · ${esc(u.last_platform||"")}</div>
+  <div class="btns">${u.blocked?`<button class="g" data-a="unblock">✅ Blokdan chiqarish</button>`:`<button class="r" data-a="block">⛔ Bloklash</button>`}
+  <button data-a="kick">📴 Sessiyani yopish</button>
+  ${u.allowed?`<button data-a="unallow">Ruxsatni olish</button>`:`<button data-a="allow" title="Guruhda bo'lmasa ham kira oladi">➕ Guruhsiz ruxsat</button>`}
+  ${u.is_admin?`<button class="r" data-a="unadmin">Adminlikdan olish</button>`:`<button data-a="admin">👑 Admin qilish</button>`}</div>
+  ${top.length?`<div class="sec"><b>Bo'limlar bo'yicha vaqt:</b><br>${top.map(([k,s])=>`<span>${esc(k)} — ${dur(s)}</span>`).join("")}</div>`:""}
+  <table><tr><th>Kirish</th><th>Davomiyligi</th><th>Qurilma</th></tr>${V.slice(0,40).map(v=>`<tr><td>${dt(v.started_at)}</td><td>${dur(v.seconds)}</td><td>${esc(v.platform||"")}</td></tr>`).join("")}</table>`;
+  el.onclick=async e=>{e.stopPropagation();const a=e.target.dataset.a;if(!a)return;
+    const m={block:["blocked",1],unblock:["blocked",0],allow:["allowed",1],unallow:["allowed",0],admin:["is_admin",1],unadmin:["is_admin",0]}[a];
+    if(a==="kick")await api("kick",{id});else await api("set",{id,field:m[0],val:!!m[1]});
+    try{W.HapticFeedback.notificationOccurred("success")}catch(e){}await load();};
+}
+document.getElementById("main").addEventListener("click",e=>{const c=e.target.closest(".u[data-id]");if(!c||e.target.closest(".det"))return;open=open==c.dataset.id?null:c.dataset.id;render()});
+document.getElementById("q").oninput=render;document.getElementById("sort").onchange=render;
+
+// ---- Haftalik hisobot ----
+let WK=[],WR=[],wsel=null,wopen=null;
+const pct=(o,b)=>o+b?Math.round(o*100/(o+b))+"%":"—";
+const wlab=d=>{const a=new Date(d+"T00:00:00"),e=new Date(a);e.setDate(a.getDate()+6);const f=x=>x.toLocaleDateString("uz-UZ",{day:"2-digit",month:"2-digit",year:"numeric"});return f(a)+" – "+f(e)};
+async function loadWeeks(){const r=await api("weeks");WK=r.weeks||[];if(!wsel)wsel=WK[0]||null;if(wsel)WR=normWR((await api("week",{week:wsel})).rows||[]);renderW()}
+function renderW(){const el=document.getElementById("wmain");
+ if(!WK.length){el.innerHTML=`<div class="msg">📅 Hali tayyor hisobot yo'q.<br><br>Hisobot har <b>dushanba</b> kuni soat 00:05 da o'tgan hafta (dushanba–yakshanba) bo'yicha avtomatik tuziladi.</div>`;return}
+ const sect={},usr={};
+ WR.forEach(r=>{const s=sect[r.sect]||(sect[r.sect]={u:new Set(),sec:0,ok:0,bad:0});s.u.add(r.user_id);s.sec+=r.seconds;s.ok+=r.ok;s.bad+=r.bad;
+  const u=usr[r.user_id]||(usr[r.user_id]={name:r.name||r.username||r.user_id,un:r.username,sec:0,ok:0,bad:0,S:[]});u.sec+=r.seconds;u.ok+=r.ok;u.bad+=r.bad;u.S.push(r)});
+ const SL=Object.entries(sect).sort((a,b)=>b[1].sec-a[1].sec),UL=Object.entries(usr).sort((a,b)=>b[1].sec-a[1].sec);
+ const T=UL.reduce((a,[,u])=>(a.sec+=u.sec,a.ok+=u.ok,a.bad+=u.bad,a),{sec:0,ok:0,bad:0});
+ el.innerHTML=`<div class="wk"><select id="wsel">${WK.map(w=>`<option value="${w}" ${w===wsel?"selected":""}>${wlab(w)}</option>`).join("")}</select></div>
+ <div class="stats" style="margin-bottom:12px"><div class="st"><b>${UL.length}</b>ishlagan o'quvchi</div><div class="st"><b>${dur(T.sec)}</b>umumiy vaqt</div><div class="st"><b class="ok">${T.ok}</b>to'g'ri</div><div class="st"><b class="no">${T.bad}</b>xato</div><div class="st"><b>${pct(T.ok,T.bad)}</b>natija</div></div>
+ <h2>📚 Bo'limlar (Teil) bo'yicha</h2><div class="tw"><table class="grid"><tr><th>Bo'lim</th><th>Odam</th><th>Vaqt</th><th>✓</th><th>✕</th><th>%</th></tr>
+ ${SL.map(([k,s])=>`<tr><td>${esc(k)}</td><td class="n">${s.u.size}</td><td class="n">${dur(s.sec)}</td><td class="n ok">${s.ok}</td><td class="n no">${s.bad}</td><td class="n">${pct(s.ok,s.bad)}</td></tr>`).join("")}</table></div>
+ <h2>👥 O'quvchilar bo'yicha</h2><div class="tw"><table class="grid"><tr><th>O'quvchi</th><th>Vaqt</th><th>✓</th><th>✕</th><th>%</th></tr>
+ ${UL.map(([id,u])=>`<tr data-wu="${id}" style="cursor:pointer"><td>${wopen==id?"▾":"▸"} ${esc(u.name)}${u.un?` <span class="s">@${esc(u.un)}</span>`:""}</td><td class="n">${dur(u.sec)}</td><td class="n ok">${u.ok}</td><td class="n no">${u.bad}</td><td class="n">${pct(u.ok,u.bad)}</td></tr>`+
+   (wopen==id?u.S.sort((a,b)=>b.seconds-a.seconds).map(r=>`<tr class="sub"><td>&nbsp;&nbsp;${esc(r.sect)}</td><td class="n">${dur(r.seconds)}</td><td class="n">${r.ok}</td><td class="n">${r.bad}</td><td class="n">${pct(r.ok,r.bad)}</td></tr>`).join(""):"")).join("")}</table></div>
+ <div class="s" style="text-align:center">Hisobot har dushanba 00:05 da avtomatik yangilanadi.</div>`;
+ document.getElementById("wsel").onchange=async e=>{wsel=e.target.value;wopen=null;WR=normWR((await api("week",{week:wsel})).rows||[]);renderW()};
+ el.querySelectorAll("[data-wu]").forEach(tr=>tr.onclick=()=>{wopen=wopen==tr.dataset.wu?null:tr.dataset.wu;renderW()});
+}
+
+// ---- Kunlik reyting ----
+let DD=[],dsel="live",DR=null,dview="all";
+const MON=["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentyabr","oktyabr","noyabr","dekabr"];
+const dlab=d=>{const x=new Date(d+"T00:00:00");return x.getDate()+"-"+MON[x.getMonth()]};
+const dprev=d=>{const x=new Date(d+"T00:00:00");x.setDate(x.getDate()-1);return x.toISOString().slice(0,10)};
+async function loadDays(){const r=await api("days");DD=r.days||[];await loadDay()}
+async function loadDay(){DR=await api("day",dsel==="live"?{live:true}:{day:dsel});(DR.rows||[]).forEach(r=>{r.raw=r.sects||{};r.sects=mergeS(r.raw)});renderD()}
+function renderD(){const el=document.getElementById("dmain"),R=(DR&&DR.rows)||[],d=DR&&DR.day;
+ if(dview!=="all")return renderDView(el,R);
+ const T=R.reduce((a,r)=>(a.ok+=r.ok,a.bad+=r.bad,a.sec+=r.seconds,a),{ok:0,bad:0,sec:0});
+ const md=n=>n===1?"🥇":n===2?"🥈":n===3?"🥉":n+".";
+ const mv=r=>r.prev_rank==null?`<span class="mv nw">🆕 yangi</span>`:r.prev_rank>r.rank?`<span class="mv up">⬆ +${r.prev_rank-r.rank}</span>`:r.prev_rank<r.rank?`<span class="mv dn">⬇ −${r.rank-r.prev_rank}</span>`:`<span class="mv eq">= o'zgarmadi</span>`;
+ const mvT=r=>r.prev_rank==null?"":r.prev_rank>r.rank?` Oldingi kundan <b style="color:var(--ok)">${r.prev_rank-r.rank} pog'ona ko'tarildi</b> (${r.prev_rank}-o'rindan).`:r.prev_rank<r.rank?` Oldingi kundan <b style="color:var(--bad)">${r.rank-r.prev_rank} pog'ona tushdi</b> (${r.prev_rank}-o'rindan).`:` O'rni o'zgarmadi.`;
+ el.innerHTML=`${dselHTML()}${dviewTabs()}
+ <div class="btns" style="margin:0 0 10px"><button class="g" id="dexp" style="flex:1;padding:10px;font-weight:600">📥 Jadvalni rasm qilib olish</button></div><div id="dexs" class="s" style="margin:-4px 0 10px"></div><div class="stats" style="margin-bottom:12px"><div class="st"><b>${R.length}</b>ishlagan</div><div class="st"><b class="ok">${T.ok}</b>to'g'ri</div><div class="st"><b class="no">${T.bad}</b>xato</div><div class="st"><b>${pct(T.ok,T.bad)}</b>natija</div><div class="st"><b>${dur(T.sec)}</b>vaqt</div></div>
+ ${R.length?R.map(r=>{const S=Object.entries(r.sects||{}).filter(([,v])=>v[0]+v[1]>0).sort((a,b)=>(b[1][0]+b[1][1])-(a[1][0]+a[1][1]));
+  const nm=esc(r.name||r.username||r.user_id);
+  return `<div class="rk ${r.rank<=3?"g"+r.rank:""}"><div class="t"><span class="m">${md(r.rank)}</span><span class="nm">${nm}${r.username?` <span class="s">@${esc(r.username)}</span>`:""}</span>${mv(r)}</div>
+  <div class="tx"><b>${nm}</b> — ${r.rank}-o'rin. ${dsel==="live"?"Bugun":"Shu kuni"} jami <b class="ok">${r.ok} ta to'g'ri</b>, <b class="no">${r.bad} ta xato</b>${S.length?" — "+S.map(([k,v])=>`${esc(k)} (✓${v[0]} ✕${v[1]})`).join(", "):""}.${mvT(r)}</div>
+  <div class="sc">⏱ ${dur(r.seconds)} · natija ${pct(r.ok,r.bad)}</div></div>`}).join(""):`<div class="msg">${dsel==="live"?"Bugun hali hech kim test ishlamadi.":"Bu kunda natija yo'q."}</div>`}
+ <div class="s" style="text-align:center;margin-top:8px">Kun har kuni 21:00 da yopiladi, 21:01 dan yangi kun boshlanadi. O'rin: to'g'ri javoblar soni bo'yicha (teng bo'lsa — kam xato).</div>`;
+ document.getElementById("dexp").onclick=exportDay;document.getElementById("dsel").onchange=async e=>{dsel=e.target.value;el.innerHTML='<div class="msg">Yuklanmoqda…</div>';await loadDay()};bindDTabs();
+}
+
+// ---- Hören / Lesen / Imtihon ko'rinishlari ----
+
+const fp=v=>String(Math.round(v*10)/10).replace(".",",");
+const exKey=k=>String(k).replace(/^imtihon\s*#\d+/i,"Imtihon");
+const mergeS=o=>{const m={};Object.entries(o||{}).forEach(([k,v])=>{const n=exKey(k),x=m[n]||(m[n]=[0,0]);x[0]+=v[0];x[1]+=v[1]});return m};
+const normWR=rows=>{const m={};rows.forEach(r=>{const k=r.user_id+"|"+exKey(r.sect),x=m[k];if(x){x.seconds+=r.seconds;x.ok+=r.ok;x.bad+=r.bad}else m[k]={...r,sect:exKey(r.sect)}});return Object.values(m)};
+const EXQ={L1:[5,5],L2:[5,5],L3:[10,2.5],H1:[5,5],H2:[10,2.5],H3:[5,5]}; // [savollar soni, har biri necha ball]
+const EXN={L1:"Lesen 1",L2:"Lesen 2",L3:"Lesen 3",H1:"Hören 1",H2:"Hören 2",H3:"Hören 3"};
+const EX_PASS=135, EX_MAXP=Object.values(EXQ).reduce((a,[n,p])=>a+n*p,0), EX_NQ=Object.values(EXQ).reduce((a,[n])=>a+n,0); // saytdagi o'tish bali bilan bir xil bo'lsin
+const isEx=k=>/^imtihon/i.test(k);
+const skillOf=k=>/h(ö|o)ren/i.test(k)?"H":/lesen/i.test(k)?"L":null;
+const teilOf=k=>{const m=k.match(/teil\s*(\d)/i)||k.match(/(\d)\s*$/);return m?+m[1]:0};
+function dselHTML(){return `<div class="wk"><select id="dsel"><option value="live" ${dsel==="live"?"selected":""}>Bugun — davom etmoqda (21:00 da yopiladi)</option>${DD.map(x=>`<option value="${x}" ${x===dsel?"selected":""}>${dlab(x)} · ${dlab(dprev(x))} 21:00 – ${dlab(x)} 21:00</option>`).join("")}</select></div>`}
+function dviewTabs(){const T=[["all","🏆 Umumiy"],["H","🎧 Hören"],["L","📖 Lesen"],["X","📝 Imtihon"]];
+ return `<div class="tabs" id="dvt">${T.map(([k,t])=>`<button data-v="${k}" class="${dview===k?"on":""}" style="font-size:13px;padding:8px 2px">${t}</button>`).join("")}</div>`}
+function bindDTabs(){const el=document.getElementById("dmain");
+ el.querySelectorAll("#dvt button").forEach(b=>b.onclick=()=>{dview=b.dataset.v;renderD()})}
+function bindDSel(el){const x=document.getElementById("dsel");if(x)x.onchange=async e=>{dsel=e.target.value;el.innerHTML='<div class="msg">Yuklanmoqda…</div>';await loadDay()};bindDTabs()}
+const medal=n=>n===1?"🥇":n===2?"🥈":n===3?"🥉":n+".";
+function rankRows(L,key){L.sort(key);let prev=null;L.forEach((r,i)=>{r.pos=prev&&prev.cmp===r.cmp?prev.pos:i+1;prev=r});return L}
+const nameOf=r=>`${esc(r.name||r.username||r.user_id)}${r.username?` <span class="s">@${esc(r.username)}</span>`:""}`;
+const cellHTML=(lab,ok,bad,extra)=>`<div class="tc ${ok+bad?"":"z"}"><small>${lab}</small><b>${ok+bad?`<span class="ok">✓${fp(ok)}</span> <span class="no">✕${fp(bad)}</span>`:"—"}</b>${extra||""}</div>`;
+function renderDView(el,R){
+ const head=dselHTML()+dviewTabs();
+ const empty=m=>{el.innerHTML=head+`<div class="msg">${m}</div>`;bindDSel(el)};
+ if(dview==="X")return renderDExam(el,R,head,empty);
+ const sk=dview,nm=sk==="H"?"Hören":"Lesen";
+ const L=[];
+ R.forEach(r=>{const t={1:[0,0],2:[0,0],3:[0,0]};let o=[0,0];
+  Object.entries(r.sects||{}).forEach(([k,v])=>{if(isEx(k)||skillOf(k)!==sk)return;const x=t[teilOf(k)]||o;x[0]+=v[0];x[1]+=v[1]});
+  const ok=t[1][0]+t[2][0]+t[3][0]+o[0],bad=t[1][1]+t[2][1]+t[3][1]+o[1];
+  if(ok+bad>0)L.push({r,t,ok,bad,cmp:ok+"/"+bad})});
+ rankRows(L,(a,b)=>b.ok-a.ok||a.bad-b.bad);
+ if(!L.length)return empty(dsel==="live"?`Bugun hali hech kim ${nm} ishlamadi.`:`Bu kunda ${nm} bo'yicha natija yo'q.`);
+ const T=L.reduce((a,x)=>(a.ok+=x.ok,a.bad+=x.bad,[1,2,3].forEach(i=>{a.t[i][0]+=x.t[i][0];a.t[i][1]+=x.t[i][1];if(x.t[i][0]+x.t[i][1])a.u[i]++}),a),{ok:0,bad:0,t:{1:[0,0],2:[0,0],3:[0,0]},u:{1:0,2:0,3:0}});
+ el.innerHTML=head+`<div class="stats" style="margin-bottom:12px"><div class="st"><b>${L.length}</b>ishlagan</div><div class="st"><b class="ok">${T.ok}</b>to'g'ri</div><div class="st"><b class="no">${T.bad}</b>xato</div><div class="st"><b>${pct(T.ok,T.bad)}</b>natija</div></div>
+ <div class="tw"><table class="grid"><tr><th>${nm}</th><th>Odam</th><th>✓</th><th>✕</th><th>%</th></tr>${[1,2,3].map(i=>`<tr><td>${nm} Teil ${i}</td><td class="n">${T.u[i]}</td><td class="n ok">${T.t[i][0]}</td><td class="n no">${T.t[i][1]}</td><td class="n">${pct(T.t[i][0],T.t[i][1])}</td></tr>`).join("")}</table></div>`+
+ L.map(x=>`<div class="rk ${x.pos<=3?"g"+x.pos:""}"><div class="t"><span class="m">${medal(x.pos)}</span><span class="nm">${nameOf(x.r)}</span><span class="mv eq"><b class="ok">✓${x.ok}</b> <b class="no">✕${x.bad}</b></span></div>
+ <div class="tg">${[1,2,3].map(i=>cellHTML(nm+" "+i,x.t[i][0],x.t[i][1])).join("")}</div><div class="sc">natija ${pct(x.ok,x.bad)}</div></div>`).join("")+
+ `<div class="s" style="text-align:center;margin-top:8px">Faqat ${nm} mashqlari (imtihon alohida hisoblanadi). Tartib: to'g'ri javoblar soni bo'yicha, teng bo'lsa — kam xato.</div>`;
+ bindDSel(el)}
+function examAttempts(r){
+ const G={};
+ Object.entries(r.raw||r.sects||{}).forEach(([k,v])=>{if(!isEx(k))return;const sk=skillOf(k),t=teilOf(k),id=sk&&t?sk+t:null;if(!id||!EXQ[id])return;
+  const m=k.match(/^imtihon\s*#(\d+)/i),key=m?m[1]:"old",g=G[key]||(G[key]={n:m?+m[1]:0,c:{},q:0}),x=g.c[id]||(g.c[id]=[0,0]);x[0]+=v[0];x[1]+=v[1];g.q+=v[0]+v[1]});
+ return Object.values(G).map(g=>{const att=g.n?1:Math.max(1,Math.round(g.q/EX_NQ));let pts=0;
+  const cells=Object.keys(EXQ).map(id=>{const [ok,bad]=g.c[id]||[0,0],a=ok/att,b=bad/att,p=a*EXQ[id][1];pts+=p;return {id,a,b,p}});
+  return {n:g.n,att,pts,pass:pts>=EX_PASS,cells}}).sort((a,b)=>a.n-b.n)}
+function renderDExam(el,R,head,empty){
+ const L=[];
+ R.forEach(r=>{const A=examAttempts(r);if(!A.length)return;const best=Math.max(...A.map(x=>x.pts));L.push({r,A,best,cmp:String(best)})});
+ rankRows(L,(a,b)=>b.best-a.best);
+ if(!L.length)return empty(dsel==="live"?"Bugun hali hech kim imtihon topshirmadi.":"Bu kunda imtihon topshirgan yo'q.");
+ const all=L.flatMap(x=>x.A),cnt=all.reduce((a,x)=>a+x.att,0),np=all.filter(x=>x.pass).reduce((a,x)=>a+x.att,0);
+ el.innerHTML=head+`<div class="stats" style="margin-bottom:12px"><div class="st"><b>${L.length}</b>o'quvchi</div><div class="st"><b>${cnt}</b>imtihon</div><div class="st"><b class="ok">${np}</b>o'tdi</div><div class="st"><b class="no">${cnt-np}</b>o'ta olmadi</div></div>`+
+ L.map(x=>`<div class="rk ${x.pos<=3?"g"+x.pos:""}"><div class="t"><span class="m">${medal(x.pos)}</span><span class="nm">${nameOf(x.r)}</span><span class="mv nw">📝 ${x.A.reduce((a,y)=>a+y.att,0)} ta imtihon</span></div>
+ ${x.A.map(y=>`<div class="ea"><div class="eah"><b>${y.n?y.n+"-imtihon":"Avvalgi hisob"+(y.att>1?` (${y.att} ta, o'rtacha)`:"")}</b><span class="mv ${y.pass?"up":"dn"}">${y.pass?"✅ O'tdi":"❌ O'ta olmadi"}</span></div>
+ <div class="tx"><b style="font-size:18px">${fp(y.pts)} / ${EX_MAXP} ball</b>${y.pass?"":` <span class="s">· yana ${fp(EX_PASS-y.pts)} ball yetishmadi</span>`}</div>
+ <div class="tg">${y.cells.map(c=>cellHTML(EXN[c.id],c.a,c.b,`<small>${fp(c.p)}/${fp(EXQ[c.id][0]*EXQ[c.id][1])} ball</small>`)).join("")}</div></div>`).join("")}</div>`).join("")+
+ `<div class="s" style="text-align:center;margin-top:8px">O'tish bali: ${EX_PASS} / ${EX_MAXP}. Har bir imtihon alohida ko'rsatilgan (n-imtihon — o'quvchining n-marta topshirgani). Savol ballari: Lesen 1, Lesen 2, Hören 1, Hören 3 — 5 ball; Lesen 3, Hören 2 — 2,5 ball. Tartib: eng yaxshi ball bo'yicha.</div>`;
+ bindDSel(el)}
+
+// ---- Reyting jadvali (rasm) ----
+const COLS=[["Hören 1",/h(ö|o)ren.*1/i],["Hören 2",/h(ö|o)ren.*2/i],["Hören 3",/h(ö|o)ren.*3/i],["Lesen 1",/lesen.*1/i],["Lesen 2",/lesen.*2/i],["Lesen 3",/lesen.*3/i],["Sprachb.",/sprach/i]];
+function colsOf(r){const c=COLS.map(()=>[0,0]),o=[0,0];Object.entries(r.sects||{}).forEach(([k,v])=>{const i=COLS.findIndex(x=>x[1].test(k));const t=i>=0?c[i]:o;t[0]+=v[0];t[1]+=v[1]});return {c,o}}
+function drawTable(R,title,sub){
+ const S=2,cw=[46,230,...COLS.map(()=>74),74,88,62,72],W=cw.reduce((a,b)=>a+b,0)+40,rh=40,hh=56,top=96,H=top+hh+R.length*rh+56;
+ const cv=document.createElement("canvas");cv.width=W*S;cv.height=H*S;const g=cv.getContext("2d");g.scale(S,S);
+ const F="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif";
+ g.fillStyle="#f4f6fb";g.fillRect(0,0,W,H);
+ g.fillStyle="#1b2333";g.font=`700 24px ${F}`;g.fillText(title,20,40);g.fillStyle="#6b7489";g.font=`14px ${F}`;g.fillText(sub,20,66);
+ const x0=20;let y=top;
+ g.fillStyle="#fff";g.beginPath();g.roundRect(x0,y,W-40,hh+R.length*rh,12);g.fill();g.strokeStyle="#e3e7f0";g.stroke();
+ g.save();g.beginPath();g.roundRect(x0,y,W-40,hh+R.length*rh,12);g.clip();
+ g.fillStyle="#3b6ef5";g.fillRect(x0,y,W-40,hh);
+ const heads=["#","Ism familiya",...COLS.map(c=>c[0]),"Boshqa","Jami ✓/✕","%","O'rin"];
+ g.fillStyle="#fff";g.font=`700 13px ${F}`;g.textBaseline="middle";let x=x0;
+ heads.forEach((h,i)=>{g.textAlign=i===1?"left":"center";g.fillText(h,i===1?x+10:x+cw[i]/2,y+hh/2);x+=cw[i]});
+ y+=hh;
+ const cell=(v,cx,cy,w)=>{if(!v[0]&&!v[1]){g.fillStyle="#c3c9d6";g.font=`13px ${F}`;g.textAlign="center";g.fillText("—",cx+w/2,cy);return}
+  g.font=`700 13px ${F}`;const a="✓"+v[0],b=" ✕"+v[1],wa=g.measureText(a).width,wb=g.measureText(b).width,sx=cx+(w-wa-wb)/2;g.textAlign="left";g.fillStyle="#1f9d55";g.fillText(a,sx,cy);g.fillStyle="#d64545";g.fillText(b,sx+wa,cy)};
+ R.forEach((r,i)=>{const cy=y+rh/2;g.fillStyle=r.rank===1?"#fff8dc":r.rank===2?"#f3f4f7":r.rank===3?"#fdf0e4":i%2?"#fafbfe":"#fff";g.fillRect(x0,y,W-40,rh);
+  g.strokeStyle="#eef1f6";g.beginPath();g.moveTo(x0,y);g.lineTo(W-20,y);g.stroke();
+  let x=x0;const md=["#f5b301","#a7adba","#cd7f32"][r.rank-1];
+  if(md){g.fillStyle=md;g.beginPath();g.arc(x+cw[0]/2,cy,13,0,7);g.fill();g.fillStyle="#fff"}else g.fillStyle="#1b2333";
+  g.font=`700 14px ${F}`;g.textAlign="center";g.fillText(r.rank,x+cw[0]/2,cy+1);x+=cw[0];
+  let nm=String(r.name||r.username||r.user_id);g.fillStyle="#1b2333";g.font=`600 14px ${F}`;g.textAlign="left";while(g.measureText(nm).width>cw[1]-16&&nm.length>3)nm=nm.slice(0,-2)+"…";g.fillText(nm,x+10,cy);x+=cw[1];
+  const {c,o}=colsOf(r);c.forEach((v,j)=>{cell(v,x,cy,cw[2+j]);x+=cw[2+j]});cell(o,x,cy,cw[2+COLS.length]);x+=cw[2+COLS.length];
+  cell([r.ok,r.bad],x,cy,cw[3+COLS.length]);x+=cw[3+COLS.length];
+  g.fillStyle="#1b2333";g.font=`700 13px ${F}`;g.textAlign="center";g.fillText(pct(r.ok,r.bad),x+cw[4+COLS.length]/2,cy);x+=cw[4+COLS.length];
+  const w=cw[5+COLS.length];let t,col;if(r.prev_rank==null){t="yangi";col="#3b6ef5"}else if(r.prev_rank>r.rank){t="▲ +"+(r.prev_rank-r.rank);col="#1f9d55"}else if(r.prev_rank<r.rank){t="▼ −"+(r.rank-r.prev_rank);col="#d64545"}else{t="=";col="#6b7489"}
+  g.fillStyle=col;g.font=`700 13px ${F}`;g.fillText(t,x+w/2,cy);
+  y+=rh});
+ g.restore();
+ g.fillStyle="#6b7489";g.font=`12px ${F}`;g.textAlign="left";g.textBaseline="alphabetic";g.fillText("✓ to'g'ri · ✕ xato · O'rin: to'g'ri javoblar soni bo'yicha · ▲▼ oldingi kunga nisbatan",20,H-22);
+ return cv}
+async function exportDay(){const R=(DR&&DR.rows)||[];if(!R.length){alert("Jadval bo'sh");return}
+ const d=DR.day,title="🏆 telc B2 — kunlik reyting · "+dlab(d)+(dsel==="live"?" (davom etmoqda)":""),sub=dlab(dprev(d))+" 21:00 – "+dlab(d)+" 21:00 · "+R.length+" o'quvchi";
+ const cv=drawTable(R,title,sub),url=cv.toDataURL("image/png");const st=document.getElementById("dexs");st.textContent="Yuborilmoqda…";
+ const r=await api("sendimg",{img:url.split(",")[1],caption:title,fname:"reyting_"+d+".png"}).catch(()=>({}));
+ st.innerHTML=r.ok?"✅ Rasm botga yuborildi — Telegram'da botni oching va guruhga ulashing (Forward).":"⚠️ Yuborilmadi. Pastdagi rasmni bosib saqlang.";
+ if(!r.ok){const im=new Image();im.src=url;im.style.cssText="width:100%;border-radius:10px;margin-top:8px";st.after(im);const a=document.createElement("a");a.href=url;a.download="reyting_"+d+".png";a.click()}}
+function tab(n){document.getElementById("t1").classList.toggle("on",n===1);document.getElementById("t2").classList.toggle("on",n===2);document.getElementById("t3").classList.toggle("on",n===3);document.getElementById("dmain").hidden=n!==3;if(n===3){document.getElementById("dmain").innerHTML='<div class="msg">Yuklanmoqda…</div>';loadDays()}
+ document.getElementById("main").hidden=n!==1;document.getElementById("tools").hidden=n!==1;document.getElementById("stats").hidden=n!==1;document.getElementById("wmain").hidden=n!==2;
+ if(n===2){document.getElementById("wmain").innerHTML='<div class="msg">Yuklanmoqda…</div>';loadWeeks()}}
+document.getElementById("t1").onclick=()=>tab(1);document.getElementById("t3").onclick=()=>tab(3);document.getElementById("t2").onclick=()=>tab(2);
+load();setInterval(load,60000);
+</script></body></html>

@@ -1,0 +1,130 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>telc B2 · Imtihon</title><meta name="robots" content="noindex">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f5f8fd;color:#1b2433;font:16px/1.5 -apple-system,system-ui,sans-serif;text-align:center;padding:24px}.b{max-width:340px}.b h2{margin:0 0 8px}.b p{margin:0;color:#5a6b84}</style></head>
+<body><div class="b" id="m"><h2>📝 telc B2 · Imtihon</h2><p>Tekshirilmoqda…</p></div>
+<script>
+(async function(){
+  var FN="https://yhljeyxcporqienvdjax.supabase.co/functions/v1/imtihon";
+  var m=document.getElementById("m");
+  function show(t,s){m.innerHTML="<h2>"+t+"</h2><p>"+(s||"")+"</p>"}
+  var W=window.Telegram&&Telegram.WebApp,init=W?W.initData:"";
+  try{if(W){W.ready();W.expand()}}catch(e){}
+  if(!init)return show("🔒 Faqat Telegram orqali","Bu sahifa imtihon botidagi tugma orqali ochiladi.");
+  var DV="https://yhljeyxcporqienvdjax.supabase.co/functions/v1/qurilma";
+  async function getDev(W){
+    var K="telc_dev",a="",b="",DS=null,ok=function(s){return /^[a-f0-9]{32}$/.test(s)};
+    try{a=localStorage.getItem(K)||""}catch(e){}
+    try{if(W&&W.isVersionAtLeast&&W.isVersionAtLeast("9.0")&&W.DeviceStorage)DS=W.DeviceStorage}catch(e){}
+    if(DS)b=await new Promise(function(res){var t=setTimeout(function(){res("")},1500);try{DS.getItem(K,function(e,v){clearTimeout(t);res(e?"":(v||""))})}catch(e){clearTimeout(t);res("")}});
+    var d=ok(b)?b:ok(a)?a:"";
+    if(!d){var u=new Uint8Array(16);crypto.getRandomValues(u);d=[].map.call(u,function(x){return("0"+x.toString(16)).slice(-2)}).join("")}
+    try{localStorage.setItem(K,d)}catch(e){}
+    if(DS&&b!==d){try{DS.setItem(K,d,function(){})}catch(e){}}
+    return d;
+  }
+  // Qurilma qulfi: bitta akkaunt = bitta qurilma. Faqat aniq "device" javobida bloklanadi (server ishlamasa — o'tkazib yuboradi).
+  async function devCheck(W,init){
+    try{
+      var c=new AbortController(),t=setTimeout(function(){c.abort()},7000);
+      var j=await (await fetch(DV+"/check",{method:"POST",headers:{"content-type":"application/json"},signal:c.signal,body:JSON.stringify({initData:init,dev:await getDev(W),plat:W?W.platform:"web"})})).json();
+      clearTimeout(t);return j;
+    }catch(e){return null}
+  }
+  function devMsg(j){if(j&&j.wait)return "Ikkinchi telefoningizga o‘tish so‘rovi qabul qilindi.<br><br><b>"+(+j.wait)+" daqiqadan</b> keyin botni shu telefonda qayta oching. O‘shanda boshqa telefoningizdagi bot avtomatik yopiladi.";return "Bitta akkaunt faqat bitta qurilmada ishlaydi. Bu akkaunt boshqa qurilmaga biriktirilgan.<br><br>Qurilmangizni almashtirgan bo'lsangiz, ustozingizga yozing: <b>@Timur_Rakhmonov</b><br><small>ID: "+String(j.uid||"").replace(/[^\d-]/g,"")+"</small>"}
+  // 2 telefon tartibidagi o'quvchi (server /check javobida multi:true): ochiq sahifa har 30 soniyada tekshiradi,
+  // akkaunt boshqa telefonga o'tkazilgan bo'lsa shu telefonda bot yopiladi. Boshqa o'quvchilarda bu kod ishlamaydi.
+  function hbScript(dev){
+    var B=JSON.stringify({u:DV+"/alive",b:JSON.stringify({initData:init,dev:dev})}).replace(/</g,"\\u003c");
+    return "<script>(function(){var B="+B+";var t=setInterval(function(){fetch(B.u,{method:'POST',headers:{'content-type':'application/json'},body:B.b}).then(function(r){return r.json()}).then(function(j){if(j&&j.err==='kick'){clearInterval(t);document.body.innerHTML='<div style=\"font:600 17px system-ui,sans-serif;text-align:center;padding:48px 20px;line-height:1.5\">📱 Akkauntingiz boshqa telefonga o‘tkazildi.<br><br>Bu telefonda bot yopildi.</div>'}}).catch(function(){})},30000)})();<\/script>";
+  }
+  var dj=await devCheck(W,init);
+  // ✍️ Schreiben (20.11.2026): bo'lim faqat ruxsat bo'lsa yuklanadi (hozircha faqat ustoz; hammaga ochish — bot_state.schreiben_open = '1').
+  // Tekshiruv /open bilan parallel ketadi, sahifa ochilishini sekinlashtirmaydi.
+  var SWG=(function(){try{var c=new AbortController();setTimeout(function(){c.abort()},6000);
+    return fetch("https://yhljeyxcporqienvdjax.supabase.co/functions/v1/schreiben/result",{method:"POST",headers:{"content-type":"application/json"},signal:c.signal,body:JSON.stringify({initData:init,exam:"gate"})}).then(function(x){return x.ok}).catch(function(){return false})}catch(e){return Promise.resolve(false)}})();
+  // Rad etilgan urinishlar jurnali (17.11.2026): hisobot/attempt — ustoz ro'yxatni so'raganda ko'rinadi
+  var ATT=function(reason){try{if(init)fetch("https://yhljeyxcporqienvdjax.supabase.co/functions/v1/hisobot/attempt",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({initData:init,bot:"imtihon",reason:reason,plat:W?W.platform:"web"}),keepalive:true}).catch(function(){})}catch(e){}};
+  if(dj&&dj.err==="maint"){ATT("blocked");return show("🛠 Texnik ishlar","Texnik ishlar ketayotgani sababli vaqtinchalik kirib bo‘lmaydi.");}
+  if(dj&&dj.err==="device")ATT("device");
+  if(dj&&dj.err==="device")return show(dj.wait?"📱 Telefon almashtirish":"📱 Boshqa qurilma",devMsg(dj));
+  var r;
+  try{r=await (await fetch(FN+"/open",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({initData:init,dev:await getDev(W),plat:W?W.platform:"web"})})).json()}
+  catch(e){return show("⚠️ Internet bilan muammo","Aloqani tekshirib, qayta oching.")}
+  if(r.err==="device"||r.err==="notmember")ATT(r.err);
+  if(r.err==="device")return show("📱 Boshqa qurilma",devMsg(r));
+  if(r.err==="nodev")return show("⚠️ Qurilma tekshirilmadi","Botni to‘liq yopib, qayta oching.");
+  if(r.err==="notmember")return show("🔒 Ruxsat yo'q","Imtihon faqat o'quvchilar guruhi a'zolari uchun.");
+  if(!r.ok)return show("⚠️ Xatolik","Birozdan keyin qayta urinib ko'ring.<br><small>kod: "+String(r.err||r.code||r.message||"?").replace(/[<>&]/g,"")+"</small>");
+  var boot="<script>window.__X="+JSON.stringify({fn:FN,initData:init,name:r.name,uid:r.uid}).replace(/</g,"\\u003c")+"<\/script>";
+  var html=r.html;
+  // Faqat Lesen Teil 2 (bir martalik) — guruh a'zosi bo'lgan tanlangan o'quvchilar uchun (17.11.2026).
+  // Server bunday o'quvchiga «odatdagi sahifa + Lesen 2 tugmasi» beradi; bu yerda sahifa faqat Lesen 2 mashqiga aylantiriladi.
+  // Natija yuborilgach server ruxsatni yopadi va keyingi ochilishda odatdagi imtihon qaytadi. Ro'yxatda ID emas, sha256 ning boshi.
+  try{
+    var L2O=["6a764e710e435d2d"],L2X='if(L&&L.phase==="done"&&L.sent){L=null;ls.set(L15_KEY,"")}(function(){const o=ensureL15FAB;';
+    if(r.uid&&html.indexOf('"📖 Lesen Teil 2 · 1–20"')>=0&&html.indexOf(L2X)>=0){
+      var hb=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(r.uid))));
+      var hh=Array.prototype.map.call(hb,function(b){return("0"+b.toString(16)).slice(-2)}).join("").slice(0,16);
+      if(L2O.indexOf(hh)>=0){
+        var a=html.indexOf(L2X),b=html.indexOf("\n",a);
+        html=html.slice(0,a)+'delete MODES.G;delete MODES.S;delete MODES.M;S=null;ls.set(KEY,"");ensureL15FAB=function(){};viewIntro=function(){app.innerHTML=\'<main><div class="card"><h2>✅ Imtihon tugadi</h2><p>Natija ustozga yuborildi. Botni yopishingiz mumkin.</p></div></main>\'};if(!(L&&L.phase))newL15();'+html.slice(b);
+      }
+    }
+  }catch(e){}
+  // Bir martalik Lesen Teil 1 — faqat 1–15 biletlar aralash (19.11.2026). Server bu o'quvchiga odatdagi bir martalik Lesen 1 (scope L1)
+  // sahifasini beradi; bu yerda biletlar 1–15 bilan cheklanadi (1a kabi variantlar kirmaydi). Natija ketgach server ruxsatni yopadi.
+  try{
+    var L115=["9c26594ecc3e8b75"],LA='const all=DATA.L1.map(x=>x.v);',LK='L15_KEY="telc_lesen1all_1112",L15_N=DATA.L1.length',LR="/^([1-9]|1[0-5])$/";
+    if(r.uid&&html.indexOf(LA)>=0&&html.indexOf(LK)>=0){
+      var hb2=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(r.uid))));
+      var hh2=Array.prototype.map.call(hb2,function(b){return("0"+b.toString(16)).slice(-2)}).join("").slice(0,16);
+      if(L115.indexOf(hh2)>=0){
+        html=html.split(LK).join('L15_KEY="telc_lesen1_1to15",L15_N=DATA.L1.filter(x=>'+LR+'.test(x.v)).length');
+        html=html.split(LA).join('const all=DATA.L1.map(x=>x.v).filter(v=>'+LR+'.test(v));');
+        html=html.split('"📖 Lesen 1 · barcha biletlar"').join('"📖 Lesen Teil 1 · bilet 1–15"');
+      }
+    }
+  }catch(e){}
+  // Har hafta: juma 18:00 dan shanba 18:00 gacha (Toshkent, UTC+5) faqat ustoz tanlagan biletlar, har bir Teil aralash tartibda.
+  // Oyna tashqarisida odatdagi tartib va qizil e'lon yo'q. Biletlar ro'yxati (FRI) ustoz yangilaguncha har hafta bir xil.
+  var FRI_END=0,ENDTXT="";
+  (function(){
+    var H=36e5,t=Date.now()+5*H,d0=Math.floor(t/864e5)*864e5,dw=new Date(t).getUTCDay(),end=0;
+    if(dw===5&&t-d0>=18*H)end=d0+864e5+18*H;
+    else if(dw===6&&t-d0<18*H)end=d0+18*H;
+    if(end){FRI_END=end-5*H;var e=new Date(end),z=function(n){return("0"+n).slice(-2)};ENDTXT=z(e.getUTCDate())+"."+z(e.getUTCMonth()+1)+"."+e.getUTCFullYear()+" 18:00"}
+  })();
+  if(FRI_END){
+    var PA='function pick(id){const all=DATA[id];let used=new Set((ls.get("exu_"+id)||"").split(",").filter(Boolean));let left=all.filter(x=>!used.has(x.v));if(!left.length){used=new Set();left=all}const x=left[Math.random()*left.length|0];used.add(x.v);ls.set("exu_"+id,[...used].join(","));return x.v}';
+    var FRI={L1:"1,2,3,6,8,9,10a,13,14,16,17,19,23,38",L2:"2,6,7,9,10,12,13,15,16a,17,18,21",L3:"4,9,14,16,17,18,20,21,22,23,26,27",H1:"2,3,4,5,7,8,11,12,14,33,39",H2:"1,1a,4,5,7,9,10,11,12,19,32,33",H3:"3,4,6,15,31,32,32a,34,36"};
+    var PB='function pick(id){let all=DATA[id],uk="exu_"+id;const fr=('+JSON.stringify(FRI)+')[id];if(fr&&Date.now()<'+FRI_END+'){const f=all.filter(x=>fr.split(",").includes(x.v));if(f.length){all=f;uk="exf'+FRI_END+'_"+id}}let used=new Set((ls.get(uk)||"").split(",").filter(Boolean));let left=all.filter(x=>!used.has(x.v));if(!left.length){used=new Set();left=all}const x=left[Math.random()*left.length|0];used.add(x.v);ls.set(uk,[...used].join(","));return x.v}';
+    if(html.indexOf(PA)>=0)html=html.replace(PA,function(){return PB});
+    // Bosh sahifada qizil e'lon (muddat tugagach o'zi yo'qoladi)
+    var HA='<main><div class="card"><h2>${X.name?esc(X.name)+", imtihonga xush kelibsiz!"';
+    var HB='<main>${Date.now()<'+FRI_END+'?`<div class="card" style="border:2px solid #c62828;background:#fdecea;color:#c62828;font-weight:800;text-align:center;line-height:1.45">🔴 Imtihonda tushadigan ayni imtihon savollari bo\'layapti.<br>Tugash vaqti: '+ENDTXT+'</div>`:""}<div class="card"><h2>${X.name?esc(X.name)+", imtihonga xush kelibsiz!"';
+    if(html.indexOf(HA)>=0)html=html.replace(HA,function(){return HB});
+  }
+  // Schreiben test rejimi e'loni (21.11.2026): 21.11 18:10 dan 22.11 18:10 gacha (Toshkent) bosh sahifada qizil yozuv, keyin o'zi yo'qoladi. Schreiben ishlashda davom etadi.
+  (function(){
+    var A='<div class="card"><h2>${X.name?esc(X.name)+", imtihonga xush kelibsiz!"';
+    var B='${Date.now()>=1795266600000&&Date.now()<1795353000000?`<div class="card" style="border:2px solid #c62828;background:#fdecea;color:#c62828;font-weight:800;text-align:center;line-height:1.45">📢 Schreiben qismi test rejimida ishlayapti!</div>`:""}';
+    var k=html.indexOf(A);if(k>=0)html=html.slice(0,k)+B+html.slice(k);
+  })();
+  var i=html.indexOf("<script>");
+  html=i>=0?html.slice(0,i)+boot+html.slice(i):boot+html;
+  if(dj&&dj.multi)html+=hbScript(await getDev(W));
+  // Kalit tuzatish (16.11.2026): Hören Teil 2, bilet 36 (Eisschwimmen) — 52-savol audioga ko'ra richtig (oldin falsch edi)
+  html=html.split('{"v":"36","p":["h/h559.jpg"],"n":"67923"').join('{"v":"36","p":["h/h559.jpg"],"n":"6793"');
+  // Kalit tuzatish (17.11.2026, audioga ko'ra): Hören Teil 2, bilet 32 (Lisa Eisenberg) — falsch: 46, 50, 52, 54, 55 (oldin 47, 49, 52, 54, 55)
+  html=html.split('{"v":"32","p":["h/h555.jpg"],"n":"79245"').join('{"v":"32","p":["h/h555.jpg"],"n":"60245"');html=html.replace(/("p":\s*\["h\/h555\.jpg"\],\s*"n":\s*")79245"/g,'$160245"');
+  // Kalit tuzatish (17.11.2026, audioga ko'ra): Hören Teil 2, bilet 15 (TU Dresden) — 46-savol falsch (oldin richtig edi)
+  html=html.split('{"v":"15","p":["h/h538.jpg"],"n":"7914"').join('{"v":"15","p":["h/h538.jpg"],"n":"67914"');
+  // 🎧 Hören audio (16.11.2026; H2 15, 18, 20, 21, 32 qo'shildi): mos biletlarga audio pleyer (bir marta eshitiladi) — rasm ustida, Hören vaqti audio uzunligiga moslanadi. Fayllar: telc/aud/
+  html+="<script>(function(){\n  /* 🎧 Hören audio (16.11.2026): biletga mos audio bo'lsa, rasm ustida pleyer chiqadi. Kalit: \"Teil:bilet\" -> [fayl, daqiqa]\n     Haqiqiy imtihondagidek BIR MARTA: to'xtatish, orqaga qaytarish, qayta eshitish yo'q.\n     Ilova yopilib qolsa — qayta ochilganda qolgan joyidan davom etadi (boshidan emas). */\n  var A={\"H1:9a\":[\"h1_9a\",3],\"H1:23\":[\"h1_23\",6.6],\"H1:29\":[\"h1_29\",5.5],\"H1:32\":[\"h1_32\",5.3],\n    \"H2:10\":[\"h2_10\",7.2],\"H2:35\":[\"h2_35\",10.6],\"H2:36\":[\"h2_36\",10.9],\"H2:37\":[\"h2_37\",10.9],\"H2:18\":[\"h2_18\",7.5],\"H2:20\":[\"h2_20\",8.4],\"H2:21\":[\"h2_21\",9],\"H2:32\":[\"h2_32\",6.5],\"H2:15\":[\"h2_15\",7.8],\n    \"H3:5\":[\"h3_5\",4.4],\"H3:24\":[\"h3_24\",5.1],\"H3:32a\":[\"h3_32a\",5.3],\"H3:36\":[\"h3_36\",4.4]};\n  try{if(typeof imgs!==\"function\"||typeof render!==\"function\"||typeof LIM!==\"object\")return}catch(e){return}\n  var E={},H0=LIM.H;\n  function key(s){try{return s&&s.t===\"H\"&&S&&S.v?s.id+\":\"+S.v[s.id]:\"\"}catch(e){return\"\"}}\n  function sk(k){return \"aud1_\"+(S&&S.id||\"\")+\"_\"+k}\n  function getP(k){try{return localStorage.getItem(sk(k))||\"\"}catch(e){return\"\"}}\n  function setP(k,v){try{localStorage.setItem(sk(k),String(v))}catch(e){}}\n  function mm(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+\":\"+(\"0\"+t%60).slice(-2)}\n  /* Audio uzunligi Hören vaqtidan oshib ketmasin: tushgan biletlar audiosi jami + 3 daqiqa */\n  function lim(){try{var m=0;if(S&&S.v)[\"H1\",\"H2\",\"H3\"].forEach(function(id){var a=A[id+\":\"+S.v[id]];if(a)m+=a[1]});LIM.H=Math.max(H0,Math.ceil(m)+3)}catch(e){}}\n  var i0=imgs;\n  imgs=function(s){var k=key(s),h=i0(s);return A[k]?'<div class=\"audw\" data-k=\"'+k+'\"><\/div>'+h:h};\n  function box(k){\n    var id=sk(k);if(E[id])return E[id];\n    var w=document.createElement(\"div\"),a=new Audio();a.preload=\"metadata\";a.src=\"aud/\"+A[k][0]+\".mp3?v=1\";\n    w.style.cssText=\"margin:0 0 12px;padding:12px;border:1.5px solid #bcd0f2;background:#f1f6ff;border-radius:14px\";\n    w.innerHTML='<div style=\"font-weight:700;color:#24407a\">🎧 Audio · faqat bir marta eshitiladi<\/div>'+\n      '<div class=\"au-bar\" style=\"height:8px;background:#dbe5f7;border-radius:6px;margin:10px 0 8px;overflow:hidden\"><div class=\"au-f\" style=\"height:100%;width:0;background:#3b6ef5\"><\/div><\/div>'+\n      '<div style=\"display:flex;align-items:center;justify-content:space-between;gap:10px\"><span class=\"au-t\" style=\"font:600 14px system-ui;color:#5a6b84\">0:00<\/span>'+\n      '<button type=\"button\" class=\"au-b\" style=\"border:0;border-radius:12px;background:#3b6ef5;color:#fff;font:700 15px system-ui;padding:10px 16px;cursor:pointer\"><\/button><\/div>';\n    var b=w.querySelector(\".au-b\"),f=w.querySelector(\".au-f\"),tt=w.querySelector(\".au-t\"),last=0;\n    function ui(){\n      var p=getP(k),d=a.duration||A[k][1]*60;\n      if(p===\"done\"){b.style.display=\"none\";f.style.width=\"100%\";tt.textContent=\"✅ Audio tugadi\";return}\n      var c=a.currentTime||Number(p)||0;f.style.width=Math.min(100,c/d*100)+\"%\";tt.textContent=mm(c)+\" / \"+mm(d);\n      if(a.paused){b.style.display=\"\";b.textContent=c>1?\"▶ Davom ettirish\":\"▶ Tinglashni boshlash\"}else b.style.display=\"none\";\n    }\n    b.onclick=function(){\n      var p=getP(k);if(p===\"done\")return;\n      for(var j in E)if(j!==id&&!E[j].a.paused)E[j].a.pause();\n      var mb=document.getElementById(\"nymu\");if(mb&&mb.getAttribute(\"aria-pressed\")===\"true\")mb.click();\n      var go=function(){var c=Number(p)||0;if(c>0&&Math.abs(a.currentTime-c)>2){try{a.currentTime=c}catch(e){}}var r=a.play();if(r&&r.catch)r.catch(function(){ui()})};\n      if(a.readyState>=1)go();else{a.addEventListener(\"loadedmetadata\",go,{once:true});a.load()}\n      b.style.display=\"none\";\n    };\n    /* orqaga o'tkazishga yo'l qo'ymaydi */\n    a.addEventListener(\"seeking\",function(){var p=Number(getP(k))||0;if(a.currentTime<p-2){try{a.currentTime=p}catch(e){}}});\n    a.addEventListener(\"timeupdate\",function(){if(a.currentTime-last>=2||a.currentTime<last){last=a.currentTime;setP(k,Math.floor(a.currentTime))}ui()});\n    a.addEventListener(\"ended\",function(){setP(k,\"done\");ui()});\n    a.addEventListener(\"pause\",ui);a.addEventListener(\"play\",ui);a.addEventListener(\"loadedmetadata\",ui);\n    ui();\n    E[id]={w:w,a:a,ui:ui};return E[id];\n  }\n  function att(){\n    var seen={};\n    document.querySelectorAll(\".audw\").forEach(function(w){var k=w.getAttribute(\"data-k\");if(!A[k])return;seen[sk(k)]=1;\n      var hs=w.closest(\".hs\")||w.closest(\".imgs\");if(hs&&hs.parentElement)hs.parentElement.insertBefore(w,hs);\n      var x=box(k);if(x.w.parentElement!==w){w.innerHTML=\"\";w.appendChild(x.w)}x.ui()});\n    for(var k in E)if(!seen[k]&&!E[k].a.paused)E[k].a.pause();\n  }\n  var r0=render;\n  render=function(){lim();var v=r0.apply(this,arguments);att();return v};\n  lim();\n  try{if(S&&S.phase===\"H\")render();else att()}catch(e){}\n})();\n<\/script>";
+  // 23.11.2026: @telcB2_imtihon_bot xaridorlari (exam_quiet — sahifaga imtihon funksiyasi quietPage() qo'shgan belgi bor) uchun «4) Nur Schreiben» rejimi ko'rsatilmaydi; Schreiben Gesamte va Nur schriftlich ichida qoladi
+  if(await SWG){if(html.indexOf("[Uu]stozga yuboril")>=0)html+="<script>window.__NO_NURSW=1<\/script>";html+="<script src=\"sw.js?v=4\" charset=\"utf-8\"><\/script>";}
+  // «👥 Hozir kim imtihonda» + qaysi Teil (17.11.2026): telc/live.js eski tugma o'rniga
+  html+="<script>window.__LIVE="+JSON.stringify({mode:"exam",initData:init}).replace(/</g,"\\u003c")+"<\/script><script src=\"live.js?v=1\" charset=\"utf-8\"><\/script>";
+  document.open();document.write(html);document.close();
+})();
+</script></body></html>

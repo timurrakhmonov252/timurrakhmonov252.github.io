@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://timurrakhmonov252.github.io/sitemap.xml
