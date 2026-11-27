@@ -96,3 +96,9 @@ Added 20.11.2026. telc B2 «Schriftlicher Ausdruck»: a random Beschwerde topic,
   `/webhook` (@Shogirtlarim_uchun_bot: /start, /panel; sir `bot_state.main_wh_secret`), `/setup` (cron_secret; `what`: set | info | test).
 - Jadvallar: `main_users`, `main_visits`, `main_stats` (kun 21:00 da yopiladi, SQL `main_day()`); SQL: `main_open`, `main_ping`, `main_day_rows`. Eski statistika begona serverda qoldi (ko'chirib bo'lmadi).
 - `ochiq` funksiyasi endi zaxira (ishlatilmaydi). `#k=` shaxsiy havolalar va `telc/me.bin` (Behzodning nusxasi) ustozning qarori bilan 28.11.2026 da o'chirildi. Sayt endi begona `hveicvjjqiehjxkwqobr` serveriga umuman murojaat qilmaydi — uni qaytarmang.
+
+## 28.11.2026 — sayt ustozning o'z akkauntiga ko'chirildi
+- Repo endi `timurrakhmonov252/timurrakhmonov252.github.io` (ustozniki), sayt: https://timurrakhmonov252.github.io/ . Eski `osonyodlash/osonyodlash.github.io` boshqa odamniki — u yerda faqat yo'naltirish sahifasi qoldirildi, hech narsa qaytarmang va u yerga murojaat qilmang.
+- Serverlardagi manzillar yangilandi: `platforma`, `ilova`, `schreiben`, `zentrale`, `simulyator`, `mehnatkash`/`dangasalar` (panel endi `platforma/admin`). `imtihon` manzilni `EXAM_SITE` sirridan oladi (= https://timurrakhmonov252.github.io/telc/).
+- `ochiq`, `src`, `devsrc`, `exampack` — o'chirilgan stub'lar.
+- Asosiy bot tokeni 28.11.2026 da yangilandi (`bot_state.main_token`), webhook — `platforma/webhook`.
