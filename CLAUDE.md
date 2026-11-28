@@ -102,3 +102,9 @@ Added 20.11.2026. telc B2 «Schriftlicher Ausdruck»: a random Beschwerde topic,
 - Serverlardagi manzillar yangilandi: `platforma`, `ilova`, `schreiben`, `zentrale`, `simulyator`, `mehnatkash`/`dangasalar` (panel endi `platforma/admin`). `imtihon` manzilni `EXAM_SITE` sirridan oladi (= https://timurrakhmonov252.github.io/telc/).
 - `ochiq`, `src`, `devsrc`, `exampack` — o'chirilgan stub'lar.
 - Asosiy bot tokeni 28.11.2026 da yangilandi (`bot_state.main_token`), webhook — `platforma/webhook`.
+
+## 28.11.2026 (kechqurun) — kunlik bepul imtihon, exam.bin manzili, tarqatma
+- `exam.bin` ichida `ai.js` va `yangi-yil.mp3` hali eski `osonyodlash.github.io` dan yuklanardi → Mündlich hammada «Yuklab bo'lmadi». Yangi manzilga almashtirildi va qayta shifrlandi.
+- `imtihon` (v53): 🎁 bepul sinov endi **kuniga 1 marta** (Samarqand kuni), faqat kanal (t.me/timur_lehrer, `FREE_CHANNEL`) obunachilariga; obuna bo'lmagan → `FREESUB` sahifasi. Schreiben/Sprechen — faqat pullik obunada. Kanal a'zoligi @timur_lehrer_bot tokeni bilan tekshiriladi.
+- `fn_source` jadvalida `imtihon` (joriy) va `imtihon_prev` (oldingi) manba kodlari saqlanadi: `select body from fn_source where name='imtihon'`. Supabase deploy o'z domenidan import qilmaydi — deploy uchun to'liq kodni yuborish kerak.
+- @timur_lehrer_bot ga ulangan 19 kishiga 2 ta xabar yuborildi (bepul imtihon + taklif bonuslari). `tarqat`, `tekshir`, `fnsrc` funksiyalari — o'chirilgan stub'lar.
