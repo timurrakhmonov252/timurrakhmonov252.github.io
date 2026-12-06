@@ -152,6 +152,8 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
   if(DJ&&DJ.multi) html+=hbScript(await getDev(W));
   // «👥 Hozir kim shug'ullanyapti» (17.11.2026): telc/live.js
   if(init) html+="<script>window.__LIVE="+JSON.stringify({mode:"tg",initData:init}).replace(/</g,"\\u003c")+"<\/script><script src=\"live.js?v=1\" charset=\"utf-8\"><\/script>";
+  // «🎓 Ustoz uchun» menyu bo'limi (07.12.2026): telc/ustoz.js — faqat ustozga ko'rinadi (server tekshiradi)
+  if(init) html+="<script>window.__USTOZ="+JSON.stringify({initData:init}).replace(/</g,"\\u003c")+"<\/script><script src=\"ustoz.js?v=1\" charset=\"utf-8\"><\/script>";
   document.open(); document.write(html); document.close();
 })();
 </script></body></html>

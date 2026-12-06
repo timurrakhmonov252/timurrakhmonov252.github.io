@@ -65,7 +65,7 @@ function initData() {
   try { if (d) sessionStorage.setItem("men_init", d); else d = sessionStorage.getItem("men_init") || ""; } catch (e) {}
   return d;
 }
-try { if (W && W.BackButton) { W.BackButton.show(); W.BackButton.onClick(() => { location.href = "admin.html"; }); } } catch (e) {}
+try { if (W && W.BackButton) { W.BackButton.show(); W.BackButton.onClick(() => { let b = "admin.html"; try { b = sessionStorage.getItem("men_back") || b; } catch (e) {} location.href = b; }); } } catch (e) {}
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 // ---- localStorage (xato bo'lsa ham ishlayveradi)
