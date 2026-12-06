@@ -71,6 +71,8 @@
       }
     }
   }catch(e){}
+  // Lesen Teil 3: o'quvchi C o'rniga S yozsa ham to'g'ri hisoblanadi (S → C), ustoz qarori 06.12.2026.
+  try{var L3S='.replace(/[^a-lx]/g,"")';if(html.indexOf(L3S)>=0)html=html.split(L3S).join('.replace(/s/g,"c").replace(/[^a-lx]/g,"")')}catch(e){}
   // Bir martalik Lesen Teil 1 — faqat 1–15 biletlar aralash (19.11.2026). Server bu o'quvchiga odatdagi bir martalik Lesen 1 (scope L1)
   // sahifasini beradi; bu yerda biletlar 1–15 bilan cheklanadi (1a kabi variantlar kirmaydi). Natija ketgach server ruxsatni yopadi.
   try{
