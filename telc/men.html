@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>🎤 Mening Sprechenim</title><meta name="robots" content="noindex">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--tx:#1b2333;--mu:#6b7489;--ln:#e3e7f0;--ac:#3b6ef5;--ok:#1f9d55;--bad:#d64545;--warn:#c98a00}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--tx);padding-bottom:74px}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--ln);padding:10px 14px}
+header h1{font-size:17px;margin:0}header .s{font-size:12px;color:var(--mu)}
+.bar{height:6px;background:var(--ln);border-radius:9px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+main{max-width:760px;margin:0 auto;padding:12px 14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--ln);display:flex;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;padding:9px 2px 8px;font:12px inherit;color:var(--mu);cursor:pointer}nav button b{display:block;font-size:20px}nav button.on{color:var(--ac);font-weight:600}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+h2{font-size:16px;margin:4px 0 10px}h3{font-size:14px;margin:12px 0 6px;color:var(--mu)}
+.mu{color:var(--mu);font-size:13px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln);background:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--tx)}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}.btn.g{background:var(--ok);border-color:var(--ok);color:#fff}.btn.r{color:var(--bad);border-color:#f0c4c4}
+.btn:disabled{opacity:.5}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;-webkit-overflow-scrolling:touch}
+.days button{flex:none;width:44px;height:52px;border:1px solid var(--ln);background:#fff;border-radius:11px;font:inherit;font-size:12px;color:var(--mu);cursor:pointer}
+.days button b{display:block;font-size:16px;color:var(--tx)}.days button.on{border-color:var(--ac);box-shadow:0 0 0 2px #3b6ef533}.days button.done{background:#e3f6ea}.days button.done b{color:var(--ok)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--ln)}.task:last-child{border:0}
+.task input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--ok)}.task .tt{flex:1}.task .tt small{display:block;color:var(--mu);font-size:12px}
+.task a{color:var(--ac);font-size:13px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.ph{padding:9px 0;border-bottom:1px solid var(--ln);display:flex;gap:8px;align-items:flex-start}.ph:last-child{border:0}
+.ph .de{font-weight:600}.ph .uz{font-size:13px;color:var(--mu)}.ph .t{flex:1}
+.ic{border:0;background:var(--bg);border-radius:9px;width:36px;height:36px;font-size:17px;cursor:pointer;flex:none}
+.fc{text-align:center;padding:26px 14px}.fc .uz{font-size:18px;margin-bottom:14px}.fc .de{font-size:19px;font-weight:700;color:var(--ac);min-height:28px}
+.seg{display:flex;background:var(--bg);border-radius:10px;padding:3px;margin-bottom:10px}.seg button{flex:1;border:0;background:none;padding:7px;border-radius:8px;font:inherit;font-size:13px;cursor:pointer;color:var(--mu)}.seg button.on{background:#fff;color:var(--tx);font-weight:600;box-shadow:0 1px 2px #0001}
+.q{border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.q .qq{font-weight:600}.q .qu{font-size:12px;color:var(--mu)}.q .ans{margin-top:8px;background:#f7f9ff;border-radius:9px;padding:9px 10px;font-size:14px}
+.res{margin-top:8px;border-top:1px dashed var(--ln);padding-top:8px;font-size:14px}
+.fx{background:#fff6f6;border-radius:8px;padding:6px 9px;margin:5px 0;font-size:13px}.fx s{color:var(--bad)}.fx b{color:var(--ok)}.fx i{display:block;color:var(--mu);font-style:normal;font-size:12px}
+.better{background:#eefaf2;border-radius:8px;padding:7px 9px;margin:6px 0;font-size:14px}
+.chat{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.m{max-width:88%;padding:9px 12px;border-radius:14px;font-size:15px}.m.ai{background:#fff;border:1px solid var(--ln);align-self:flex-start;border-bottom-left-radius:4px}
+.m.me{background:#dfe8ff;align-self:flex-end;border-bottom-right-radius:4px}.m .fxb{margin-top:6px}.m small{display:block;color:var(--mu);font-size:11px;margin-top:3px}
+.mic{width:76px;height:76px;border-radius:50%;border:0;background:var(--ac);color:#fff;font-size:30px;cursor:pointer;box-shadow:0 4px 14px #3b6ef555}
+.mic.on{background:var(--bad);animation:pu 1.2s infinite}@keyframes pu{50%{box-shadow:0 0 0 12px #d6454522}}
+.inp{display:flex;gap:6px;margin-top:8px}.inp input{flex:1;padding:10px;border:1px solid var(--ln);border-radius:10px;font:inherit;min-width:0}
+.sc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}.sc div{background:var(--bg);border-radius:9px;padding:6px 2px;text-align:center;font-size:11px;color:var(--mu)}.sc b{display:block;font-size:16px;color:var(--tx)}
+.scen{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 12px;border:1px solid var(--ln);border-radius:12px;margin-bottom:7px;background:#fff;cursor:pointer}
+.scen small{display:block;color:var(--mu);font-size:12px}.pill{font-size:11px;background:var(--bg);color:var(--mu);border-radius:20px;padding:2px 8px;white-space:nowrap}
+.msg{padding:50px 16px;text-align:center;color:var(--mu)}
+.tip{background:#fff8e6;border-radius:10px;padding:9px 11px;font-size:13px;margin-bottom:10px}
+textarea{width:100%;min-height:90px;padding:10px;border:1px solid var(--ln);border-radius:10px;font:inherit}
+</style></head><body>
+<header><h1>🎤 Mening Sprechenim</h1><div class="s" id="hs">2 haftalik intensiv reja</div><div class="bar"><i id="pbar"></i></div></header>
+<main id="app"><div class="msg">Yuklanmoqda…</div></main>
+<nav id="nav" hidden>
+  <button data-t="plan" class="on"><b>📅</b>Reja</button>
+  <button data-t="ph"><b>💬</b>Iboralar</button>
+  <button data-t="iv"><b>🎯</b>Ish suhbati</button>
+  <button data-t="ai"><b>🤖</b>AI suhbat</button>
+</nav>
+<script>
+"use strict";
+const FN = "https://yhljeyxcporqienvdjax.supabase.co/functions/v1/mening";
+const W = window.Telegram && Telegram.WebApp;
+try { W.ready(); W.expand(); } catch (e) {}
+function initData() {
+  let d = (W && W.initData) || "";
+  try { if (d) sessionStorage.setItem("men_init", d); else d = sessionStorage.getItem("men_init") || ""; } catch (e) {}
+  return d;
+}
+try { if (W && W.BackButton) { W.BackButton.show(); W.BackButton.onClick(() => { location.href = "admin.html"; }); } } catch (e) {}
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// ---- localStorage (xato bo'lsa ham ishlayveradi)
+const ST = {
+  get(k, d) { try { const v = localStorage.getItem("men_" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("men_" + k, JSON.stringify(v)); } catch (e) {} },
+};
+
+// =================== MA'LUMOTLAR ===================
+// 14 kunlik iboralar (har kuni 10 ta)
+const DAYS = [
+ { t: "O‘zini tanishtirish", p: [
+  ["Darf ich mich kurz vorstellen? Mein Name ist Timur Rakhmonov.", "O‘zimni qisqacha tanishtirsam maylimi? Ismim Timur Rakhmonov."],
+  ["Ich komme aus Samarkand, das liegt in Usbekistan.", "Men Samarqanddanman, u O‘zbekistonda joylashgan."],
+  ["Ich bin verheiratet und habe ein Kind. Wir erwarten bald unser zweites Kind.", "Uylanganman, bitta farzandim bor. Tez orada ikkinchi farzandimizni kutyapmiz."],
+  ["Ich habe Medizin studiert und im Gesundheitswesen gearbeitet.", "Tibbiyotda o‘qiganman va sog‘liqni saqlash tizimida ishlaganman."],
+  ["Zuletzt war ich als Leiter für zwanzig Polikliniken zuständig.", "Oxirgi paytda yigirmata poliklinikaga rahbar edim."],
+  ["Außerdem habe ich in Moskau Ingenieurwesen studiert.", "Bundan tashqari, Moskvada muhandislik bo‘yicha o‘qiganman."],
+  ["Seit Dezember besuche ich einen Deutschkurs in Berlin.", "Dekabrdan beri Berlinda nemis tili kursiga qatnayapman."],
+  ["Mein Ziel ist es, hier als Arzt zu arbeiten.", "Maqsadim — bu yerda shifokor bo‘lib ishlash."],
+  ["In meiner Freizeit unterrichte ich gern und lese viel.", "Bo‘sh vaqtimda dars berishni yaxshi ko‘raman va ko‘p o‘qiyman."],
+  ["Ich freue mich, Sie kennenzulernen.", "Siz bilan tanishganimdan xursandman."] ] },
+ { t: "Ish suhbati 1: motivatsiya", p: [
+  ["Ich habe Ihre Stellenanzeige auf Indeed gesehen.", "E’loningizni Indeed’da ko‘rdim."],
+  ["Die Stelle passt sehr gut zu meiner Situation.", "Bu lavozim mening vaziyatimga juda mos keladi."],
+  ["Ich suche eine Teilzeitstelle mit etwa zwanzig Stunden pro Woche.", "Haftasiga taxminan yigirma soatlik yarim stavkali ish qidiryapman."],
+  ["Ich arbeite gern im Team, aber auch selbstständig.", "Jamoada ham, mustaqil ham ishlashni yoqtiraman."],
+  ["Ich bin zuverlässig, pünktlich und belastbar.", "Ishonchli, vaqtga rioya qiladigan va chidamliman."],
+  ["Ich lerne schnell und bin offen für Neues.", "Tez o‘rganaman va yangiliklarga ochiqman."],
+  ["Meine Stärke ist, dass ich gut organisieren kann.", "Kuchli tomonim — yaxshi tashkil qila olaman."],
+  ["Als Leiter habe ich gelernt, auch unter Druck ruhig zu bleiben.", "Rahbar sifatida bosim ostida ham xotirjam qolishni o‘rgandim."],
+  ["Manchmal bin ich zu perfektionistisch, aber daran arbeite ich.", "Ba’zan haddan tashqari mukammallikka intilaman, lekin buning ustida ishlayapman."],
+  ["Ich möchte mich langfristig in Deutschland weiterentwickeln.", "Germaniyada uzoq muddat rivojlanmoqchiman."] ] },
+ { t: "Ish suhbati 2: vaqt, maosh, savollar", p: [
+  ["Ich kann sofort anfangen.", "Darhol boshlay olaman."],
+  ["Vormittags habe ich Unterricht, nachmittags bin ich flexibel.", "Ertalab darsim bor, tushdan keyin bo‘shman."],
+  ["Am Wochenende kann ich auch arbeiten.", "Dam olish kunlari ham ishlay olaman."],
+  ["Ich habe eine Aufenthaltserlaubnis und darf zwanzig Stunden pro Woche arbeiten.", "Yashash ruxsatim bor va haftasiga yigirma soat ishlashim mumkin."],
+  ["Mir ist wichtig, dass die Stelle sozialversicherungspflichtig ist.", "Men uchun ish ijtimoiy sug‘urtali bo‘lishi muhim."],
+  ["Was wäre der Stundenlohn?", "Soatbay maosh qancha bo‘ladi?"],
+  ["Wie sieht ein typischer Arbeitstag aus?", "Odatiy ish kuni qanday o‘tadi?"],
+  ["Gibt es eine Einarbeitung?", "Ishga o‘rgatish bormi?"],
+  ["Wann kann ich mit einer Rückmeldung rechnen?", "Qachon javob kutsam bo‘ladi?"],
+  ["Vielen Dank für das Gespräch. Ich würde mich sehr freuen, bei Ihnen zu arbeiten.", "Suhbat uchun rahmat. Sizda ishlashdan juda xursand bo‘lardim."] ] },
+ { t: "Telefonda gaplashish", p: [
+  ["Guten Tag, hier spricht Timur Rakhmonov.", "Assalomu alaykum, Timur Rakhmonov gapiryapman."],
+  ["Ich rufe wegen Ihrer Anzeige an.", "E’loningiz bo‘yicha qo‘ng‘iroq qilyapman."],
+  ["Könnten Sie mich bitte mit Frau Becker verbinden?", "Iltimos, meni Frau Becker bilan ulay olasizmi?"],
+  ["Entschuldigung, die Verbindung ist schlecht. Können Sie das wiederholen?", "Kechirasiz, aloqa yomon. Takrorlay olasizmi?"],
+  ["Könnten Sie bitte etwas langsamer sprechen?", "Iltimos, biroz sekinroq gapira olasizmi?"],
+  ["Ich hätte gern einen Termin.", "Uchrashuvga yozilmoqchi edim."],
+  ["Passt Ihnen Dienstag um zehn Uhr?", "Seshanba soat o‘nda sizga qulaymi?"],
+  ["Leider kann ich zu dem Termin nicht. Geht es auch etwas später?", "Afsuski, o‘sha vaqtga kela olmayman. Biroz keyinroq bo‘ladimi?"],
+  ["Darf ich kurz zusammenfassen: Donnerstag, 14 Uhr, Raum 3.", "Qisqacha takrorlasam: payshanba, soat 14, 3-xona."],
+  ["Vielen Dank, auf Wiederhören!", "Katta rahmat, xayr (telefonda)!"] ] },
+ { t: "Idoralar: Anmeldung, Ausländerbehörde", p: [
+  ["Ich möchte mich an meiner neuen Adresse anmelden.", "Yangi manzilimga ro‘yxatdan o‘tmoqchiman."],
+  ["Hier ist meine Wohnungsgeberbestätigung.", "Mana uy egasining tasdiqnomasi."],
+  ["Ich möchte meine Aufenthaltserlaubnis verlängern.", "Yashash ruxsatimni uzaytirmoqchiman."],
+  ["Mein Visum läuft Ende März ab.", "Vizam mart oxirida tugaydi."],
+  ["Ich habe den Sprachkurs um zwei Monate verlängert.", "Til kursini ikki oyga uzaytirdim."],
+  ["Meine Frau ist schwanger und darf bald nicht mehr fliegen.", "Xotinim homilador va tez orada uchishi mumkin bo‘lmaydi."],
+  ["Welche Unterlagen brauche ich dafür?", "Buning uchun qanday hujjatlar kerak?"],
+  ["Ich habe alle Dokumente dabei.", "Barcha hujjatlarim yonimda."],
+  ["Bekomme ich eine Fiktionsbescheinigung, bis der Antrag bearbeitet ist?", "Ariza ko‘rib chiqilguncha vaqtinchalik guvohnoma olamanmi?"],
+  ["Könnten Sie mir das bitte schriftlich geben?", "Iltimos, buni yozma ravishda bera olasizmi?"] ] },
+ { t: "Krankenkasse va sug‘urta", p: [
+  ["Ich möchte Mitglied bei Ihrer Krankenkasse werden.", "Sizning sug‘urta kassangizga a’zo bo‘lmoqchiman."],
+  ["Ich habe ab nächster Woche einen Teilzeitjob.", "Keyingi haftadan yarim stavkali ishim bor."],
+  ["Mein Arbeitgeber braucht eine Mitgliedsbescheinigung.", "Ish beruvchimga a’zolik guvohnomasi kerak."],
+  ["Ich möchte meine Frau familienversichern.", "Xotinimni oilaviy sug‘urtaga qo‘shmoqchiman."],
+  ["Sie hat kein eigenes Einkommen.", "Uning o‘z daromadi yo‘q."],
+  ["Ist die Geburt, auch ein Kaiserschnitt, vollständig abgedeckt?", "Tug‘ruq, kesarcha kesish ham, to‘liq qoplanadimi?"],
+  ["Ab wann gilt der Versicherungsschutz?", "Sug‘urta qachondan kuchga kiradi?"],
+  ["Wann bekommen wir die Versichertenkarte?", "Sug‘urta kartasini qachon olamiz?"],
+  ["Hier ist unsere Heiratsurkunde mit Übersetzung.", "Mana nikoh guvohnomamiz tarjimasi bilan."],
+  ["Kann ich das auch online beantragen?", "Buni onlayn ham topshirsam bo‘ladimi?"] ] },
+ { t: "Ayolim uchun: shifokor va tug‘ruq", p: [
+  ["Meine Frau ist in der zweiundzwanzigsten Schwangerschaftswoche.", "Xotinim homiladorlikning 22-haftasida."],
+  ["Wir suchen eine Frauenärztin, die neue Patientinnen aufnimmt.", "Yangi bemorlarni qabul qiladigan ayol-ginekolog qidiryapmiz."],
+  ["Ein Kaiserschnitt ist geplant, weil sie schon einen hatte.", "Kesarcha kesish rejalashtirilgan, chunki u avval ham shunday tuqqan."],
+  ["Wir möchten sie zur Geburt in Ihrer Klinik anmelden.", "Uni tug‘ruq uchun klinikangizga yozdirmoqchimiz."],
+  ["Sie spricht noch nicht gut Deutsch. Ich übersetze für sie.", "U hali nemischani yaxshi gapirmaydi. Men unga tarjima qilaman."],
+  ["Hier ist ihr Mutterpass.", "Mana uning homiladorlik pasporti (Mutterpass)."],
+  ["Wir suchen auch eine Hebamme für die Nachsorge.", "Tug‘ruqdan keyingi parvarish uchun doya ham qidiryapmiz."],
+  ["Seit gestern hat sie leichte Bauchschmerzen.", "Kechadan beri qornida yengil og‘riq bor."],
+  ["Ist das normal oder sollen wir sofort kommen?", "Bu normalmi yoki darhol kelishimiz kerakmi?"],
+  ["Darf ich bei der Geburt dabei sein?", "Tug‘ruq paytida yonida bo‘lsam bo‘ladimi?"] ] },
+ { t: "Uy-joy", p: [
+  ["Ich interessiere mich für die Wohnung in Ihrer Anzeige.", "E’loningizdagi kvartiraga qiziqyapman."],
+  ["Ist die Wohnung noch frei?", "Kvartira hali bo‘shmi?"],
+  ["Wie hoch ist die Warmmiete?", "Kommunal xizmatlar bilan ijara qancha?"],
+  ["Sind die Nebenkosten inklusive?", "Qo‘shimcha xarajatlar narxga kiritilganmi?"],
+  ["Wie hoch ist die Kaution?", "Garov puli qancha?"],
+  ["Wir sind eine Familie mit bald zwei Kindern.", "Biz tez orada ikki farzandli oilamiz."],
+  ["Wir rauchen nicht und haben keine Haustiere.", "Chekmaymiz va uy hayvonimiz yo‘q."],
+  ["Ab wann könnten wir einziehen?", "Qachondan ko‘chib kirishimiz mumkin?"],
+  ["Ich kann eine Arbeitsbestätigung und Kontoauszüge vorlegen.", "Ish joyidan tasdiqnoma va bank ko‘chirmalarini ko‘rsata olaman."],
+  ["Die Heizung funktioniert nicht. Könnten Sie jemanden schicken?", "Isitish ishlamayapti. Kimnidir yubora olasizmi?"] ] },
+ { t: "Ishda: hamkasblar va ko‘rsatmalar", p: [
+  ["Entschuldigung, ich bin neu hier. Können Sie mir das zeigen?", "Kechirasiz, men bu yerda yangiman. Ko‘rsatib bera olasizmi?"],
+  ["Habe ich das richtig verstanden, dass …?", "To‘g‘ri tushundimmi, …?"],
+  ["Könnten Sie das noch einmal erklären?", "Yana bir bor tushuntira olasizmi?"],
+  ["Wo finde ich die Lieferscheine?", "Yetkazib berish varaqalarini qayerdan topaman?"],
+  ["Ich bin mit diesem Auftrag fertig. Was soll ich als Nächstes machen?", "Bu buyurtmani tugatdim. Keyin nima qilay?"],
+  ["Mir ist ein Fehler passiert. Es tut mir leid.", "Xato qilib qo‘ydim. Kechirasiz."],
+  ["Kann ich meine Schicht mit jemandem tauschen?", "Smenamni kimdir bilan almashsam bo‘ladimi?"],
+  ["Ich muss morgen zum Arzt. Kann ich später kommen?", "Ertaga shifokorga borishim kerak. Kechroq kelsam bo‘ladimi?"],
+  ["Ich habe mich krankgemeldet und schicke die Krankmeldung.", "Kasallik haqida xabar berdim va kasallik varaqasini yuboraman."],
+  ["Danke für die Hilfe, das ist sehr nett.", "Yordam uchun rahmat, juda yaxshi."] ] },
+ { t: "Fikr bildirish va bahslashish", p: [
+  ["Meiner Meinung nach ist das eine gute Idee.", "Mening fikrimcha, bu yaxshi g‘oya."],
+  ["Ich sehe das ein bisschen anders.", "Men buni biroz boshqacha ko‘raman."],
+  ["Da gebe ich Ihnen völlig recht.", "Bu borada siz mutlaqo haqsiz."],
+  ["Das stimmt zwar, aber man muss auch bedenken, dass …", "Bu to‘g‘ri, lekin shuni ham hisobga olish kerakki, …"],
+  ["Ein großer Vorteil ist, dass …", "Katta afzalligi shundaki, …"],
+  ["Ein Nachteil könnte sein, dass …", "Kamchiligi shunda bo‘lishi mumkinki, …"],
+  ["Aus meiner Erfahrung in Usbekistan kann ich sagen, dass …", "O‘zbekistondagi tajribamdan aytishim mumkinki, …"],
+  ["Wie sehen Sie das?", "Siz bunga qanday qaraysiz?"],
+  ["Was halten Sie davon, wenn wir …?", "Agar biz … qilsak, nima deysiz?"],
+  ["Zusammenfassend kann man sagen, dass …", "Xulosa qilib aytish mumkinki, …"] ] },
+ { t: "Tibbiyot 1: anamnez", p: [
+  ["Was führt Sie heute zu uns?", "Bugun sizni bizga nima olib keldi?"],
+  ["Seit wann haben Sie die Beschwerden?", "Shikoyatlar qachondan beri bor?"],
+  ["Können Sie mir zeigen, wo genau es wehtut?", "Aynan qayeri og‘riyotganini ko‘rsata olasizmi?"],
+  ["Wie würden Sie den Schmerz beschreiben – stechend, drückend oder brennend?", "Og‘riqni qanday tasvirlaysiz — sanchiqli, siquvchi yoki kuydiruvchi?"],
+  ["Auf einer Skala von eins bis zehn – wie stark sind die Schmerzen?", "Birdan o‘ngacha shkalada — og‘riq qanchalik kuchli?"],
+  ["Strahlt der Schmerz irgendwohin aus?", "Og‘riq biror joyga tarqaladimi?"],
+  ["Haben Sie Vorerkrankungen?", "Avvalgi kasalliklaringiz bormi?"],
+  ["Nehmen Sie regelmäßig Medikamente ein?", "Muntazam dori ichasizmi?"],
+  ["Haben Sie Allergien, zum Beispiel gegen Medikamente?", "Allergiyangiz bormi, masalan dorilarga?"],
+  ["Rauchen Sie oder trinken Sie Alkohol?", "Chekasizmi yoki spirtli ichimlik ichasizmi?"] ] },
+ { t: "Tibbiyot 2: bemorga tushuntirish", p: [
+  ["Ich würde Sie jetzt gern untersuchen.", "Endi sizni ko‘rikdan o‘tkazmoqchiman."],
+  ["Bitte machen Sie den Oberkörper frei.", "Iltimos, belgacha yechining."],
+  ["Atmen Sie bitte tief ein und aus.", "Iltimos, chuqur nafas oling va chiqaring."],
+  ["Wir müssen noch ein Blutbild und ein EKG machen.", "Yana qon tahlili va EKG qilishimiz kerak."],
+  ["Das ist eine Ultraschalluntersuchung, sie tut nicht weh.", "Bu ultratovush tekshiruvi, og‘riqsiz."],
+  ["Es besteht der Verdacht auf eine Blinddarmentzündung.", "Ko‘richak yallig‘lanishiga gumon bor."],
+  ["Machen Sie sich bitte keine Sorgen, wir kümmern uns um Sie.", "Iltimos, xavotir olmang, biz sizga g‘amxo‘rlik qilamiz."],
+  ["Haben Sie noch Fragen?", "Yana savollaringiz bormi?"],
+  ["Nehmen Sie die Tabletten dreimal täglich nach dem Essen.", "Tabletkalarni kuniga uch marta ovqatdan keyin iching."],
+  ["Wenn es schlimmer wird, kommen Sie bitte sofort wieder.", "Agar ahvol yomonlashsa, iltimos, darhol qayta keling."] ] },
+ { t: "Tibbiyot 3: hamkasbga bemorni taqdim etish", p: [
+  ["Ich möchte Ihnen Herrn Müller vorstellen, einen 58-jährigen Patienten.", "Sizga 58 yoshli bemor Herr Müller’ni taqdim qilmoqchiman."],
+  ["Er stellte sich mit seit zwei Stunden bestehenden Thoraxschmerzen vor.", "U ikki soatdan beri davom etayotgan ko‘krak og‘rig‘i bilan murojaat qildi."],
+  ["Die Schmerzen strahlen in den linken Arm aus.", "Og‘riq chap qo‘lga tarqaladi."],
+  ["An Vorerkrankungen sind eine arterielle Hypertonie und ein Diabetes mellitus Typ 2 bekannt.", "Avvalgi kasalliklardan arterial gipertoniya va 2-tur qandli diabet ma’lum."],
+  ["Die Familienanamnese ist positiv für Herzinfarkt.", "Oilaviy anamnezda infarkt bor."],
+  ["Meine Verdachtsdiagnose ist ein akutes Koronarsyndrom.", "Taxminiy tashxisim — o‘tkir koronar sindrom."],
+  ["Differenzialdiagnostisch kommen eine Lungenembolie oder eine Aortendissektion in Frage.", "Differensial tashxis sifatida o‘pka emboliyasi yoki aorta qatlamlanishi bo‘lishi mumkin."],
+  ["Ich würde ein EKG schreiben und Troponin bestimmen.", "EKG yozib, troponinni aniqlagan bo‘lardim."],
+  ["Als Therapie schlage ich vor, …", "Davolash sifatida … ni taklif qilaman."],
+  ["Wären Sie damit einverstanden?", "Bunga rozimisiz?"] ] },
+ { t: "Vaqt yutish va suhbatni ushlab turish", p: [
+  ["Das ist eine gute Frage. Lassen Sie mich kurz überlegen.", "Yaxshi savol. Bir oz o‘ylab olay."],
+  ["Wie soll ich sagen …", "Qanday desam …"],
+  ["Mir fällt das Wort gerade nicht ein, aber ich meine …", "So‘z hozir esimga kelmayapti, lekin men … ni nazarda tutyapman."],
+  ["Mit anderen Worten: …", "Boshqacha aytganda: …"],
+  ["Wenn ich Sie richtig verstehe, meinen Sie, dass …", "Agar sizni to‘g‘ri tushunsam, … demoqchisiz."],
+  ["Darauf komme ich gleich noch zurück.", "Bunga hozir qaytaman."],
+  ["Um ehrlich zu sein, …", "Rostini aytsam, …"],
+  ["Übrigens, …", "Aytgancha, …"],
+  ["Das hängt davon ab, ob …", "Bu … ga bog‘liq."],
+  ["Kurz gesagt: …", "Qisqasi: …"] ] },
+];
+
+// Kunlik rejadagi ssenariy va qo'shimcha mavzular
+const PLAN = [
+ { ai: "alltag", rec: "O‘zingiz haqingizda 2 daqiqa: kimsiz, oilangiz, nega Germaniyadasiz" },
+ { ai: "lager", rec: "Nega aynan shu ishni xohlaysiz? Kuchli va kuchsiz tomonlaringiz" },
+ { ai: "gastro", rec: "Ish vaqtingiz, qachon boshlay olishingiz, savollaringiz" },
+ { ai: "geburt", rec: "Telefonda termin olish — o‘zingiz bilan dialog o‘ynang" },
+ { ai: "amt", rec: "Ausländerbehörde’da vizani uzaytirish sababini tushuntiring" },
+ { ai: "kasse", rec: "Krankenkasse’ga oilaviy sug‘urtani tushuntiring" },
+ { ai: "geburt", rec: "Xotiningizning holatini shifokorga tushuntiring" },
+ { ai: "wohnung", rec: "Ideal kvartirangizni va oilangizni tasvirlang" },
+ { ai: "lager", rec: "Ishdagi birinchi kuningizni tasavvur qilib gapiring" },
+ { ai: "alltag", rec: "Telc Diskussion: “Homeoffice — ha yoki yo‘q?” (fikr + dalil)" },
+ { ai: "anamnese", rec: "Anamnez savollarini ketma-ket ovoz chiqarib bering (15 ta)" },
+ { ai: "anamnese", rec: "Bemorga tekshiruv va tashxisni oddiy tilda tushuntiring" },
+ { ai: "oberarzt", rec: "Bitta bemorni 2 daqiqada Oberarzt’ga taqdim eting" },
+ { ai: "klinik", rec: "Klinikadagi ish suhbati — o‘zingizni to‘liq taqdim eting" },
+];
+
+// Ish suhbati: o'zini tanishtirish matnlari
+const INTRO = [
+ { t: "Ombor / restoran uchun (45 soniya)", de: "Guten Tag, mein Name ist Timur Rakhmonov. Ich komme aus Samarkand in Usbekistan und lebe seit Dezember in Berlin. Hier besuche ich einen Deutschkurs auf C1-Niveau. Neben dem Kurs möchte ich etwa zwanzig Stunden pro Woche arbeiten, am liebsten nachmittags. In Usbekistan habe ich Medizin studiert und im Gesundheitswesen als Leiter gearbeitet. Dort habe ich gelernt, sorgfältig, pünktlich und auch unter Druck zuverlässig zu arbeiten. Ich arbeite gern im Team, packe gern mit an und lerne schnell. Deshalb denke ich, dass ich gut zu Ihrem Team passe." },
+ { t: "Klinika uchun (90 soniya)", de: "Guten Tag, mein Name ist Timur Rakhmonov. Ich habe an der Medizinischen Universität Samarkand Allgemeinmedizin studiert. Danach habe ich im usbekischen Gesundheitswesen gearbeitet, zuletzt als leitender Facharzt für die Organisation von zwanzig Familienpolikliniken in meinem Bezirk. Zu meinen Aufgaben gehörten die Qualitätssicherung, die Koordination der Ärzte und Screening-Programme, zum Beispiel für Herz-Kreislauf-Erkrankungen. Außerdem habe ich in Moskau einen Master in Gerätetechnik gemacht, deshalb interessiere ich mich besonders für Medizintechnik und Digitalisierung. Zurzeit verbessere ich in Berlin mein Deutsch und bereite mich auf die Fachsprachprüfung und die Kenntnisprüfung vor. Ich möchte gern in Ihrer Klinik hospitieren, den deutschen Klinikalltag kennenlernen und später als Assistenzarzt in der Inneren Medizin arbeiten." },
+];
+// Ish suhbati savollari: [savol, o'zbekcha, namunaviy javob, guruh]
+const QA = [
+ ["Erzählen Sie etwas über sich.", "O‘zingiz haqingizda gapirib bering.", "Gern. Ich heiße Timur Rakhmonov, komme aus Usbekistan und bin seit Dezember in Berlin. Ich habe Medizin studiert und im Gesundheitswesen als Leiter gearbeitet. Jetzt mache ich einen Deutschkurs und suche nebenbei eine Teilzeitstelle.", "Umumiy"],
+ ["Warum möchten Sie bei uns arbeiten?", "Nega bizda ishlamoqchisiz?", "Ihr Unternehmen ist bekannt und zuverlässig, und die Arbeitszeiten passen gut zu meinem Deutschkurs. Außerdem möchte ich im Team arbeiten und dabei mein Deutsch im Alltag verbessern.", "Umumiy"],
+ ["Haben Sie Erfahrung in diesem Bereich?", "Bu sohada tajribangiz bormi?", "Direkt im Lager habe ich noch nicht gearbeitet. Aber ich habe viel Erfahrung mit Organisation, Ordnung und genauen Abläufen. Ich lerne schnell und bin körperlich fit.", "Umumiy"],
+ ["Was sind Ihre Stärken?", "Kuchli tomonlaringiz nima?", "Ich bin zuverlässig und sehr organisiert. Als Leiter musste ich viele Aufgaben gleichzeitig koordinieren. Außerdem bleibe ich auch in stressigen Situationen ruhig.", "Umumiy"],
+ ["Und Ihre Schwächen?", "Kuchsiz tomonlaringiz-chi?", "Manchmal bin ich zu genau und brauche dann etwas mehr Zeit. Ich habe aber gelernt, Prioritäten zu setzen. Und mein Deutsch ist noch nicht perfekt, aber ich lerne jeden Tag.", "Umumiy"],
+ ["Wann können Sie anfangen?", "Qachon boshlay olasiz?", "Ich kann sofort anfangen, zum Beispiel ab nächstem Montag.", "Umumiy"],
+ ["Wie viele Stunden können Sie pro Woche arbeiten?", "Haftasiga necha soat ishlay olasiz?", "Mit meiner Aufenthaltserlaubnis darf ich bis zu zwanzig Stunden pro Woche arbeiten. Vormittags habe ich Unterricht, nachmittags und am Wochenende bin ich flexibel.", "Umumiy"],
+ ["Haben Sie eine Arbeitserlaubnis?", "Ishlash ruxsatingiz bormi?", "Ja, ich habe eine Aufenthaltserlaubnis für einen Sprachkurs. Damit darf ich bis zu zwanzig Stunden pro Woche arbeiten. Ich kann Ihnen das Dokument gern zeigen.", "Umumiy"],
+ ["Können Sie auch im Schichtdienst arbeiten?", "Smenali ishlay olasizmi?", "Ja, Spät- und Wochenendschichten sind für mich kein Problem. Nur vormittags bin ich wegen des Kurses nicht verfügbar.", "Umumiy"],
+ ["Was machen Sie in einer stressigen Situation?", "Stressli vaziyatda nima qilasiz?", "Ich bleibe ruhig, mache mir eine kurze Liste und erledige zuerst das Wichtigste. Wenn ich etwas nicht weiß, frage ich lieber einmal mehr nach, statt einen Fehler zu machen.", "Umumiy"],
+ ["Was sind Ihre Gehaltsvorstellungen?", "Qancha maosh kutyapsiz?", "Ich orientiere mich am üblichen Stundenlohn für diese Stelle. Wichtig ist mir, dass es eine sozialversicherungspflichtige Stelle ist.", "Umumiy"],
+ ["Haben Sie noch Fragen an uns?", "Bizga savollaringiz bormi?", "Ja, gern. Wie sieht ein typischer Arbeitstag aus, und gibt es eine Einarbeitung? Und wann kann ich mit einer Rückmeldung rechnen?", "Umumiy"],
+ ["Erzählen Sie von Ihrem beruflichen Werdegang.", "Kasbiy yo‘lingiz haqida gapirib bering.", "Nach meinem Medizinstudium in Samarkand habe ich im Gesundheitswesen gearbeitet, zuletzt als leitender Spezialist für zwanzig Familienpolikliniken. Davor habe ich in Moskau Werkstofftechnik und Gerätetechnik studiert.", "Klinika"],
+ ["Warum möchten Sie in Deutschland als Arzt arbeiten?", "Nega Germaniyada shifokor bo‘lib ishlamoqchisiz?", "Die medizinische Versorgung in Deutschland hat ein sehr hohes Niveau, und ich möchte mich fachlich weiterentwickeln. Außerdem möchte ich mit meiner Familie langfristig hier leben.", "Klinika"],
+ ["Wie weit sind Sie mit Ihrer Approbation?", "Approbation bo‘yicha qayerdasiz?", "Ich bereite gerade meinen Antrag beim LAGeSo vor und lerne für die Fachsprachprüfung. Danach möchte ich mich auf die Kenntnisprüfung vorbereiten. Eine Hospitation würde mir dabei sehr helfen.", "Klinika"],
+ ["Warum Innere Medizin?", "Nega aynan ichki kasalliklar?", "In meiner Arbeit hatte ich viel mit Herz-Kreislauf- und Stoffwechselerkrankungen zu tun, zum Beispiel bei Screening-Programmen. Die Innere Medizin ist breit und die Basis für viele andere Fächer.", "Klinika"],
+ ["Wie gehen Sie mit Fehlern um?", "Xatolarga qanday munosabatda bo‘lasiz?", "Ich spreche Fehler offen an, informiere sofort den Oberarzt und überlege, wie man so etwas in Zukunft vermeiden kann. Für mich ist die Sicherheit des Patienten am wichtigsten.", "Klinika"],
+ ["Wie würden Sie mit einem schwierigen Patienten umgehen?", "Qiyin bemor bilan qanday ishlaysiz?", "Ich bleibe ruhig und höre zuerst zu. Oft haben Patienten Angst. Ich erkläre alles in einfachen Worten und nehme mir Zeit für ihre Fragen.", "Klinika"],
+];
+
+// =================== HOLAT ===================
+let TAB = "plan", DAY = 0, SCEN = {}, NAME = "";
+function startDay() {
+  let s = ST.get("start", 0);
+  if (!s) { s = Date.now(); ST.set("start", s); }
+  return Math.max(0, Math.min(13, Math.floor((Date.now() - s) / 86400e3)));
+}
+const done = ST.get("done", {}); // "d3t1": true
+const known = ST.get("known", {}); // ibora indeksi: ko'p marta bilindi
+function saveDone() { ST.set("done", done); progress(); }
+function progress() {
+  let n = 0, t = 0;
+  for (let d = 0; d < 14; d++) for (let i = 0; i < 6; i++) { t++; if (done["d" + d + "t" + i]) n++; }
+  $("#pbar").style.width = Math.round(n / t * 100) + "%";
+  $("#hs").textContent = `${NAME ? NAME + " · " : ""}${startDay() + 1}-kun / 14 · bajarildi ${Math.round(n / t * 100)}%`;
+}
+
+// =================== OVOZ ===================
+let player = null, curUrl = null; const ttsCache = {};
+function unlock() {
+  if (!player) { player = new Audio(); player.setAttribute("playsinline", ""); }
+  try { player.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="; const p = player.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+}
+function stopPlay() { try { player && player.pause(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} }
+function speak(text, rate) {
+  stopPlay();
+  try {
+    const u = new SpeechSynthesisUtterance(text); u.lang = "de-DE"; u.rate = rate || 0.92;
+    const v = speechSynthesis.getVoices().filter((x) => /^de/i.test(x.lang)); if (v[0]) u.voice = v.find((x) => /Anna|Helena|Google|Markus|Petra/i.test(x.name)) || v[0];
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch (e) {}
+// AI ovozi (Gemini) — xato bo'lsa brauzer ovozi
+async function sayAI(text) {
+  stopPlay();
+  if (!ST.get("aivoice", true)) return speak(text);
+  try {
+    let url = ttsCache[text];
+    if (!url) {
+      const r = await fetch(FN + "/tts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ initData: initData(), text, voice: ST.get("voice", "Kore") }) });
+      if (!r.ok) throw 0;
+      url = URL.createObjectURL(await r.blob()); ttsCache[text] = url;
+    }
+    if (!player) unlock();
+    player.src = url; const p = player.play(); if (p && p.catch) p.catch(() => speak(text));
+  } catch (e) { speak(text); }
+}
+
+// Ovoz yozish: 16 kHz mono WAV (imtihon botidagi bilan bir xil usul)
+const Rec = {
+  ctx: null, stream: null, node: null, src: null, bufs: [], rate: 16000, on: false, t0: 0,
+  async start() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("nomic");
+    const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } });
+    const AC = window.AudioContext || window.webkitAudioContext;
+    this.ctx = this.ctx || new AC(); if (this.ctx.state === "suspended") this.ctx.resume();
+    this.rate = Math.min(16000, this.ctx.sampleRate || 48000);
+    this.stream = st; this.bufs = []; this.on = true; this.t0 = Date.now();
+    this.src = this.ctx.createMediaStreamSource(st);
+    this.node = this.ctx.createScriptProcessor(4096, 1, 1);
+    this.node.onaudioprocess = (e) => { if (this.on) this.bufs.push(new Float32Array(e.inputBuffer.getChannelData(0))); };
+    this.src.connect(this.node); this.node.connect(this.ctx.destination);
+  },
+  stop() {
+    this.on = false;
+    try { this.src.disconnect(); this.node.disconnect(); } catch (e) {}
+    try { this.stream.getTracks().forEach((t) => t.stop()); } catch (e) {}
+    const inRate = this.ctx ? this.ctx.sampleRate : 48000; let n = 0;
+    for (const b of this.bufs) n += b.length;
+    const all = new Float32Array(n); let o = 0; for (const b of this.bufs) { all.set(b, o); o += b.length; } this.bufs = [];
+    const ratio = inRate / this.rate, len = Math.floor(n / ratio), pcm = new Int16Array(len);
+    for (let i = 0; i < len; i++) {
+      const a = Math.floor(i * ratio), b = Math.min(n, Math.floor((i + 1) * ratio)); let s = 0, c = 0;
+      for (let j = a; j < b; j++) { s += all[j]; c++; }
+      let v = c ? s / c : 0; v = Math.max(-1, Math.min(1, v)); pcm[i] = v < 0 ? v * 0x8000 : v * 0x7fff;
+    }
+    const buf = new ArrayBuffer(44 + pcm.length * 2), d = new DataView(buf), r = this.rate;
+    const w = (p, s) => { for (let k = 0; k < s.length; k++) d.setUint8(p + k, s.charCodeAt(k)); };
+    w(0, "RIFF"); d.setUint32(4, 36 + pcm.length * 2, true); w(8, "WAVE"); w(12, "fmt "); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true);
+    d.setUint32(24, r, true); d.setUint32(28, r * 2, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true); w(36, "data"); d.setUint32(40, pcm.length * 2, true);
+    new Int16Array(buf, 44).set(pcm);
+    return { blob: new Blob([buf], { type: "audio/wav" }), sec: len / r };
+  },
+};
+
+async function post(path, meta, blob) {
+  meta.initData = initData();
+  const opt = { method: "POST" };
+  if (blob) { const fd = new FormData(); fd.append("meta", JSON.stringify(meta)); fd.append("audio", blob, "a.wav"); opt.body = fd; }
+  else { opt.headers = { "content-type": "application/json" }; opt.body = JSON.stringify(meta); }
+  for (let a = 0; a < 2; a++) {
+    try {
+      const r = await fetch(FN + path, opt); const j = await r.json();
+      if (j.ok) return j;
+      if (j.err !== "ai" || a) throw new Error(j.err || "ai");
+    } catch (e) { if (a || (e.message && e.message !== "ai" && e.message !== "Failed to fetch")) throw e; }
+    await new Promise((r) => setTimeout(r, 2000));
+  }
+  throw new Error("ai");
+}
+const errTxt = (e) => ({ nomic: "Mikrofonga ruxsat bering (Telegram sozlamalari).", cap: "Bugungi AI limiti tugadi.", nokey: "AI kaliti topilmadi.", auth: "Sahifani bot ichidan qayta oching." }[e && e.message] || "AI hozir band, birozdan keyin qayta urinib ko‘ring.");
+function fixesHtml(fx) { return (fx || []).map((f) => `<div class="fx"><s>${esc(f.wrong)}</s> → <b>${esc(f.right)}</b>${f.why ? `<i>${esc(f.why)}</i>` : ""}</div>`).join(""); }
+
+// =================== 📅 REJA ===================
+const TASKS = (d) => [
+  ["💬 10 ta yangi ibora + kechagilarni takrorlash", `${d + 1}-kun: ${DAYS[d].t}`, () => { PH_DAY = d; PH_MODE = "card"; go("ph"); }],
+  ["🎯 3 ta ish suhbati savoliga ovozli javob", "Har biriga AI baho beradi", () => go("iv")],
+  ["🤖 AI bilan rolli suhbat (10–15 daq)", SCEN[PLAN[d].ai] ? SCEN[PLAN[d].ai].de : PLAN[d].ai, () => { openScen(PLAN[d].ai); }],
+  ["🎧 Shadowing — 10 daqiqa", "YouTube: Easy German yoki Doktor Deutsch (tibbiy). Har gapni pauza qilib takrorlang", null],
+  ["🎙 2 daqiqa o‘zingizni yozib, eshitib ko‘ring", PLAN[d].rec, null],
+  ["📝 Sprechen AI (imtihon boti) — 1 ta Teil", "@Timur_B2simulyatsiya_bot → Nur mündlich", null],
+];
+function renderPlan() {
+  let h = `<div class="days">` + DAYS.map((x, i) => {
+    let c = 0; for (let t = 0; t < 6; t++) if (done["d" + i + "t" + t]) c++;
+    return `<button data-d="${i}" class="${i === DAY ? "on" : ""} ${c === 6 ? "done" : ""}"><b>${i + 1}</b>${c}/6</button>`;
+  }).join("") + `</div>`;
+  h += `<div class="card"><h2>${DAY + 1}-kun · ${esc(DAYS[DAY].t)}</h2>`;
+  TASKS(DAY).forEach((t, i) => {
+    const k = "d" + DAY + "t" + i;
+    h += `<div class="task"><input type="checkbox" data-k="${k}" ${done[k] ? "checked" : ""}><div class="tt">${t[0]}<small>${esc(t[1])}</small></div>${t[2] ? `<a data-go="${i}">Ochish ›</a>` : ""}</div>`;
+  });
+  h += `</div><div class="tip">💡 Qoida: har kuni kamida <b>30 daqiqa ovoz chiqarib</b> gapiring. Xato qilishdan qo‘rqmang — AI har bir gapingizni tuzatib boradi. Tuzatilgan gaplarni ovoz chiqarib 3 marta takrorlang.</div>`;
+  h += `<div class="card"><h3 style="margin-top:0">⚙️ Sozlamalar</h3><div class="row"><label class="row" style="gap:6px"><input type="checkbox" id="aiv" ${ST.get("aivoice", true) ? "checked" : ""}> AI tabiiy ovozi (Gemini)</label>
+  <select id="vc" class="btn">${["Kore", "Aoede", "Leda", "Charon", "Puck", "Orus"].map((v) => `<option ${ST.get("voice", "Kore") === v ? "selected" : ""}>${v}</option>`).join("")}</select>
+  <button class="btn r" id="rst">Rejani boshidan</button></div></div>`;
+  $("#app").innerHTML = h;
+  document.querySelectorAll(".days button").forEach((b) => b.onclick = () => { DAY = +b.dataset.d; renderPlan(); });
+  document.querySelectorAll(".task input").forEach((c) => c.onchange = () => { done[c.dataset.k] = c.checked; saveDone(); renderPlan(); });
+  document.querySelectorAll("[data-go]").forEach((a) => a.onclick = () => TASKS(DAY)[+a.dataset.go][2]());
+  $("#aiv").onchange = (e) => ST.set("aivoice", e.target.checked);
+  $("#vc").onchange = (e) => { ST.set("voice", e.target.value); for (const k in ttsCache) delete ttsCache[k]; };
+  $("#rst").onclick = () => { if (confirm("Reja 1-kundan qayta boshlansinmi? Belgilar o‘chadi.")) { ST.set("start", Date.now()); for (const k in done) delete done[k]; saveDone(); DAY = 0; renderPlan(); } };
+}
+
+// =================== 💬 IBORALAR ===================
+let PH_DAY = 0, PH_MODE = "list", CARD = null;
+function renderPh() {
+  let h = `<div class="days">` + DAYS.map((x, i) => `<button data-d="${i}" class="${i === PH_DAY ? "on" : ""}"><b>${i + 1}</b>kun</button>`).join("") + `</div>`;
+  h += `<div class="seg"><button data-m="list" class="${PH_MODE === "list" ? "on" : ""}">📖 Ro‘yxat</button><button data-m="card" class="${PH_MODE === "card" ? "on" : ""}">🃏 O‘zimni sinash</button><button data-m="mix" class="${PH_MODE === "mix" ? "on" : ""}">🔁 Hammasini takrorlash</button></div>`;
+  if (PH_MODE === "list") {
+    h += `<div class="card"><h2>${PH_DAY + 1}-kun · ${esc(DAYS[PH_DAY].t)}</h2>` + DAYS[PH_DAY].p.map((p, i) =>
+      `<div class="ph"><div class="t"><div class="de">${esc(p[0])}</div><div class="uz">${esc(p[1])}</div></div><button class="ic" data-s="${i}">🔊</button><button class="ic" data-sl="${i}">🐢</button></div>`).join("") +
+      `</div><div class="tip">Har bir gapni avval eshiting (🔊), keyin sekin variantini (🐢) eshitib, 3 marta ovoz chiqarib takrorlang.</div>`;
+  } else h += `<div class="card fc" id="fc"></div>`;
+  $("#app").innerHTML = h;
+  document.querySelectorAll(".days button").forEach((b) => b.onclick = () => { PH_DAY = +b.dataset.d; CARD = null; renderPh(); });
+  document.querySelectorAll(".seg button").forEach((b) => b.onclick = () => { PH_MODE = b.dataset.m; CARD = null; renderPh(); });
+  document.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => speak(DAYS[PH_DAY].p[+b.dataset.s][0]));
+  document.querySelectorAll("[data-sl]").forEach((b) => b.onclick = () => speak(DAYS[PH_DAY].p[+b.dataset.sl][0], 0.7));
+  if (PH_MODE !== "list") nextCard();
+}
+function nextCard() {
+  if (!CARD) {
+    let pool = [];
+    if (PH_MODE === "card") pool = DAYS[PH_DAY].p.map((p, i) => [PH_DAY, i]);
+    else for (let d = 0; d <= Math.max(PH_DAY, startDay()); d++) DAYS[d].p.forEach((p, i) => { if ((known[d + "_" + i] || 0) < 3) pool.push([d, i]); });
+    pool.sort(() => Math.random() - 0.5);
+    CARD = { q: pool, ok: 0, bad: 0, total: pool.length };
+  }
+  const el = $("#fc"); if (!el) return;
+  if (!CARD.q.length) {
+    el.innerHTML = `<div class="uz">🎉 Tugadi!</div><div class="mu">✅ ${CARD.ok} · ❌ ${CARD.bad}</div><br><button class="btn p" id="again">Yana bir bor</button>`;
+    $("#again").onclick = () => { CARD = null; nextCard(); };
+    if (PH_MODE === "card" && CARD.bad === 0) { done["d" + PH_DAY + "t0"] = true; saveDone(); }
+    return;
+  }
+  const [d, i] = CARD.q[0], p = DAYS[d].p[i];
+  el.innerHTML = `<div class="mu">${CARD.total - CARD.q.length + 1} / ${CARD.total} · ${d + 1}-kun</div><br><div class="uz">${esc(p[1])}</div>
+    <div class="mu" style="margin-bottom:10px">Avval nemischa ovoz chiqarib ayting, keyin tekshiring</div>
+    <div class="de" id="ans"></div><br><div class="row" style="justify-content:center" id="cb"><button class="btn p" id="show">👁 Ko‘rsatish</button></div>`;
+  $("#show").onclick = () => {
+    $("#ans").textContent = p[0]; speak(p[0]);
+    $("#cb").innerHTML = `<button class="ic" id="re">🔊</button><button class="btn r" id="no">❌ Bilmadim</button><button class="btn g" id="yes">✅ Bildim</button>`;
+    $("#re").onclick = () => speak(p[0]);
+    $("#yes").onclick = () => { known[d + "_" + i] = (known[d + "_" + i] || 0) + 1; ST.set("known", known); CARD.ok++; CARD.q.shift(); nextCard(); };
+    $("#no").onclick = () => { known[d + "_" + i] = 0; ST.set("known", known); CARD.bad++; const c = CARD.q.shift(); CARD.q.splice(Math.min(3, CARD.q.length), 0, c); nextCard(); };
+  };
+}
+
+// =================== 🎯 ISH SUHBATI ===================
+let IV_MODE = "qa", IV_G = "Umumiy", ivBusy = false;
+function renderIv() {
+  let h = `<div class="seg"><button data-m="intro" class="${IV_MODE === "intro" ? "on" : ""}">🙋 O‘zini tanishtirish</button><button data-m="qa" class="${IV_MODE === "qa" ? "on" : ""}">❓ Savol-javob</button></div>`;
+  if (IV_MODE === "intro") {
+    h += INTRO.map((x, i) => `<div class="card"><h2>${esc(x.t)}</h2><div style="font-size:15px">${esc(x.de)}</div><div class="row" style="margin-top:10px"><button class="btn" data-s="${i}">🔊 Eshitish</button><button class="btn p" data-r="${i}">🎤 Aytib ko‘rish</button></div><div class="res" id="ir${i}" hidden></div></div>`).join("");
+    h += `<div class="tip">Matnni yodlang, keyin 🎤 bosib ovoz chiqarib ayting — AI xatolaringizni tuzatadi va baho beradi. Maqsad: qog‘ozga qaramay, bemalol aytish.</div>`;
+  } else {
+    h += `<div class="seg"><button data-g="Umumiy" class="${IV_G === "Umumiy" ? "on" : ""}">🏭 Ombor / restoran</button><button data-g="Klinika" class="${IV_G === "Klinika" ? "on" : ""}">🩺 Klinika</button></div>`;
+    QA.forEach((q, i) => {
+      if (q[3] !== IV_G) return;
+      h += `<div class="q"><div class="qq">${esc(q[0])}</div><div class="qu">${esc(q[1])}</div>
+      <div class="row" style="margin-top:8px"><button class="ic" data-s="${i}">🔊</button><button class="btn" data-a="${i}">👁 Namuna</button><button class="btn p" data-r="${i}">🎤 Javob berish</button></div>
+      <div class="ans" id="a${i}" hidden>${esc(q[2])} <button class="ic" data-sa="${i}" style="width:30px;height:30px;font-size:14px">🔊</button></div><div class="res" id="r${i}" hidden></div></div>`;
+    });
+    h += `<div class="tip">Avval o‘zingiz javob bering (🎤), keyin namunani ko‘ring. Namunani so‘zma-so‘z yodlash shart emas — mazmunini o‘z so‘zlaringiz bilan ayting.</div>`;
+  }
+  $("#app").innerHTML = h;
+  document.querySelectorAll(".seg button[data-m]").forEach((b) => b.onclick = () => { IV_MODE = b.dataset.m; renderIv(); });
+  document.querySelectorAll(".seg button[data-g]").forEach((b) => b.onclick = () => { IV_G = b.dataset.g; renderIv(); });
+  if (IV_MODE === "intro") {
+    document.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => sayAI(INTRO[+b.dataset.s].de));
+    document.querySelectorAll("[data-r]").forEach((b) => b.onclick = () => recCheck(b, $("#ir" + b.dataset.r), "Stellen Sie sich bitte kurz vor.", INTRO[+b.dataset.r].de));
+  } else {
+    document.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => sayAI(QA[+b.dataset.s][0]));
+    document.querySelectorAll("[data-sa]").forEach((b) => b.onclick = () => speak(QA[+b.dataset.sa][2]));
+    document.querySelectorAll("[data-a]").forEach((b) => b.onclick = () => { const a = $("#a" + b.dataset.a); a.hidden = !a.hidden; });
+    document.querySelectorAll("[data-r]").forEach((b) => b.onclick = () => recCheck(b, $("#r" + b.dataset.r), QA[+b.dataset.r][0], QA[+b.dataset.r][2]));
+  }
+}
+async function recCheck(btn, out, q, model) {
+  if (ivBusy && !Rec.on) return;
+  if (!Rec.on) {
+    try { unlock(); stopPlay(); await Rec.start(); } catch (e) { out.hidden = false; out.innerHTML = `<span class="bad">${errTxt(e)}</span>`; return; }
+    ivBusy = true; btn.textContent = "⏹ To‘xtatish"; btn.classList.add("r"); btn.classList.remove("p"); return;
+  }
+  const { blob, sec } = Rec.stop();
+  btn.textContent = "⏳ Tekshirilmoqda…"; btn.disabled = true;
+  out.hidden = false; out.innerHTML = `<span class="mu">AI tekshiryapti…</span>`;
+  try {
+    const r = await post("/check", { q, model, sec }, blob);
+    const sc = Math.max(0, Math.min(10, +r.score || 0));
+    out.innerHTML = `<div><b class="${sc >= 7 ? "ok" : sc >= 5 ? "" : "bad"}">${sc}/10</b> · ${esc(r.summary)}</div>
+      ${r.heard ? `<div class="mu" style="margin-top:6px">🗣 Siz: “${esc(r.heard)}”</div>` : ""}${fixesHtml(r.fixes)}
+      ${r.better ? `<div class="better">✨ ${esc(r.better)} <button class="ic" style="width:30px;height:30px;font-size:14px" data-b>🔊</button></div>` : ""}`;
+    const bb = out.querySelector("[data-b]"); if (bb) bb.onclick = () => speak(r.better);
+    if (IV_MODE === "qa") { const k = "iv_" + startDay(); const n = ST.get(k, 0) + 1; ST.set(k, n); if (n >= 3) { done["d" + startDay() + "t1"] = true; saveDone(); } }
+  } catch (e) { out.innerHTML = `<span class="bad">${errTxt(e)}</span>`; }
+  btn.disabled = false; btn.textContent = "🎤 Qayta javob berish"; btn.classList.remove("r"); btn.classList.add("p"); ivBusy = false;
+}
+
+// =================== 🤖 AI SUHBAT ===================
+let CH = null; // {scen, hist:[], busy, ended}
+function renderAi() {
+  if (!CH) {
+    const rec = PLAN[startDay()].ai;
+    let h = `<div class="tip">Vaziyatni tanlang. AI rolni o‘ynaydi, siz 🎤 bosib gapirasiz. Har bir javobingizdan keyin xatolaringiz va to‘g‘ri varianti ko‘rsatiladi. Oxirida “Yakunlash” — umumiy baho va uy vazifasi.</div>`;
+    h += Object.entries(SCEN).map(([k, v]) => `<div class="scen" data-k="${k}"><div>${esc(v.de)}${k === rec ? ' <span class="pill" style="background:#e3f6ea;color:var(--ok)">bugungi</span>' : ""}</div><span>›</span></div>`).join("");
+    const hist = ST.get("evals", []);
+    if (hist.length) h += `<h3>📈 Oxirgi natijalar</h3><div class="card">` + hist.slice(-8).reverse().map((e) => `<div class="ph"><div class="t"><div class="de">${esc(e.n)} · ${e.s}/25 · ${esc(e.lv)}</div><div class="uz">${new Date(e.t).toLocaleDateString("uz-UZ")} · ${esc(SCEN[e.k] ? SCEN[e.k].de : e.k)}</div></div></div>`).join("") + `</div>`;
+    $("#app").innerHTML = h;
+    document.querySelectorAll(".scen").forEach((b) => b.onclick = () => openScen(b.dataset.k));
+    return;
+  }
+  const s = SCEN[CH.scen] || {};
+  let h = `<div class="row" style="justify-content:space-between;margin-bottom:8px"><button class="btn" id="back">‹ Orqaga</button><b style="font-size:14px;flex:1;text-align:center">${esc(s.de || "")}</b></div><div class="chat" id="chat">`;
+  CH.hist.forEach((m, i) => {
+    if (m.role === "ai") h += `<div class="m ai">${esc(m.text)} <button class="ic" style="width:28px;height:28px;font-size:13px" data-p="${i}">🔊</button></div>`;
+    else h += `<div class="m me">${esc(m.text)}${m.fb ? `<div class="fxb">${fixesHtml(m.fb.fixes)}${m.fb.better && m.fb.better !== m.text ? `<div class="better">✨ ${esc(m.fb.better)}</div>` : ""}${m.fb.tip ? `<small>💡 ${esc(m.fb.tip)}</small>` : ""}</div>` : ""}</div>`;
+  });
+  if (CH.busy) h += `<div class="m ai mu">…</div>`;
+  h += `</div><div id="ev"></div>`;
+  if (!CH.ended) {
+    h += `<div style="text-align:center;margin-top:6px"><button class="mic ${Rec.on ? "on" : ""}" id="mic" ${CH.busy ? "disabled" : ""}>${Rec.on ? "⏹" : "🎤"}</button><div class="mu" id="mst">${Rec.on ? "Gapiring… tugatgach yana bosing" : CH.busy ? "AI o‘ylayapti…" : "Bosing va gapiring"}</div></div>
+    <div class="inp"><input id="txt" placeholder="…yoki yozib yuboring"><button class="btn" id="snd">➤</button></div>`;
+  }
+  h += `<div class="row" style="margin-top:12px;justify-content:center">${!CH.ev && CH.hist.filter((m) => m.role === "me").length >= 2 ? `<button class="btn g" id="fin">🏁 Yakunlash va baho</button>` : ""}<button class="btn" id="new">🔄 Qaytadan</button></div>`;
+  $("#app").innerHTML = h;
+  if (CH.ev) showEval(CH.ev);
+  $("#back").onclick = () => { if (Rec.on) Rec.stop(); stopPlay(); CH = null; renderAi(); };
+  $("#new").onclick = () => openScen(CH.scen);
+  document.querySelectorAll("[data-p]").forEach((b) => b.onclick = () => sayAI(CH.hist[+b.dataset.p].text));
+  const mic = $("#mic"); if (mic) mic.onclick = micClick;
+  const snd = $("#snd"); if (snd) snd.onclick = () => { const v = $("#txt").value.trim(); if (v) sendTurn(null, 0, v); };
+  const txt = $("#txt"); if (txt) txt.onkeydown = (e) => { if (e.key === "Enter") snd.click(); };
+  const fin = $("#fin"); if (fin) fin.onclick = finish;
+  window.scrollTo(0, document.body.scrollHeight);
+}
+function openScen(k) {
+  TAB = "ai"; navOn();
+  const s = SCEN[k]; if (!s) return;
+  CH = { scen: k, hist: [{ role: "ai", text: s.start }], busy: false, ended: false };
+  unlock(); renderAi(); sayAI(s.start);
+}
+async function micClick() {
+  if (CH.busy) return;
+  if (!Rec.on) {
+    try { stopPlay(); unlock(); await Rec.start(); } catch (e) { alert(errTxt(e)); return; }
+    renderAi(); return;
+  }
+  const { blob, sec } = Rec.stop();
+  if (sec < 0.8) { renderAi(); return; }
+  sendTurn(blob, sec, "");
+}
+async function sendTurn(blob, sec, text) {
+  const hist = CH.hist.map((m) => ({ role: m.role, text: m.text }));
+  let mine = null;
+  if (text) { mine = { role: "me", text }; CH.hist.push(mine); }
+  CH.busy = true; renderAi();
+  try {
+    const r = await post("/chat", { scen: CH.scen, hist, text, sec: Math.round(sec) }, blob);
+    if (!mine) { mine = { role: "me", text: r.heard || "(eshitilmadi)" }; CH.hist.push(mine); }
+    mine.fb = { fixes: r.fixes, better: r.better, tip: r.tip };
+    if (r.reply) CH.hist.push({ role: "ai", text: r.reply });
+    if (r.end) CH.ended = true;
+    CH.busy = false; renderAi();
+    if (r.reply) sayAI(r.reply);
+    const k = "ai_" + startDay(); const n = ST.get(k, 0) + 1; ST.set(k, n); if (n >= 8) { done["d" + startDay() + "t2"] = true; saveDone(); }
+  } catch (e) {
+    CH.busy = false; renderAi(); const m = $("#mst"); if (m) m.innerHTML = `<span class="bad">${errTxt(e)}</span>`;
+  }
+}
+async function finish() {
+  if (Rec.on) Rec.stop();
+  CH.ended = true; CH.busy = true; renderAi(); $("#ev").innerHTML = `<div class="card mu">📊 Baholanmoqda…</div>`;
+  try {
+    const r = await post("/eval", { scen: CH.scen, hist: CH.hist.map((m) => ({ role: m.role, text: m.text })) });
+    CH.ev = r.ev || {}; CH.busy = false;
+    const sc = CH.ev.scores || {}, sum = ["inhalt", "fluss", "korrekt", "wortschatz", "hoeflich"].reduce((a, k) => a + (+sc[k] || 0), 0);
+    const ev = ST.get("evals", []); ev.push({ t: Date.now(), k: CH.scen, s: sum, lv: CH.ev.niveau || "", n: SCEN[CH.scen].de.split(":")[0] }); ST.set("evals", ev.slice(-60));
+    renderAi();
+  } catch (e) { CH.busy = false; renderAi(); $("#ev").innerHTML = `<div class="card bad">${errTxt(e)}</div>`; }
+}
+function showEval(e) {
+  const sc = e.scores || {}, keys = [["inhalt", "Mazmun"], ["fluss", "Ravonlik"], ["korrekt", "Grammatika"], ["wortschatz", "Lug‘at"], ["hoeflich", "Uslub"]];
+  const sum = keys.reduce((a, k) => a + (+sc[k[0]] || 0), 0);
+  $("#ev").innerHTML = `<div class="card"><h2>📊 Natija: ${sum}/25 · ${esc(e.niveau || "")}</h2>
+   <div class="sc">${keys.map((k) => `<div><b>${+sc[k[0]] || 0}</b>${k[1]}</div>`).join("")}</div>
+   <div>${esc(e.summary || "")}</div>
+   ${(e.good || []).length ? `<h3>✅ Yaxshi tomonlar</h3>` + e.good.map((g) => `<div>• ${esc(g)}</div>`).join("") : ""}
+   ${(e.fixes || []).length ? `<h3>🛠 Takrorlanadigan xatolar</h3>` + fixesHtml(e.fixes) : ""}
+   ${(e.phrases || []).length ? `<h3>💬 Sizga kerak bo‘lgan iboralar</h3>` + e.phrases.map((p, i) => `<div class="ph"><div class="t de">${esc(p)}</div><button class="ic" data-ep="${i}">🔊</button></div>`).join("") : ""}
+   ${(e.homework || []).length ? `<h3>📝 Ertangi vazifa</h3>` + e.homework.map((g) => `<div>• ${esc(g)}</div>`).join("") : ""}</div>`;
+  document.querySelectorAll("[data-ep]").forEach((b) => b.onclick = () => speak(e.phrases[+b.dataset.ep]));
+}
+
+// =================== NAVIGATSIYA ===================
+function navOn() { document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.t === TAB)); }
+function go(t) { TAB = t; navOn(); render(); window.scrollTo(0, 0); }
+function render() { stopPlay(); if (TAB === "plan") renderPlan(); else if (TAB === "ph") renderPh(); else if (TAB === "iv") renderIv(); else renderAi(); }
+document.querySelectorAll("nav button").forEach((b) => b.onclick = () => { if (Rec.on) Rec.stop(); go(b.dataset.t); });
+
+(async function boot() {
+  try {
+    const r = await fetch(FN + "/me", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ initData: initData() }) }).then((x) => x.json());
+    if (!r.ok) {
+      $("#app").innerHTML = `<div class="msg">${r.err === "notme" ? "⛔ Bu sahifa faqat ustoz uchun." : "⚠️ Sahifani bot ichidan oching: /panel → 🎤 Mening Sprechenim"}</div>`;
+      return;
+    }
+    SCEN = r.scen || {}; NAME = r.name || "";
+  } catch (e) { $("#app").innerHTML = `<div class="msg">⚠️ Internet aloqasini tekshiring.</div>`; return; }
+  DAY = startDay(); PH_DAY = DAY;
+  $("#nav").hidden = false; progress(); render();
+})();
+</script>
+</body></html>

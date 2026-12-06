@@ -108,3 +108,8 @@ Added 20.11.2026. telc B2 «Schriftlicher Ausdruck»: a random Beschwerde topic,
 - `imtihon` (v53): 🎁 bepul sinov endi **kuniga 1 marta** (Samarqand kuni), faqat kanal (t.me/timur_lehrer, `FREE_CHANNEL`) obunachilariga; obuna bo'lmagan → `FREESUB` sahifasi. Schreiben/Sprechen — faqat pullik obunada. Kanal a'zoligi @timur_lehrer_bot tokeni bilan tekshiriladi.
 - `fn_source` jadvalida `imtihon` (joriy) va `imtihon_prev` (oldingi) manba kodlari saqlanadi: `select body from fn_source where name='imtihon'`. Supabase deploy o'z domenidan import qilmaydi — deploy uchun to'liq kodni yuborish kerak.
 - @timur_lehrer_bot ga ulangan 19 kishiga 2 ta xabar yuborildi (bepul imtihon + taklif bonuslari). `tarqat`, `tekshir`, `fnsrc` funksiyalari — o'chirilgan stub'lar.
+
+## 07.12.2026 — 🎤 «Mening Sprechenim» (faqat ustoz uchun)
+- `telc/men.html` — ustozning shaxsiy 2 haftalik Sprechen mashq sahifasi: 📅 14 kunlik reja (belgilar localStorage'da), 💬 kunlik iboralar (14×10, kartochka bilan o'zini sinash), 🎯 ish suhbati (o'zini tanishtirish matnlari, ombor/restoran va klinika savollari + namunaviy javoblar, 🎤 javobni AI tekshiradi), 🤖 AI rolli suhbat (10 ta vaziyat: ombor/restoran/klinika suhbati, Anamnez, Oberarzt, Ausländerbehörde, Krankenkasse, tug'ruqxona, uy-joy, smalltalk; har javobdan keyin xatolar tuzatmasi, oxirida baho).
+- Kirish: admin panel (`/panel`) → «🎤 Mening Sprechenim» tugmasi. initData `sessionStorage.men_init` orqali o'tadi.
+- Server: Supabase `yhljeyxcporqienvdjax`, funksiya `mening` (`/me`, `/chat`, `/check`, `/eval`, `/tts`). Faqat `EXAM_TEACHER_ID` ga ruxsat (boshqalar → `notme`). Gemini kalitlari va modellari Sprechen bilan bir xil; `ai_turns` ga `bot = 'mening'` bilan yoziladi, kuniga 400 so'rov chegarasi.
