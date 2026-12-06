@@ -72,7 +72,10 @@
     }
   }catch(e){}
   // Lesen Teil 3: o'quvchi C o'rniga S yozsa ham to'g'ri hisoblanadi (S → C), ustoz qarori 06.12.2026.
-  try{var L3S='.replace(/[^a-lx]/g,"")';if(html.indexOf(L3S)>=0)html=html.split(L3S).join('.replace(/s/g,"c").replace(/[^a-lx]/g,"")')}catch(e){}
+  try{var L3S='.replace(/[^a-lx]/g,"")';if(html.indexOf(L3S)>=0)html=html.split(L3S).join('.replace(/[авсенкхіј]/g,function(m){return "abcehkxij"["авсенкхіј".indexOf(m)]}).replace(/s/g,"c").replace(/[^a-lx]/g,"")')}catch(e){}
+  // Bir martalik Lesen Teil 3 (06.12.2026, ustoz qarori): javob to'liq bo'lmasa ham (kamida 1 harf) tekshirib, keyingi biletga o'taveradi —
+  // yozilmagan savollar xato hisoblanadi. Bo'sh joy/vergul bilan yozsa ham sig'ishi uchun maydon 40 belgigacha; kirillcha А В С Е Н К Х lotinchaga aylanadi (yuqorida).
+  try{if(html.indexOf('kind:"lesen3"')>=0){html=html.split('if(u.length<10)').join('if(u.length<1)').split('maxlength="14"').join('maxlength="40"').split('"10 ta harf kiriting (A–L yoki X)."').join('"Kamida bitta javob harfini kiriting (A–L yoki X)."')}}catch(e){}
   // Bir martalik Lesen Teil 1 — faqat 1–15 biletlar aralash (19.11.2026). Server bu o'quvchiga odatdagi bir martalik Lesen 1 (scope L1)
   // sahifasini beradi; bu yerda biletlar 1–15 bilan cheklanadi (1a kabi variantlar kirmaydi). Natija ketgach server ruxsatni yopadi.
   try{
