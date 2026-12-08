@@ -204,7 +204,7 @@
     if (data && data.exam && !window.__aiB1Loaded && b1User(data.exam)) {
       el.innerHTML = '<div style="padding:40px 16px;text-align:center;font:600 16px -apple-system,system-ui,sans-serif;color:#5b6577">⏳ telc B1 · Sprechen yuklanmoqda…</div>';
       var sc = document.createElement("script");
-      sc.src = AI_BASE + "ai_b1.js?v=1";
+      sc.src = AI_BASE + "ai_b1.js?v=2";
       sc.onload = function () { try { window.AISprech.mount(el, data); } catch (e) { el.innerHTML = '<div class="ai-err">⚠️ Yuklashda xato. Botni yopib, qayta oching.</div>'; } };
       sc.onerror = function () { el.innerHTML = '<div style="padding:40px 16px;text-align:center">⚠️ Internet aloqasini tekshiring va botni qayta oching.</div>'; };
       document.head.appendChild(sc);

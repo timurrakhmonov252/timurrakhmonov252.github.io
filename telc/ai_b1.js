@@ -252,7 +252,7 @@
     }
     function examHome() {
       stopPlay(); S = null; removeBar();
-      if (teil > 3) return exDone(done.slice());
+      if (teil > 3) { var rr = exDone(done.slice()); swCard(); return rr; }
       if (teil === 1) {
         var t1 = B1T1;
         root.innerHTML = examHead() +
@@ -260,6 +260,7 @@
           '<p><i>Stellen Sie sich vor und lernen Sie Ihre Gesprächspartnerin / Ihren Gesprächspartner kennen.</i></p>' +
           '<p style="color:#1b2333"><b>Themen:</b> ' + esc(t1.points) + '</p><p style="color:#8a93a6">' + esc(t1.pointsUz) + '</p><button class="ai-btn" id="aigo">🎙 Boshlash</button></div>';
         root.querySelector("#aigo").onclick = function () { begin(t1); };
+        swCard();
         return;
       }
       var L = teil === 2 ? T2 : T3;
@@ -271,6 +272,15 @@
         (teil === 2 ? "Mavzu tasodifiy tanlandi. Sizga bitta odamning fikri (matn) beriladi: avval uni o'z so'zlaringiz bilan aytib bering, keyin o'z fikringiz va tajribangizni ayting. Imtihon oluvchi boshqa odamning fikrini aytadi — u bilan suhbatlashasiz (taxminan 5–6 daqiqa)." : "Mavzu tasodifiy tanlandi. Imtihon oluvchi bilan birgalikda reja tuzasiz: barcha punktlar bo'yicha taklif bering, uning takliflariga javob bering va oxirida kelishib oling (taxminan 5–6 daqiqa).") +
         '</p><button class="ai-btn" id="aigo">🎙 Boshlash</button></div>';
       root.querySelector("#aigo").onclick = function () { begin(t); };
+      swCard();
+    }
+    // 08.12.2026: ✍️ B1 Schreiben (sw_b1.js, server schreiben_b1) — imtihon sahifasining tepasida karta
+    function swCard() {
+      if (!EX) return;
+      var put = function () { try { if (window.B1SW && !root.querySelector(".b1sw-card")) window.B1SW.card(root); } catch (e) {} };
+      if (window.B1SW) return put();
+      window.__B1SW_INIT = EX.initData || "";
+      var sc = document.createElement("script"); sc.src = "https://timurrakhmonov252.github.io/telc/sw_b1.js?v=1"; sc.onload = put; document.head.appendChild(sc);
     }
     // 21.11.2026 (ustoz so'rovi): imtihon tugagach, past ball olgan o'quvchiga AI tahlili — xatolar va to'g'risi,
     // nega past ball olgani (o'zbekcha), maslahatlar, maslahatlar va foydali iboralar. Natija avval odatdagidek yuboriladi (EX.onDone),

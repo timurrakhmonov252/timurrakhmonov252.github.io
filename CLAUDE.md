@@ -114,3 +114,10 @@ Added 20.11.2026. telc B2 «Schriftlicher Ausdruck»: a random Beschwerde topic,
 - Kirish: admin panel (`/panel`) → «🎤 Mening Sprechenim» tugmasi. initData `sessionStorage.men_init` orqali o'tadi.
 - Server: Supabase `yhljeyxcporqienvdjax`, funksiya `mening` (`/me`, `/chat`, `/check`, `/eval`, `/tts`). Faqat `EXAM_TEACHER_ID` ga ruxsat (boshqalar → `notme`). Gemini kalitlari va modellari Sprechen bilan bir xil; `ai_turns` ga `bot = 'mening'` bilan yoziladi, kuniga 400 so'rov chegarasi.
 - 07.12.2026: asosiy platforma menyusida (#drw, «Xatolarim» ostida) **«🎓 Ustoz uchun»** bo'limi — `telc/ustoz.js` (`telc/index.html` yuklaydi). `mening/me` ok qaytarsagina (faqat ustoz) ko'rinadi, bosilsa `men.html` ochiladi; orqaga — `sessionStorage.men_back` (platforma yoki admin panel). `app.bin` o'zgarmagan.
+
+## 08.12.2026 — ✍️ telc B1 Schreiben (AI) — faqat B1 o'quvchilar
+- B1 o'quvchilar (`B1_IDS` / `bot_state.sprechen_b1_users`) imtihon botidagi «Nur mündlich» sahifasida (ai_b1.js) tepada «✍️ telc B1 · Schreiben (AI)» kartasini ko'radi → `telc/sw_b1.js` (to'liq ekran oynasi).
+- Format: 34 ta shaxsiy xat mavzusi (`telc/sw_b1_topics.json`, ustoz PDF «Themen Schreiben telc B1»), mavzu tasodifiy, 30 daqiqa (avtomatik topshirish), 4 band, ~100+ so'z, copy-paste taqiqlangan. Holat `localStorage.b1sw_state`.
+- Server: Supabase funksiya `schreiben_b1` (`/check`, `/result`, `/devcheck`). Ruxsat: `sprechen_b1_users` ro'yxati + `exam_access` muddati tugamagan (ustoz har doim). Baholash: 3 mezon A–D (5/3/1/0 ×3) = 45, I = D → 0. Natija `schreiben_results` ga (`mode='B1'`, `exam_id='b1…'`), ustozga va o'quvchiga Telegramda.
+- Kunlik limit: 5 ta xat (`bot_state.schreiben_b1_daylimit`). B2 Schreiben (`schreiben`, `sw.js`) o'zgarmagan.
+- Yangi o'quvchi qo'shish B1 Sprechen bilan bir xil (yuqoridagi 4 qadam) — Schreiben avtomatik ochiladi.
