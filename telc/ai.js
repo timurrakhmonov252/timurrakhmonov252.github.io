@@ -192,7 +192,7 @@
 
   // 26.11.2026: telc B1 Sprechen (ustoz so'rovi) — faqat B1_IDS dagi o'quvchi imtihon botida B2 o'rniga ai_b1.js (B1 imtihoni) ni oladi.
   // Boshqa o'quvchilar uchun hech narsa o'zgarmaydi. Server tomoni: sprechen_b1 funksiyasi (bot_state.sprechen_b1_users bilan tekshiradi).
-  var B1_IDS = ["5596845456"];
+  var B1_IDS = ["5596845456", "8662699342"];
   var AI_BASE = (function () { try { var s = document.currentScript && document.currentScript.src; if (s && /\/ai\.js/.test(s)) return s.replace(/ai\.js.*$/, ""); } catch (e) {} return "https://timurrakhmonov252.github.io/telc/"; })();
   function b1User(EX) {
     var id = "";
