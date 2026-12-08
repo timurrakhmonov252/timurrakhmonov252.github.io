@@ -121,3 +121,7 @@ Added 20.11.2026. telc B2 «Schriftlicher Ausdruck»: a random Beschwerde topic,
 - Server: Supabase funksiya `schreiben_b1` (`/check`, `/result`, `/devcheck`). Ruxsat: `sprechen_b1_users` ro'yxati + `exam_access` muddati tugamagan (ustoz har doim). Baholash: 3 mezon A–D (5/3/1/0 ×3) = 45, I = D → 0. Natija `schreiben_results` ga (`mode='B1'`, `exam_id='b1…'`), ustozga va o'quvchiga Telegramda.
 - Kunlik limit: 5 ta xat (`bot_state.schreiben_b1_daylimit`). B2 Schreiben (`schreiben`, `sw.js`) o'zgarmagan.
 - Yangi o'quvchi qo'shish B1 Sprechen bilan bir xil (yuqoridagi 4 qadam) — Schreiben avtomatik ochiladi.
+
+## 08.12.2026 — Google Meet xabari (yangi o'quvchilar)
+- `kirish` funksiyasi (@timur_lehrer_bot /start → havolalar) havolalardan keyin har bir yangi o'quvchiga `telc/img/google_meet.jpg` rasmini «Google Meet dasturini yuklab oling — shu dasturdan foydalanamiz» xabari va App Store / Google Play tugmalari bilan yuboradi.
+- Bitta odamga qo'lda: `kirish/meet` (`{tg_id}`, sarlavha `x-lehrer-key`).
