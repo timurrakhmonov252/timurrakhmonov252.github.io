@@ -142,6 +142,7 @@
       try { var AC = window.AudioContext || window.webkitAudioContext; media.ctx = media.ctx || new AC(); media.ctx.resume(); } catch (e) {}
       try { aiPlayer.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="; var p = aiPlayer.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
       var ra = document.getElementById("jf-ra"); if (ra) { var p2 = ra.play(); if (p2 && p2.catch) p2.catch(function () {}); }
+      try { var fe = fbEl(); if (!fb.playing) { fe.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="; var p3 = fe.play(); if (p3 && p3.catch) p3.catch(function () {}); } } catch (e) {}
     }
     function stopMedia() { try { media.rec = false; clearInterval(media.tmr); if (media.stream) media.stream.getTracks().forEach(function (t) { t.stop(); }); if (rtc.cam) rtc.cam.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} }
     function level(v) { var b = document.getElementById("jf-lv"); if (b) b.style.width = Math.min(100, v * 220) + "%"; }
@@ -173,12 +174,12 @@
           if (!media.rec) return;
           var sec = (Date.now() - media.t0) / 1000;
           var tb = document.getElementById("jf-tm"); if (tb) tb.textContent = mmss(sec) + " / " + mmss(turn.max);
-          if (!rtc.ok && media.relayBuf.length && !media.sending) {
+          if (media.relayBuf.length && !media.sending) {
             var ch = media.relayBuf; media.relayBuf = [];
             var pcm = down(ch, media.ctx.sampleRate, 8000);
             media.sending = true;
             post("/chunk", { room: R.id, turn: turn.id, seq: ++media.seq, pcm: i16b64(pcm) }).then(function () { media.sending = false; }, function () { media.sending = false; });
-          } else if (rtc.ok) media.relayBuf = [];
+          }
           if (sec >= turn.max) recStop(true);
         }, 1200);
         render(true);
@@ -204,15 +205,44 @@
       };
       send1(0);
     }
-    // Zaxira ovozni eshitish (8 kHz bo'laklar)
+    // Zaxira ovozni eshitish (8 kHz bo'laklar).
+    // 09.12.2026: Web Audio o'rniga <audio> element — iPhone'da mikrofon ochiq turganda Web Audio ovozi quloq dinamigiga (juda past) ketardi,
+    // natijada bir o'quvchi sherigini eshitmasdi. Bo'laklar navbatga yig'iladi, ovoz kuchaytiriladi va ketma-ket chalinadi.
+    var fb = { q: [], playing: false, el: null };
+    function fbEl() {
+      if (!fb.el) { fb.el = new Audio(); fb.el.setAttribute("playsinline", ""); fb.el.preload = "auto"; fb.el.volume = 1; }
+      return fb.el;
+    }
     function playChunk(b64) {
       try {
-        var bin = atob(b64), n = bin.length >> 1, ctx = media.ctx; if (!ctx || !n) return;
-        var buf = ctx.createBuffer(1, n, 8000), ch = buf.getChannelData(0);
-        for (var i = 0; i < n; i++) { var v = bin.charCodeAt(i * 2) | (bin.charCodeAt(i * 2 + 1) << 8); if (v >= 0x8000) v -= 0x10000; ch[i] = v / 0x8000; }
-        var s = ctx.createBufferSource(); s.buffer = buf; s.connect(ctx.destination);
-        var at = Math.max(ctx.currentTime + 0.1, play.t); s.start(at); play.t = at + buf.duration;
+        var bin = atob(b64), n = bin.length >> 1; if (!n) return;
+        var a = new Int16Array(n);
+        for (var i = 0; i < n; i++) { var v = bin.charCodeAt(i * 2) | (bin.charCodeAt(i * 2 + 1) << 8); if (v >= 0x8000) v -= 0x10000; a[i] = v; }
+        fb.q.push(a);
+        if (!fb.playing) fbNext();
       } catch (e) {}
+    }
+    function fbNext() {
+      if (!fb.q.length) { fb.playing = false; return; }
+      var tot = 0; fb.q.forEach(function (c) { tot += c.length; });
+      var m = new Int16Array(tot), o = 0; fb.q.forEach(function (c) { m.set(c, o); o += c.length; }); fb.q = [];
+      var pk = 1; for (var i = 0; i < m.length; i++) { var x = m[i] < 0 ? -m[i] : m[i]; if (x > pk) pk = x; }
+      var g = Math.min(6, 28000 / pk);
+      if (g > 1.05) for (var j = 0; j < m.length; j++) m[j] = Math.max(-32767, Math.min(32767, Math.round(m[j] * g)));
+      var url = URL.createObjectURL(wav(m, 8000)), el = fbEl();
+      fb.playing = true;
+      el.onended = el.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) {} fbNext(); };
+      el.src = url;
+      var p = el.play();
+      if (p && p.catch) p.catch(function () { fb.playing = false; fbAsk(); });
+    }
+    function fbAsk() {
+      if (document.getElementById("jf-unmute")) return;
+      var b = document.createElement("button");
+      b.id = "jf-unmute"; b.textContent = "🔊 Sherigingiz ovozini yoqish";
+      b.style.cssText = "position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:9999;border:0;border-radius:14px;background:#e53935;color:#fff;font:700 16px system-ui;padding:14px 18px;box-shadow:0 6px 20px rgba(0,0,0,.25)";
+      b.onclick = function () { b.remove(); unlockAudio(); fbNext(); };
+      document.body.appendChild(b);
     }
 
     // ================= 4) WebRTC (jonli ovoz + video)
