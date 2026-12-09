@@ -7,7 +7,7 @@
    Sherik 60 s ko'rinmasa — joriy Teil'dan yakka AI rejimi (ai.js) davom etadi. Server: Supabase funksiya «juftlik». */
 (function () {
   var FN = "https://yhljeyxcporqienvdjax.supabase.co/functions/v1/juftlik";
-  var KN = { present: "Präsentation", ask: "Savol", answer: "Javob", danswer: "Javob", reply: "Munosabat", plan: "Reja" };
+  var KN = { present: "Präsentation", ask: "Savol", answer: "Javob", danswer: "Javob", reply: "Munosabat", plan: "Reja", extra: "Qo'shimcha fikr" };
 
   function start(el, data, K) {
     K.css(); css();
@@ -131,7 +131,15 @@
         media.src = media.ctx.createMediaStreamSource(media.recStream);
         media.proc = media.ctx.createScriptProcessor(4096, 1, 1);
         media.proc.onaudioprocess = function (e) {
-          if (!media.rec) { if (media.talk) media.relayBuf.push(new Float32Array(e.inputBuffer.getChannelData(0))); return; }
+          if (!media.rec) {
+            if (media.talk) {
+              var dt = new Float32Array(e.inputBuffer.getChannelData(0)); media.relayBuf.push(dt);
+              var pk = 0; for (var j = 0; j < dt.length; j += 32) pk = Math.max(pk, Math.abs(dt[j]));
+              if (pk > 0.04) media.hang = 3;
+              if (media.hang > 0) { media.hang--; media.talkBufs.push(dt); media.talkVoiced += dt.length / media.ctx.sampleRate; }
+            }
+            return;
+          }
           var d = new Float32Array(e.inputBuffer.getChannelData(0));
           media.bufs.push(d); media.relayBuf.push(d);
           var lv = 0; for (var i = 0; i < d.length; i += 64) lv = Math.max(lv, Math.abs(d[i])); level(lv);
@@ -210,7 +218,7 @@
     function talkWanted(st) { return !!(R && R.status === "live" && st && st.step === "turn" && st.turn && st.teil >= 2 && st.turn.who !== myRole && !finished); }
     function talkOn(st) {
       if (media.talk || media.rec) return;
-      media.talk = true; media.talkTurn = st.turn.id;
+      media.talk = true; media.talkTurn = st.turn.id; media.talkBufs = []; media.talkVoiced = 0; media.hang = 0;
       getMic().then(function () {
         if (!media.talk) return;
         try { media.ctx.resume(); } catch (e) {}
@@ -220,6 +228,7 @@
           if (!media.talk) return;
           var cur = R && R.st && R.st.turn;
           if (!cur) return;
+          if (cur.id !== media.talkTurn) { talkFlush(); media.talkTurn = cur.id; }
           if (media.relayBuf.length && !media.sending) {
             var ch = media.relayBuf; media.relayBuf = [];
             var pcm = down(ch, media.ctx.sampleRate, 8000), pk = 0;
@@ -231,8 +240,20 @@
         }, 1200);
       }, function () { media.talk = false; });
     }
+    // Navbatda bo'lmagan paytdagi gaplar ham baholanadi: /extra orqali serverga (matnga aylantiriladi va transkriptga «Zwischenruf» sifatida qo'shiladi)
+    function talkFlush() {
+      var bufs = media.talkBufs || [], v = media.talkVoiced || 0, tid = media.talkTurn;
+      media.talkBufs = []; media.talkVoiced = 0;
+      if (v < 1.5 || !bufs.length || !R) return;
+      var blob = wav(down(bufs, media.ctx.sampleRate, 16000), 16000);
+      var fd = new FormData();
+      fd.append("meta", JSON.stringify({ initData: INIT, room: R.id, turn: tid, sec: v }));
+      fd.append("audio", blob, "x.wav");
+      fetch(FN + "/extra", { method: "POST", body: fd }).catch(function () {});
+    }
     function talkOff() {
       if (!media.talk) return;
+      try { talkFlush(); } catch (e) {}
       media.talk = false; clearInterval(media.talkTmr); media.relayBuf = [];
       if (!media.rec && media.stream) media.stream.getAudioTracks().forEach(function (t) { t.enabled = false; });
     }
@@ -575,7 +596,7 @@
           '<p class="jf-sm" id="jf-tl"></p>' + (t.opt ? '<button class="ai-fin" id="jf-sk">➜ O\'tkazib yuborish</button>' : '<button class="ai-fin" id="jf-sk" style="opacity:.6">Javob bera olmayman — o\'tkazish</button>');
       } else {
         b.innerHTML = '<div class="in"><button class="ai-mic" disabled>🎧 ' + esc(R.partner) + ' gapiryapti…</button></div>' +
-          (st.teil >= 2 ? '<p class="jf-sm">🎙 Mikrofoningiz ochiq — sherigingiz sizni eshitadi (gapini to\'ldirishingiz, rozi/qarshi ekaningizni aytishingiz mumkin).</p>'
+          (st.teil >= 2 ? '<p class="jf-sm">🎙 Mikrofoningiz ochiq — sherigingiz sizni eshitadi. Gapini to\'ldirsangiz, rozi/qarshi ekaningizni aytsangiz — bu gaplar ham baholanadi.</p>'
                         : '<p class="jf-sm">🔇 Mikrofoningiz yopiq — sherigingizni tinglang.' + (t.kind === "present" ? ' Keyin unga savol berasiz.' : '') + '</p>');
       }
       document.body.appendChild(b);
