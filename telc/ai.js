@@ -210,6 +210,24 @@
       document.head.appendChild(sc);
       return;
     }
+    // 09.12.2026: 👥 Juftlik rejimi — imtihon boshida (hali hech bir Teil topshirilmagan) ruxsat berilganlarga «Sherik bilan / Yakka» tanlovi (juft.js).
+    // Ruxsat serverda (juftlik/hello): ustoz + bot_state.juft_testers, juft_open = '1' bo'lsa hamma. Javob kelmasa — odatdagi yakka rejim.
+    if (data && data.exam && !data.nopair && !data._jc && !(data.exam.done || []).length) {
+      data._jc = 1;
+      el.innerHTML = '<div style="padding:40px 16px;text-align:center;font:600 16px -apple-system,system-ui,sans-serif;color:#5b6577">⏳ Sprechen yuklanmoqda…</div>';
+      var fell = false, fall = function () { if (fell) return; fell = true; mount(el, data); };
+      var tmo = setTimeout(fall, 3500);
+      var ini = data.exam.initData || ""; if (!ini) { try { ini = Telegram.WebApp.initData || ""; } catch (e) {} }
+      fetch("https://yhljeyxcporqienvdjax.supabase.co/functions/v1/juftlik/hello", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ initData: ini }) })
+        .then(function (r) { return r.json(); }).then(function (j) {
+          if (fell || !j || !j.allowed) { clearTimeout(tmo); return fall(); }
+          var go = function () { if (fell) return; clearTimeout(tmo); fell = true; try { window.AIJuft.start(el, data, KIT); } catch (e) { fell = false; fall(); } };
+          if (window.AIJuft) return go();
+          var sc = document.createElement("script"); sc.src = AI_BASE + "juft.js?v=1"; sc.onload = go; sc.onerror = function () { clearTimeout(tmo); fall(); };
+          document.head.appendChild(sc);
+        }, function () { clearTimeout(tmo); fall(); });
+      return;
+    }
     css();
     data = data || {};
     var T2 = (data.t2 || []).map(function (m) { return { title: m.t, uz: m.u, head: m.ot || m.t, text: m.od || "", textUz: m.ou || "" }; });
@@ -623,5 +641,6 @@
     var b = document.getElementById("ai-bar"); if (b) b.remove();
   }
 
+  var KIT = { T1: T1, CR: CR, esc: esc, mmss: mmss, hap: hap, unlock: unlock, css: css, mount: function (el, d) { mount(el, d); } };
   window.AISprech = { mount: mount, unmount: unmount };
 })();

@@ -125,3 +125,12 @@ Added 20.11.2026. telc B2 «Schriftlicher Ausdruck»: a random Beschwerde topic,
 ## 08.12.2026 — Google Meet xabari (yangi o'quvchilar)
 - `kirish` funksiyasi (@timur_lehrer_bot /start → havolalar) havolalardan keyin har bir yangi o'quvchiga `telc/img/google_meet.jpg` rasmini «Google Meet dasturini yuklab oling — shu dasturdan foydalanamiz» xabari va App Store / Google Play tugmalari bilan yuboradi.
 - Bitta odamga qo'lda: `kirish/meet` (`{tg_id}`, sarlavha `x-lehrer-key`).
+
+## 09.12.2026 — 👥 Sprechen juftlik rejimi (imtihon boti) — SINOV REJIMIDA
+- `telc/ai.js`: imtihon Sprechen boshida (hali hech bir Teil topshirilmagan, B1 emas) `juftlik/hello` so'raladi; ruxsat bo'lsa `telc/juft.js` yuklanadi va «👥 Sherik bilan / 🤖 Yakka» tanlovi chiqadi. Javob 3.5 s da kelmasa yoki ruxsat yo'q — odatdagi yakka rejim (o'zgarishsiz).
+- `telc/juft.js`: kutish zali → taklif (✅/❌, 60 s) → xona. Teil 1: navbat bilan Präsentation, sherik 1 savol, javob; Teil 2: bitta tasodifiy mavzu, 5 daq tayyorlanish + «Tayyorman», AI savollarni bittasiga/sherigiga/ikkalasiga beradi, sherik munosabati (ixtiyoriy); Teil 3: navbat bilan reja, AI har 4 gapdan keyin aralashadi, «Rejani tugatdik». Natija: `EX.onDone` (odatdagi natija/sertifikat) + ikkalasining ballari oynasi; ustozga qo'shimcha «👥 Juftlikda Sprechen yakunlandi» xabari.
+- Ovoz/video: WebRTC (STUN, signal `juftlik/sig`); ulanmasa «deyarli jonli» — 8 kHz bo'laklar `juftlik/chunk`. Kamera ixtiyoriy (faqat 🟢 jonli aloqada). Mikrofon faqat o'z navbatida yoqiladi.
+- Sherik 60 s ko'rinmasa → `status = solo`, qolgan o'quvchi joriy Teil'dan yakka AI (ai.js) bilan davom etadi; tugagan Teil natijalari saqlanadi.
+- Server: Supabase funksiya `juftlik` (`/hello /lobby /leave /answer /poll /act /speak /sig /chunk /tts`), jadvallar `juft_lobby`, `juft_rooms` (state jsonb — server boshqaradi), `juft_lines`, `juft_sig`, `juft_audio`, `juft_decl`; SQL `juft_match()`. AI chaqiruvlari `ai_turns` ga `bot = 'juft'`.
+- Kimga ochiq: ustoz (`EXAM_TEACHER_ID`) + `bot_state.juft_testers` ("ID, ID"). Hammaga ochish: `update bot_state set value = '1' where key = 'juft_open';` Yopish: `'0'`.
+- B1 o'quvchilar (ai_b1.js) uchun juftlik hali yo'q.
