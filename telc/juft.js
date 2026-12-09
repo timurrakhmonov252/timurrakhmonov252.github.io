@@ -125,18 +125,35 @@
         media.stream = st;
         var AC = window.AudioContext || window.webkitAudioContext;
         media.ctx = media.ctx || new AC();
-        media.src = media.ctx.createMediaStreamSource(st);
+        // 09.12.2026: iPhone'da yoqib-o'chiriladigan (yoki WebRTC bilan bo'lishilgan) trekdan Web Audio butunlay jimlik olardi —
+        // yozib olish uchun alohida, hech qachon o'chirilmaydigan nusxa (clone) ishlatiladi.
+        try { media.recStream = new MediaStream([st.getAudioTracks()[0].clone()]); } catch (e) { media.recStream = st; }
+        media.src = media.ctx.createMediaStreamSource(media.recStream);
         media.proc = media.ctx.createScriptProcessor(4096, 1, 1);
         media.proc.onaudioprocess = function (e) {
           if (!media.rec) return;
           var d = new Float32Array(e.inputBuffer.getChannelData(0));
           media.bufs.push(d); media.relayBuf.push(d);
           var lv = 0; for (var i = 0; i < d.length; i += 64) lv = Math.max(lv, Math.abs(d[i])); level(lv);
+          if (lv > 0.002) media.heard = true;
         };
         media.src.connect(media.proc); var g = media.ctx.createGain(); g.gain.value = 0; media.proc.connect(g); g.connect(media.ctx.destination);
         st.getAudioTracks().forEach(function (t) { t.enabled = false; });
         return st;
       });
+    }
+    // Mikrofon jim qolsa (iPhone) — qayta ulash: yangi getUserMedia, WebRTC jo'natuvchisiga ham yangi trek
+    function remic() {
+      note("🎙 Mikrofon ovoz olmayapti — qayta ulanmoqda, gapirishda davom eting…");
+      var old = media.stream, oldR = media.recStream;
+      try { if (media.src) media.src.disconnect(); } catch (e) {}
+      media.stream = null; media.recStream = null;
+      getMic().then(function (st) {
+        var t = st.getAudioTracks()[0]; t.enabled = !!media.rec;
+        try { if (rtc.pc) rtc.pc.getTransceivers().forEach(function (x) { var k = x.receiver && x.receiver.track && x.receiver.track.kind; if (k === "audio") x.sender.replaceTrack(t).catch(function () {}); }); } catch (e) {}
+        try { media.ctx.resume(); } catch (e) {}
+        try { if (old) old.getTracks().forEach(function (x) { x.stop(); }); if (oldR && oldR !== old) oldR.getTracks().forEach(function (x) { x.stop(); }); } catch (e) {}
+      }, function () { note("⚠️ Mikrofonga ruxsat yo'q. Telegram sozlamalaridan ruxsat bering."); });
     }
     function unlockAudio() {
       try { var AC = window.AudioContext || window.webkitAudioContext; media.ctx = media.ctx || new AC(); media.ctx.resume(); } catch (e) {}
@@ -144,7 +161,7 @@
       var ra = document.getElementById("jf-ra"); if (ra) { var p2 = ra.play(); if (p2 && p2.catch) p2.catch(function () {}); }
       try { var fe = fbEl(); if (!fb.playing) { fe.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="; var p3 = fe.play(); if (p3 && p3.catch) p3.catch(function () {}); } } catch (e) {}
     }
-    function stopMedia() { try { media.rec = false; clearInterval(media.tmr); if (media.stream) media.stream.getTracks().forEach(function (t) { t.stop(); }); if (rtc.cam) rtc.cam.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} }
+    function stopMedia() { try { media.rec = false; clearInterval(media.tmr); if (media.stream) media.stream.getTracks().forEach(function (t) { t.stop(); }); if (media.recStream && media.recStream !== media.stream) media.recStream.getTracks().forEach(function (t) { t.stop(); }); if (rtc.cam) rtc.cam.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} }
     function level(v) { var b = document.getElementById("jf-lv"); if (b) b.style.width = Math.min(100, v * 220) + "%"; }
     function down(chunks, from, to) {
       var n = 0; chunks.forEach(function (c) { n += c.length; });
@@ -167,12 +184,13 @@
       getMic().then(function () {
         try { media.ctx.resume(); } catch (e) {}
         stopAi();
-        media.bufs = []; media.relayBuf = []; media.seq = 0; media.t0 = Date.now(); media.turn = turn.id; media.rec = true;
+        media.bufs = []; media.relayBuf = []; media.seq = 0; media.t0 = Date.now(); media.turn = turn.id; media.rec = true; media.heard = false; media.fixTried = false;
         media.stream.getAudioTracks().forEach(function (t) { t.enabled = true; });
         hap("medium");
         media.tmr = setInterval(function () {
           if (!media.rec) return;
           var sec = (Date.now() - media.t0) / 1000;
+          if (sec > 3 && !media.heard && !media.fixTried) { media.fixTried = true; remic(); }
           var tb = document.getElementById("jf-tm"); if (tb) tb.textContent = mmss(sec) + " / " + mmss(turn.max);
           if (media.relayBuf.length && !media.sending) {
             var ch = media.relayBuf; media.relayBuf = [];
@@ -188,7 +206,7 @@
     function recStop(send) {
       if (!media.rec) return;
       media.rec = false; clearInterval(media.tmr);
-      media.stream.getAudioTracks().forEach(function (t) { t.enabled = false; });
+      if (media.stream) media.stream.getAudioTracks().forEach(function (t) { t.enabled = false; });
       var sec = (Date.now() - media.t0) / 1000, tid = media.turn;
       if (!send) { render(true); return; }
       if (sec < 1.5) { note("Juda qisqa. Qaytadan gapiring."); render(true); return; }
