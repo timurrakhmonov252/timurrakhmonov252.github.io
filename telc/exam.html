@@ -115,6 +115,16 @@
     var B='${Date.now()>=1795266600000&&Date.now()<1795353000000?`<div class="card" style="border:2px solid #c62828;background:#fdecea;color:#c62828;font-weight:800;text-align:center;line-height:1.45">📢 Schreiben qismi test rejimida ishlayapti!</div>`:""}';
     var k=html.indexOf(A);if(k>=0)html=html.slice(0,k)+B+html.slice(k);
   })();
+  // 09.12.2026: Lesen Teil 1 — alohida o'quvchiga faqat ma'lum biletlar oralig'i (bir martalik L1 ruxsati bilan birga). ID: [dan, gacha, amal qilish muddati (ms)]
+  (function(){
+    var L1R={"7083253975":[1,30,1797436800000]};
+    var uid="";try{uid=String((JSON.parse(new URLSearchParams(init||"").get("user")||"{}")||{}).id||"")}catch(e){}
+    var r=L1R[uid];if(!r||Date.now()>r[2])return;
+    var F="(v=>{const n=Number(v);return Number.isInteger(n)&&n>="+r[0]+"&&n<="+r[1]+"})";
+    var A1='L15_KEY="telc_lesen1all_1112",L15_N=DATA.L1.length',B1='L15_KEY="telc_lesen1_r'+r[0]+'_'+r[1]+'",L15_N=DATA.L1.filter(x=>'+F+'(x.v)).length';
+    var A2='const all=DATA.L1.map(x=>x.v);',B2='const all=DATA.L1.map(x=>x.v).filter('+F+');';
+    if(html.indexOf(A1)>=0&&html.indexOf(A2)>=0){html=html.split(A1).join(B1).split(A2).join(B2)}
+  })();
   var i=html.indexOf("<script>");
   html=i>=0?html.slice(0,i)+boot+html.slice(i):boot+html;
   if(dj&&dj.multi)html+=hbScript(await getDev(W));
