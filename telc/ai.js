@@ -233,7 +233,7 @@
           if (fell || !j || !j.allowed) { clearTimeout(tmo); return fall(); }
           var go = function () { if (fell) return; clearTimeout(tmo); fell = true; try { window.AIJuft.start(el, data, KIT); } catch (e) { fell = false; fall(); } };
           if (window.AIJuft) return go();
-          var sc = document.createElement("script"); sc.src = AI_BASE + "juft.js?v=1"; sc.onload = go; sc.onerror = function () { clearTimeout(tmo); fall(); };
+          var sc = document.createElement("script"); sc.src = AI_BASE + "juft.js?v=4"; sc.onload = go; sc.onerror = function () { clearTimeout(tmo); fall(); };
           document.head.appendChild(sc);
         }, function () { clearTimeout(tmo); fall(); });
       return;

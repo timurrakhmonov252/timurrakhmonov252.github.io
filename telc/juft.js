@@ -131,7 +131,7 @@
         media.src = media.ctx.createMediaStreamSource(media.recStream);
         media.proc = media.ctx.createScriptProcessor(4096, 1, 1);
         media.proc.onaudioprocess = function (e) {
-          if (!media.rec) return;
+          if (!media.rec) { if (media.talk) media.relayBuf.push(new Float32Array(e.inputBuffer.getChannelData(0))); return; }
           var d = new Float32Array(e.inputBuffer.getChannelData(0));
           media.bufs.push(d); media.relayBuf.push(d);
           var lv = 0; for (var i = 0; i < d.length; i += 64) lv = Math.max(lv, Math.abs(d[i])); level(lv);
@@ -161,7 +161,7 @@
       var ra = document.getElementById("jf-ra"); if (ra) { var p2 = ra.play(); if (p2 && p2.catch) p2.catch(function () {}); }
       try { var fe = fbEl(); if (!fb.playing) { fe.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="; var p3 = fe.play(); if (p3 && p3.catch) p3.catch(function () {}); } } catch (e) {}
     }
-    function stopMedia() { try { media.rec = false; clearInterval(media.tmr); if (media.stream) media.stream.getTracks().forEach(function (t) { t.stop(); }); if (media.recStream && media.recStream !== media.stream) media.recStream.getTracks().forEach(function (t) { t.stop(); }); if (rtc.cam) rtc.cam.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} }
+    function stopMedia() { try { media.rec = false; media.talk = false; clearInterval(media.talkTmr); clearInterval(media.tmr); if (media.stream) media.stream.getTracks().forEach(function (t) { t.stop(); }); if (media.recStream && media.recStream !== media.stream) media.recStream.getTracks().forEach(function (t) { t.stop(); }); if (rtc.cam) rtc.cam.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} }
     function level(v) { var b = document.getElementById("jf-lv"); if (b) b.style.width = Math.min(100, v * 220) + "%"; }
     function down(chunks, from, to) {
       var n = 0; chunks.forEach(function (c) { n += c.length; });
@@ -181,6 +181,7 @@
     function i16b64(a) { var u = new Uint8Array(a.buffer, a.byteOffset, a.byteLength), s = ""; for (var i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
     function recStart(turn) {
       if (media.rec) return;
+      talkOff();
       getMic().then(function () {
         try { media.ctx.resume(); } catch (e) {}
         stopAi();
@@ -203,6 +204,39 @@
         render(true);
       }, function () { alert("🎙 Mikrofonga ruxsat berilmadi. Telegram sozlamalaridan ruxsat bering."); });
     }
+    // 09.12.2026 (ustoz so'rovi): mikrofon qoidasi.
+    //  Teil 1: faqat navbatdagi gapiradi (taqdimotda tinglovchi mikrofoni yopiq; savol paytida — savol beruvchiniki ochiq).
+    //  Teil 2 va 3: ikkala sherikning mikrofoni doim ochiq — navbatda bo'lmagan sherik ham jonli eshitiladi (bu ovoz baholanmaydi, faqat sherikka boradi).
+    function talkWanted(st) { return !!(R && R.status === "live" && st && st.step === "turn" && st.turn && st.teil >= 2 && st.turn.who !== myRole && !finished); }
+    function talkOn(st) {
+      if (media.talk || media.rec) return;
+      media.talk = true; media.talkTurn = st.turn.id;
+      getMic().then(function () {
+        if (!media.talk) return;
+        try { media.ctx.resume(); } catch (e) {}
+        media.relayBuf = []; media.stream.getAudioTracks().forEach(function (t) { t.enabled = true; });
+        clearInterval(media.talkTmr);
+        media.talkTmr = setInterval(function () {
+          if (!media.talk) return;
+          var cur = R && R.st && R.st.turn;
+          if (!cur) return;
+          if (media.relayBuf.length && !media.sending) {
+            var ch = media.relayBuf; media.relayBuf = [];
+            var pcm = down(ch, media.ctx.sampleRate, 8000), pk = 0;
+            for (var i = 0; i < pcm.length; i += 16) pk = Math.max(pk, Math.abs(pcm[i]));
+            if (pk < 300) return; // jimlik — yubormaymiz
+            media.sending = true;
+            post("/chunk", { room: R.id, turn: cur.id, seq: ++media.seq, pcm: i16b64(pcm) }).then(function () { media.sending = false; }, function () { media.sending = false; });
+          }
+        }, 1200);
+      }, function () { media.talk = false; });
+    }
+    function talkOff() {
+      if (!media.talk) return;
+      media.talk = false; clearInterval(media.talkTmr); media.relayBuf = [];
+      if (!media.rec && media.stream) media.stream.getAudioTracks().forEach(function (t) { t.enabled = false; });
+    }
+    function talkSync(st) { if (talkWanted(st)) talkOn(st); else talkOff(); }
     function recStop(send) {
       if (!media.rec) return;
       media.rec = false; clearInterval(media.tmr);
@@ -354,7 +388,7 @@
     function poll() {
       if (!alive) return;
       var st = R && R.st || {};
-      var listening = st.turn && st.turn.who !== myRole && !rtc.ok;
+      var listening = st.turn && (st.turn.who !== myRole || st.teil >= 2) && !rtc.ok;
       post("/poll", { room: R.id, ls: ls, ss: ss, as: as, wantAudio: !!listening, pend: Object.keys(pend).map(Number) }).then(function (j) {
         if (!alive) return;
         (j.sigs || []).forEach(function (s) { ss = Math.max(ss, s.id); onSig(s.data); });
@@ -386,6 +420,7 @@
       if (st.step === "end" && st.res && st.res[1] && st.res[2] && st.res[3]) return finish(st);
       // Navbat almashganda yozuvni to'xtatish
       if (media.rec && (!st.turn || st.turn.id !== media.turn)) recStop(false);
+      talkSync(st);
       if (room.ver !== ver || prevStep !== st.step) { ver = room.ver; prevStep = st.step; render(); }
       else tickUi(st);
     }
@@ -539,7 +574,9 @@
         else b.innerHTML = '<div class="in"><button class="ai-mic" id="jf-mic">🎙 Gapirishni boshlash</button></div>' +
           '<p class="jf-sm" id="jf-tl"></p>' + (t.opt ? '<button class="ai-fin" id="jf-sk">➜ O\'tkazib yuborish</button>' : '<button class="ai-fin" id="jf-sk" style="opacity:.6">Javob bera olmayman — o\'tkazish</button>');
       } else {
-        b.innerHTML = '<div class="in"><button class="ai-mic" disabled>🎧 ' + esc(R.partner) + ' gapiryapti…</button></div>';
+        b.innerHTML = '<div class="in"><button class="ai-mic" disabled>🎧 ' + esc(R.partner) + ' gapiryapti…</button></div>' +
+          (st.teil >= 2 ? '<p class="jf-sm">🎙 Mikrofoningiz ochiq — sherigingiz sizni eshitadi (gapini to\'ldirishingiz, rozi/qarshi ekaningizni aytishingiz mumkin).</p>'
+                        : '<p class="jf-sm">🔇 Mikrofoningiz yopiq — sherigingizni tinglang.' + (t.kind === "present" ? ' Keyin unga savol berasiz.' : '') + '</p>');
       }
       document.body.appendChild(b);
       var mic = b.querySelector("#jf-mic");
