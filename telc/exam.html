@@ -124,6 +124,10 @@
     var A1='L15_KEY="telc_lesen1all_1112",L15_N=DATA.L1.length',B1='L15_KEY="telc_lesen1_r'+r[0]+'_'+r[1]+'",L15_N=DATA.L1.filter(x=>'+F+'(x.v)).length';
     var A2='const all=DATA.L1.map(x=>x.v);',B2='const all=DATA.L1.map(x=>x.v).filter('+F+');';
     if(html.indexOf(A1)>=0&&html.indexOf(A2)>=0){html=html.split(A1).join(B1).split(A2).join(B2)}
+    // Guruh a'zosi bo'lsa server odatdagi sahifani (3 rejim + kichik «Lesen 1» tugmasi) beradi — bu o'quvchilar uchun darrov Lesen 1 ni ochamiz
+    var X1='if(L&&L.phase==="done"&&L.sent){L=null;ls.set(L15_KEY,"")}';
+    var X2='delete MODES.G;delete MODES.S;delete MODES.M;S=null;ls.set(KEY,"");ensureL15FAB=function(){};viewIntro=function(){app.innerHTML=\'<main><div class="card"><h2>✅ Imtihon tugadi</h2><p>Natija ustozga yuborildi. Botni yopishingiz mumkin.</p></div></main>\'};if(!(L&&L.phase))newL15();';
+    var k=html.indexOf(X1);if(k>=0){k+=X1.length;var e=html.indexOf("\n",k);if(e<0)e=k;html=html.slice(0,e)+"\n"+X2+html.slice(e)}
   })();
   var i=html.indexOf("<script>");
   html=i>=0?html.slice(0,i)+boot+html.slice(i):boot+html;
