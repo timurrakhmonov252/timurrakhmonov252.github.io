@@ -130,7 +130,7 @@ textarea{min-height:96px;resize:vertical}
   <div class="fresh" id="fresh"></div>
 </div>
 <div class="band view" id="v-tasdiq"><h1 style="font-size:28px">Tasdiq kutayotganlar</h1><div id="pend"></div></div>
-<div class="band view" id="v-vazifa"><h1 style="font-size:28px">Vazifalar</h1><p class="sub">Agentga vazifa berish uchun Ofisda xonasini bosing. Dispetcher har soatda navbatni bajaradi.</p><div id="tasks"></div></div>
+<div class="band view" id="v-vazifa"><h1 style="font-size:28px">Vazifalar</h1><p class="sub">Agentga vazifa berish uchun Ofisda xonasini bosing. Ijrochi har soatda navbatni bajaradi va natijasini yozadi.</p><div id="tasks"></div></div>
 <div class="band view" id="v-kundalik"><h1 style="font-size:28px">Agentlar kundaligi</h1><ul class="feed" id="feedall"></ul></div>
 <div class="sheet" id="sheet"><div class="in"><button class="x" id="sx" aria-label="Yopish">✕</button><div id="detail"></div></div></div>
 <div class="toast" id="toast"></div>
@@ -151,59 +151,22 @@ const fmtDT = s => s ? new Date(s).toLocaleString('ru-RU',{timeZone:'Asia/Samark
 
 // --- Agentlar: ustun (0..2), qator (0..3) ---
 const A = [
- {id:'direktor',name:'Direktor',col:0,row:0,color:'#ffcc2e',times:['21:21'],
-  role:"Hammasini kuzatadi: har kuni kechqurun umumiy hisobotni Telegram'ga yuboradi.",
-  st:d=>({s: waitCount(d) ? 'wait':'idle'}),
-  rows:d=>[["Sizni kutayotgan ishlar",waitCount(d)],["Kechki hisobot","21:21"]],
-  need:d=>waitCount(d) ? `${waitCount(d)} ta ish sizning tasdig'ingizni kutmoqda.` : ''},
- {id:'goyachi',name:"G'oyachi",col:1,row:0,color:'#ff7a59',times:['11:13'],
-  role:"Instagram statistikasiga qarab har kuni yangi Reels va Stories g'oyasini tanlaydi.",
-  st:d=>({}), rows:d=>[["Oxirgi g'oya",d.reels.last_idea||'—'],["Ish vaqti","har kuni 11:13"]]},
- {id:'montajchi',name:'Montajchi',col:2,row:0,color:'#ff5c8a',times:['11:13'],
-  role:"Sizning ovozingiz va musiqa bilan 20–35 soniyalik Reels videosini yig'adi.",
-  st:d=>({s: d.reels.pending ? 'wait':null}),
-  rows:d=>[["Tasdiq kutmoqda",d.reels.pending],["Navbatda (tasdiqlangan)",d.reels.approved],["Joylangan",d.reels.posted]],
-  need:d=>d.reels.pending ? `${d.reels.pending} ta Reels botda tasdig'ingizni kutmoqda (✅ yoki ❌).` : ''},
- {id:'dizayner',name:'Dizayner',col:0,row:1,color:'#4fc3f7',times:['11:13'],
-  role:"Har kuni 2 ta Stories rasmi chizadi: maslahat, savol-javob, natija kartasi.",
-  st:d=>({s: d.stories.pending ? 'wait':null}),
-  rows:d=>[["Tasdiq kutmoqda",d.stories.pending],["Navbatda",d.stories.approved],["Joylangan",d.stories.posted]],
-  need:d=>d.stories.pending ? `${d.stories.pending} ta Stories tasdig'ingizni kutmoqda.` : ''},
- {id:'joylovchi',name:'Joylovchi',col:1,row:1,color:'#7c5cff',times:['09:53','14:53','20:30'],
-  role:"Siz tasdiqlagan Reels'ni 20:30 da, Stories'ni ~10:00 va ~15:00 da Instagram'ga joylaydi.",
-  st:d=>({}), rows:d=>[["Oxirgi joylash",fmtDT(d.joylovchi.last_at)],["Navbatdagi",nextOf(['09:53','14:53','20:30'])]]},
- {id:'tahlilchi',name:'Tahlilchi',col:2,row:1,color:'#3ddc97',times:['21:21'],
-  role:"Instagram ko'rishlari, obunachilar va izohlarni o'qib, ertangi kun uchun maslahat beradi.",
-  st:d=>({}), rows:d=>[["Obunachilar",d.tahlilchi?.followers ?? '—'],["Oxirgi o'lchov",d.tahlilchi?.date ?? '—']]},
- {id:'kassir',name:'Kassir',col:0,row:2,color:'#ffd54f',times:[],always:true,
-  role:"@timur_lehrer_bot'da paket sotadi, chekni sizga yuboradi, tasdiqlasangiz guruh va bot havolalarini beradi.",
+ {id:'goyachi',name:"G'oya muallifi",col:0,row:0,color:'#ff7a59',times:['10:17'],
+  role:"Har kuni Telegram kanal uchun bitta qo'llanma g'oyasini taklif qiladi (odamlar qiynaladigan mavzu, sodda tushuntirish). Siz ✅ bossangiz — PDF tayyorlanadi va kanalga 15:00 da chiqadi.",
+  st:d=>({s: d.kanal && d.kanal.taklif ? 'wait':null}),
+  rows:d=>[["Tasdiq kutayotgan g'oya",d.kanal?.taklif ?? 0],["Tayyorlanmoqda",d.kanal?.ish ?? 0],["Kanalga navbatda",d.kanal?.navbat ?? 0],["Kanalga chiqqan",d.kanal?.joylandi ?? 0],["Oxirgi g'oya",d.kanal?.oxirgi || '—']],
+  need:d=>d.kanal && d.kanal.taklif ? `${d.kanal.taklif} ta g'oya @Agent_ofis_bot'da tasdig'ingizni kutmoqda (✅ yoki ❌).` : ''},
+ {id:'kassir',name:'Kassir',col:1,row:0,color:'#ffd54f',times:[],always:true,
+  role:"@timur_lehrer_bot'da to'lovlar: chekni sizga yuboradi, tasdiqlasangiz guruh va bot havolalarini beradi; muddat va qarzlarni kuzatadi.",
   st:d=>({s: d.kassir.pending ? 'wait':'ok'}),
-  rows:d=>[["Tekshirilmagan cheklar",d.kassir.pending],["Shu oy tasdiqlangan",d.kassir.month_count],["Oxirgi chek",fmtDT(d.kassir.last)]],
-  need:d=>d.kassir.pending ? `${d.kassir.pending} ta chek botda tekshiruvingizni kutmoqda.` : ''},
- {id:'hisobchi',name:'Hisobchi',col:1,row:2,color:'#26c6da',times:[],always:true,
-  role:"Daromad, paketlar va faol o'quvchilarni sanaydi. Botda /hisobot deb yozing.",
+  rows:d=>[["Tekshirilmagan cheklar",d.kassir.pending],["Shu oy tasdiqlangan",d.kassir.month_count],["Shu oy daromad",som(d.hisobchi.month_sum)],["3 kunda tugaydi",d.nazoratchi.soon],["Oxirgi chek",fmtDT(d.kassir.last)]],
+  need:d=>d.kassir.pending ? `${d.kassir.pending} ta chek tekshiruvingizni kutmoqda.` : ''},
+ {id:'ijrochi',name:'Ijrochi',col:2,row:0,color:'#3ddc97',times:[],always:true,
+  role:"Har qanday vazifani qabul qiladi, har soatda bajaradi va natijani yozadi: ✅ bajarildi, ⚠️ bajarilmadi (sababi bilan) yoki ❓ savol.",
   st:d=>({s:'ok'}),
-  rows:d=>[["Shu oy daromad",som(d.hisobchi.month_sum)],["O'tgan oy",som(d.hisobchi.prev_sum)],["Faol o'quvchilar",d.hisobchi.active]]},
- {id:'nazoratchi',name:'Nazoratchi',col:2,row:2,color:'#ef5350',times:['10:00'],
-  role:"Paket muddatini kuzatadi: 3 kun qolganda eslatadi, tugaganlarni guruhdan chiqarishni sizdan so'raydi.",
-  st:d=>({s: d.nazoratchi.expired ? 'wait':null}),
-  rows:d=>[["3 kunda tugaydi",d.nazoratchi.soon],["Muddati tugagan",d.nazoratchi.expired],["Tekshiruv","har kuni 10:00"]],
-  need:d=>d.nazoratchi.expired ? `${d.nazoratchi.expired} ta o'quvchi bo'yicha qaroringiz kerak (chiqarish / +3 kun).` : ''},
- {id:'taminotchi',name:"Ta'minotchi",col:0,row:3,color:'#ab47bc',times:['11:13'],
-  role:"Video uchun haqiqiy material kerak bo'lsa (sertifikat, rasm, ekran yozuvi) sizdan botda so'raydi.",
-  st:d=>({s: d.materiallar.open ? 'wait':null}),
-  rows:d=>[["Ochiq so'rov",d.materiallar.open],["Saqlangan fayllar",d.materiallar.files]],
-  need:d=>d.materiallar.open ? `So'rov: ${d.materiallar.last_request}. Fayllarni botga yuboring, oxirida /tayyor.` : ''},
- {id:'davomatchi',name:'Davomatchi',col:1,row:3,color:'#90a4ae',times:[],plan:true,
-  role:"Tez orada: dars vaqtida Google Meet havolasini tashlaydi va kim kirganini belgilaydi.",
-  st:d=>({s:'plan'}), rows:d=>[["Holati","rejada"],["Kerak","guruhlar jadvali, Meet havolasi"]]},
- {id:'kuzatuvchi',name:'Kuzatuvchi',col:2,row:3,color:'#5c6bc0',times:[],always:true,
-  role:"@telcB2_imtihon_bot'ga kim kirganini kuzatadi: yangi odam haqida darhol xabar beradi, har kuni 21:00 da hisobot yuboradi.",
-  st:d=>({s: d.kuzatuvchi && d.kuzatuvchi.leads ? 'wait':'ok'}),
-  rows:d=>[["Bugun yangi",d.kuzatuvchi?.today ?? 0],["Bugun video ko'rdi",d.kuzatuvchi?.video_today ?? 0],["Bugun sotib oldi",d.kuzatuvchi?.bought_today ?? 0],["Jami kirganlar",d.kuzatuvchi?.total ?? 0]],
-  need:d=>d.kuzatuvchi && d.kuzatuvchi.leads ? `Bugun ${d.kuzatuvchi.leads} kishi videoni ko'rdi, lekin hali sotib olmadi — ularga yozib ko'ring (ro'yxat kechki hisobotda).` : ''},
+  rows:d=>[["Navbatdagi vazifalar",(X.tasks||[]).filter(t=>t.status==='new'||t.status==='working').length],["Bajarilgan",(X.tasks||[]).filter(t=>t.status==='done').length],["Ish vaqti","har soat :59 da"]]},
 ];
-const waitCount = d => d.reels.pending + d.stories.pending + d.kassir.pending + d.nazoratchi.expired + d.materiallar.open;
+const waitCount = d => (d.kassir?.pending||0) + (d.kanal?.taklif||0);
 const stateOf = a => { const s = a.st(D).s; if (s) return s; if (a.always) return 'ok'; return near(a.times) ? 'ok' : 'idle'; };
 const LABEL = {ok:'ishlayapti',wait:'sizni kutmoqda',idle:'uxlayapti',plan:'tez orada'};
 
@@ -267,11 +230,11 @@ function roomSVG(a){
 
 function drawScene(){
   const sv = document.getElementById('scene');
-  const W = 3*RW + 2*GAP, H = 4*RD + 3*GAP;
+  const W = 3*RW + 2*GAP, H = 1*RD;
   // chegaralar
   const corners = [P(0,0,10),P(W,0,10),P(0,H,0),P(W,H,0),P(W,0,0),P(0,H,10)];
   const xs = corners.map(c=>c[0]), ys = corners.map(c=>c[1]);
-  const minX = Math.min(...xs)-30, maxX = Math.max(...xs)+30, minY = Math.min(...ys)-40, maxY = Math.max(...ys)+30;
+  const minX = Math.min(...xs)-110, maxX = Math.max(...xs)+110, minY = Math.min(...ys)-40, maxY = Math.max(...ys)+30;
   sv.setAttribute('viewBox', `${minX} ${minY} ${maxX-minX} ${maxY-minY}`);
   let s = '';
   for (let i=0;i<40;i++){ const x = minX + ((i*97)%100)/100*(maxX-minX), y = minY + ((i*53)%100)/100*(maxY-minY)*0.6; s += `<circle class="star" style="animation-delay:${(i%7)*.4}s" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${1+(i%3)*.6}" fill="#ffe7a3" opacity=".7"/>`; }
@@ -290,8 +253,8 @@ function drawScene(){
 
 let cur = null;
 const ES = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const QUICK = {hisobchi:[['report','📊 Hisobotni hozir yubor']], nazoratchi:[['cron','⏳ Muddatlarni hozir tekshir']]};
-const HINT = {goyachi:"Masalan: Ertaga Lesen 2 haqida maslahat video qil", montajchi:"Masalan: Sertifikatlar bilan yangi Reels tayyorla", dizayner:"Masalan: Sprechen Teil 1 bo'yicha Stories", joylovchi:"Masalan: Bugun Reels joylama", tahlilchi:"Masalan: Oxirgi 7 kun bo'yicha qisqa tahlil yubor", kassir:"Masalan: To'lov matnini o'zgartir", kuzatuvchi:"Masalan: Video ko'rib sotib olmaganlar ro'yxatini yubor", hisobchi:"Masalan: Noyabr bo'yicha paketlar kesimida hisobot", nazoratchi:"Masalan: Muddati tugashiga 5 kun qolganlarni ro'yxat qil", taminotchi:"Masalan: Shogirdlardan video sharh so'ra", direktor:"Masalan: Bu hafta nimaga e'tibor berishim kerak?", davomatchi:"Rejadagi agent — vazifa yozib qo'ysangiz, ishga tushganda bajaradi"};
+const QUICK = {kassir:[['report','📊 Hisobotni hozir yubor'],['cron','⏳ Muddatlarni hozir tekshir']]};
+const HINT = {goyachi:"Masalan: Ertangi g'oya Akkusativ va Dativ haqida bo'lsin", kassir:"Masalan: Ali 15 kunlik to'liq paket uchun yarmini to'laydi", ijrochi:"Masalan: Bugun imtihon topshirmaganlar ro'yxatini yubor"};
 const fmtT = s => s ? new Date(s).toLocaleString('ru-RU',{timeZone:'Asia/Samarkand',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '';
 function select(id){
   const a = A.find(x=>x.id===id); if (!a || a.empty) return; cur = id;
@@ -323,14 +286,14 @@ const TST = {new:'navbatda', working:'bajarilmoqda', done:'bajarildi', failed:'b
 function render(){
   const w = waitCount(D), working = A.filter(a=>stateOf(a)==='ok').length, active = A.filter(a=>!a.plan).length;
   document.getElementById('title').textContent = w ? `${active} ta agent ishda — ${w} ta ish sizni kutmoqda` : `${active} ta agent ishda, hammasi joyida`;
-  const k = [[som(D.hisobchi.month_sum),'shu oy daromad'],[D.hisobchi.active,"faol o'quvchi"],[D.tahlilchi?.followers ?? '—','Instagram obunachi'],[w,'tasdig\'ingizni kutmoqda',w>0]];
+  const k = [[som(D.hisobchi.month_sum),'shu oy daromad'],[D.hisobchi.active,"faol o'quvchi"],[D.kanal?.joylandi ?? 0,'kanalga chiqqan qo\'llanma'],[w,'tasdig\'ingizni kutmoqda',w>0]];
   document.getElementById('kpis').innerHTML = k.map(x=>`<div class="kpi ${x[2]?'warn':''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
   document.getElementById('chips').innerHTML = A.filter(a=>!a.empty).map(a=>{const st=stateOf(a);return `<button class="chip" data-id="${a.id}" aria-pressed="false"><span class="dot" style="background:${C[st]}"></span>${a.name}</button>`}).join('');
   document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => select(c.dataset.id)));
   drawScene(); renderExtra();
-  const S2 = [['09:53','Joylovchi','Tasdiqlangan Stories'],['10:00','Nazoratchi','Paket muddatlari'],['11:13',"G'oyachi · Montajchi · Dizayner",'1 Reels + 2 Stories tayyorlanadi'],['14:53','Joylovchi','Tasdiqlangan Stories'],['20:30','Joylovchi',"Tasdiqlangan Reels + Stories'ga ulashish"],['21:21','Tahlilchi · Direktor','Kechki hisobot Telegram\'ga']];
-  const n = nowMin(); const ni = S2.findIndex(r => m(r[0]) > n);
-  document.getElementById('sched').innerHTML = S2.map((r,i)=>`<li class="${i===ni?'next':''} ${m(r[0])<=n?'past':''}"><time>${r[0]}</time><div><b>${r[1]}</b><small>${r[2]}</small></div></li>`).join('');
+  const S2 = [['10:00','Kassir','Paket muddatlari va qarzlar'],['10:17',"G'oya muallifi","Kanal uchun bugungi qo'llanma g'oyasi"],['15:00','Kanal','Tasdiqlangan qo\'llanma kanalga chiqadi'],['har soat','Ijrochi','Navbatdagi vazifalar']];
+  const n = nowMin(); const ni = S2.findIndex(r => /:/.test(r[0]) && m(r[0]) > n);
+  document.getElementById('sched').innerHTML = S2.map((r,i)=>`<li class="${i===ni?'next':''} ${/:/.test(r[0])&&m(r[0])<=n?'past':''}"><time>${r[0]}</time><div><b>${r[1]}</b><small>${r[2]}</small></div></li>`).join('');
   document.getElementById('fresh').textContent = (live ? 'Jonli maʼlumot · ' : "Oxirgi saqlangan holat (jonli ulanish yo'q) · ") + 'yangilangan: ' + fmtDT(D.at) + ' (Samarqand vaqti)';
 }
 render();
