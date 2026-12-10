@@ -17,13 +17,19 @@
     var T3 = (data.t3 || []).map(function (x) { return { title: x[1], uz: x[2], task: x[3], taskUz: x[4], points: (x[5] || []).map(function (p) { return p[0]; }).join(" / ") }; });
     // 09.12.2026 (ustoz so'rovi): namuna imtihon — shu ID lar juftligida Teil 2 = «Trinkgeld», Teil 3 = «Straßenfest». Ikkalasida ro'yxat 1 tadan bo'ladi → server 0-indeksni tanlaydi.
     (function () {
-      var FORCE = { ids: ["1118450941", "827303031"], until: 1797292800000, t2: /trinkgeld/i, t3: /straßenfest|strassenfest/i };
+      // 10.12.2026 (ustoz so'rovi): ikkinchi juftlik uchun bir martalik mavzu — Teil 2 = «Alternative Lebensformen», Teil 3 = «Infotag Gesundheit» (11.12.2026 23:59 gacha).
+      var FORCES = [
+        { ids: ["1118450941", "827303031"], until: 1797292800000, t2: /trinkgeld/i, t3: /straßenfest|strassenfest/i, last3: true },
+        { ids: ["953883666", "8821351482"], until: Date.parse("2026-12-11T23:59:00+05:00"), t2: /alternative\s+lebensform/i, t3: /infotag\s+gesundheit/i, last3: false, fb2: { title: "Alternative Lebensformen", uz: "Muqobil yashash shakllari", head: "Alternative Lebensformen", text: "Immer mehr Menschen suchen nach Alternativen zur klassischen Familie mit eigener Wohnung. Manche leben in einer Wohngemeinschaft, andere in einem Mehrgenerationenhaus, in einem Ökodorf oder in einem Tiny House. Sie möchten Kosten teilen, nicht allein sein oder nachhaltiger leben. Befürworter sagen, dass man dadurch mehr Gemeinschaft, Unterstützung im Alltag und oft auch niedrigere Mieten hat. Kritiker meinen, dass es weniger Privatsphäre gibt und dass es häufiger Streit über Regeln und Ordnung geben kann. Außerdem ist es nicht immer einfach, passende Mitbewohner zu finden. Was halten Sie von alternativen Lebensformen?", textUz: "" } }
+      ];
       var uid = ""; try { uid = String((JSON.parse(new URLSearchParams(INIT).get("user") || "{}") || {}).id || ""); } catch (e) {}
-      if (Date.now() > FORCE.until || FORCE.ids.indexOf(uid) < 0) return;
-      var f2 = T2.filter(function (t) { return FORCE.t2.test((t.title || "") + " " + (t.head || "")); });
-      var f3 = T3.filter(function (t) { return FORCE.t3.test((t.title || "") + " " + (t.task || "")); });
-      if (f2.length) T2 = f2.slice(0, 1);
-      if (f3.length) T3 = f3.slice(-1);
+      FORCES.forEach(function (FORCE) {
+        if (Date.now() > FORCE.until || FORCE.ids.indexOf(uid) < 0) return;
+        var f2 = T2.filter(function (t) { return FORCE.t2.test((t.title || "") + " " + (t.head || "")); });
+        var f3 = T3.filter(function (t) { return FORCE.t3.test((t.title || "") + " " + (t.task || "")); });
+        if (f2.length) T2 = f2.slice(0, 1); else if (FORCE.fb2) T2 = [FORCE.fb2];
+        if (f3.length) T3 = FORCE.last3 ? f3.slice(-1) : f3.slice(0, 1);
+      });
     })();
     el.innerHTML = '<div class="ai jf"></div>'; var root = el.firstChild;
     var alive = true, timer = null, lobbyT0 = 0, R = null, ver = -1, skew = 0, myRole = "a";
