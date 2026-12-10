@@ -154,3 +154,6 @@ Added 20.11.2026. telc B2 «Schriftlicher Ausdruck»: a random Beschwerde topic,
 - `telc/sw.js` (`exam.html` → `sw.js?v=5`): Schreiben boshida ikki tugma — 📮 Beschwerde / ℹ️ Informationsbrief; mavzu tanlangan turdan tasodifiy (`pickIdx("sw")` / `pickIdx("swi")`), vaqt tanlovdan keyin boshlanadi. E'lon qutisida «Tayyorladi @Timur_Rakhmonov». Copy-paste taqiqi o'zgarmagan.
 - `telc/sw_topics.json` (`?v=2`): 35 Beschwerde (typ yo'q) + 8 Informationsbrief (`typ: "info"`, id 101–108; ustoz PDF «1-Beschwerdebrif_Voll_Thema_1», 48–55-betlar). Bewerbung topshiriqlari (45–47-betlar) qo'shilmagan.
 - `schreiben` funksiyasi (v5): prompt xat turiga qarab (Informationsbrief = Anfrage/Bitte um Informationen; noto'g'ri tur → I = D), `res.typ`, `topic_title` oldiga «[Info] », ustoz xabarida xat turi.
+
+## 10.12.2026 — juftlik: bir martalik mavzu (ikkinchi juftlik)
+- `telc/juft.js`: `FORCE` endi `FORCES` ro'yxati. Ikkinchi yozuv: 953883666 va 8821351482 juftligida Teil 2 = «Alternative Lebensformen» (bankda topilmasa `fb2` — o'zimiz yozgan qisqa matn), Teil 3 = «Infotag Gesundheit»; 11.12.2026 23:59 gacha. Ikkala ID ham `bot_state.juft_testers` va `juft_rec_ids` ga qo'shilgan (ovozlar yoziladi).
