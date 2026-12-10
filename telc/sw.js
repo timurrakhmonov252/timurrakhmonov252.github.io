@@ -3,7 +3,8 @@
    Imtihon sahifasining o'z o'zgaruvchilaridan foydalanadi (S, MODES, render, newExam, endPhase …) — sahifadan KEYIN yuklanishi shart.
    Oqim: Gesamte — Lesen → Hören → SCHREIBEN → Sprechen;  Nur schriftlich — Lesen → Hören → SCHREIBEN → natija;  «4) Nur Schreiben» — faqat Schreiben.
    Vaqt 60 daqiqa (tugasa yozilgani avtomatik topshiriladi). O'quvchi xohlasa o'tkazib yuboradi (0/45). Copy-paste TAQIQLANGAN (21.11.2026, ustoz qarori): xat maydoniga joylashtirish/sudrab tashlash bloklanadi, bir martada 30+ belgi qo'shilsa ham qaytariladi.
-   Mavzular: sw_topics.json (35 ta). Baholash serverda (schreiben funksiyasi): 3 mezon A–D ×3, max 45.
+   10.12.2026: o'quvchi xat turini tanlaydi — 📮 Beschwerde (shikoyat) yoki ℹ️ Informationsbrief (ma'lumot so'rash). Informationsbrief mavzulari sw_topics.json da typ:"info" (id 101+), qolganlari Beschwerde.
+   Mavzular: sw_topics.json (35 Beschwerde + 8 Informationsbrief). Baholash serverda (schreiben funksiyasi): 3 mezon A–D ×3, max 45.
    Hisob (20.11.2026): Schreiben Schriftlich ga qo'shiladi — Lesen 75 + Hören 75 + Schreiben 45 = 195, o'tish bali 135.
    Shuning uchun Lesen/Hören natijasi ustozga Schreiben tugagandan KEYIN yuboriladi (imtihon serveri Schreiben balini o'zi qo'shadi). */
 (function(){
@@ -14,6 +15,8 @@
   var st=document.createElement("style");
   st.textContent=".swad{white-space:pre-wrap;background:#fffbea;border:1.5px dashed #e3c766;border-radius:14px;padding:12px 14px;font-size:.9rem;line-height:1.45;margin:10px 0}"+
     ".swad b{display:block;font-size:1.02rem;margin-bottom:6px;color:#5b4500}"+
+    ".swad{position:relative}.swby{float:right;margin:0 0 6px 10px;font:700 .72rem system-ui;color:#1e5aaa;background:#fff;border:1px solid #c9dbf3;border-radius:8px;padding:2px 7px}"+
+    ".swch{display:block;width:100%;text-align:left;margin:10px 0 0;padding:14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--fg);font:inherit;cursor:pointer}.swch b{display:block;font-size:1.05rem;margin-bottom:3px}.swch small{color:var(--muted);line-height:1.35}"+
     ".swsit{font-size:.93rem;line-height:1.45;margin:10px 0;font-weight:600}"+
     ".swpts{margin:6px 0 4px 18px;padding:0;font-size:.93rem;line-height:1.45}"+
     "#swta{width:100%;box-sizing:border-box;min-height:52vh;font:16px/1.5 system-ui,-apple-system,sans-serif;padding:12px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--fg);resize:vertical}"+
@@ -31,21 +34,24 @@
   var nw=function(s){return (String(s||"").match(/[A-Za-zÄÖÜäöüß0-9]+(?:[-'][A-Za-zÄÖÜäöüß0-9]+)*/g)||[]).length};
   function loadTopics(cb){
     if(TP)return cb();
-    fetch("https://timurrakhmonov252.github.io/telc/sw_topics.json?v=1").then(function(r){return r.json()}).then(function(a){TP=a;cb()})
+    fetch("https://timurrakhmonov252.github.io/telc/sw_topics.json?v=2").then(function(r){return r.json()}).then(function(a){TP=a;cb()})
       .catch(function(){app.innerHTML='<main><div class="card" style="text-align:center">⚠️ Mavzular yuklanmadi. Internetni tekshiring.<button class="go" id="swrl">Qayta urinish</button></div></main>';$("#swrl").onclick=function(){render()}});
   }
+  var isInfo=function(t){return !!t&&t.typ==="info"};
+  var TYP=function(t){return isInfo(t)?"Informationsbrief":"Beschwerde"};
+  var pool=function(info){return TP.filter(function(t){return isInfo(t)===info})};
   var topic=function(){return TP&&S&&S.sw?TP.find(function(t){return t.id===S.sw.tid})||TP[0]:null};
   function swNew(){return {tid:0,pick:true,ph:"pre",text:"",t0:0,res:null,skip:false,auto:false,fin:false}}
 
   /* ---- Rejimlar: Gesamte va Nur schriftlich ga Schreiben qo'shiladi, yangi «4) Nur Schreiben» ---- */
-  var LI='<li>✍️ <b>Schreiben</b> — shikoyat xati (Beschwerde) · <b>'+SW_LIM+' daqiqa</b>. AI tekshiradi, xatolarni to\'g\'rilaydi va telc bo\'yicha <b>45 ball</b>dan baholaydi. Xohlasangiz o\'tkazib yuborishingiz mumkin.</li>';
+  var LI='<li>✍️ <b>Schreiben</b> — Beschwerde yoki Informationsbrief (o\'zingiz tanlaysiz) · <b>'+SW_LIM+' daqiqa</b>. AI tekshiradi, xatolarni to\'g\'rilaydi va telc bo\'yicha <b>45 ball</b>dan baholaydi. Xohlasangiz o\'tkazib yuborishingiz mumkin.</li>';
   MODES.G.d="To'liq imtihon: avval Schriftlich (Lesen + Hören + Schreiben), keyin Mündlich (Sprechen)";
   var g0=MODES.G.r;MODES.G.r=function(){var h=g0().replace("/150</b>","/195</b>");var i=h.indexOf("<li>🗣");return i>=0?h.slice(0,i)+LI+h.slice(i):h+LI};
   MODES.S.d="Faqat yozma qism: Lesen + Hören + Schreiben";
   var s0=MODES.S.r;MODES.S.r=function(){var h=s0().replace("<b>150 ball</b>","<b>195 ball</b> (Lesen 75 + Hören 75 + Schreiben 45)");var i=h.indexOf("<li>Hören'da");return i>=0?h.slice(0,i)+LI+h.slice(i):h+LI};
   /* 23.11.2026: ommaviy simulyator xaridorlariga (window.__NO_NURSW) alohida «Nur Schreiben» rejimi berilmaydi */
-  if(!window.__NO_NURSW)MODES.W={t:"4) Nur Schreiben",d:"Faqat yozma xat: shikoyat (Beschwerde), AI tekshiradi va baholaydi",
-    r:function(){return '<li>📝 Mavzu tasodifiy beriladi (35 ta Beschwerde mavzusidan)</li><li>⏱ Vaqt: <b>'+SW_LIM+' daqiqa</b> — tugasa yozganingiz avtomatik topshiriladi</li><li>Xatni o\'zingiz yozasiz yoki boshqa joydan nusxa olib qo\'yishingiz mumkin</li><li>AI grammatik xatolarni to\'g\'rilaydi, tavsiya beradi va telc mezonlari bo\'yicha <b>45 ball</b>dan baholaydi</li><li>Natija ustozga ham yuboriladi</li>'}};
+  if(!window.__NO_NURSW)MODES.W={t:"4) Nur Schreiben",d:"Faqat yozma xat: Beschwerde yoki Informationsbrief, AI tekshiradi va baholaydi",
+    r:function(){return '<li>📝 Xat turini o\'zingiz tanlaysiz: <b>Beschwerde</b> (shikoyat) yoki <b>Informationsbrief</b> (ma\'lumot so\'rash). Mavzu tasodifiy beriladi</li><li>⏱ Vaqt: <b>'+SW_LIM+' daqiqa</b> — tugasa yozganingiz avtomatik topshiriladi</li><li>Xatni faqat o\'zingiz qo\'lda yozasiz — nusxa ko\'chirib joylashtirish o\'chirilgan</li><li>AI grammatik xatolarni to\'g\'rilaydi, tavsiya beradi va telc mezonlari bo\'yicha <b>45 ball</b>dan baholaydi</li><li>Natija ustozga ham yuboriladi</li>'}};
 
   var _ne=newExam;
   newExam=function(mode){
@@ -76,27 +82,34 @@
   /* ---- Ko'rinishlar ---- */
   function bar(t,right){return '<div id="bar"><span>'+t+'</span>'+(right||"")+'</div>'}
   function taskHTML(t){
-    return '<div class="swad"><b>'+esc(t.title)+'</b>'+esc(t.ad)+'</div><p class="swsit">'+esc(t.sit)+'</p>'+
+    return '<div class="swad"><span class="swby">Tayyorladi @Timur_Rakhmonov</span><b>'+esc(t.title)+'</b>'+esc(t.ad)+'</div><p class="swsit">'+esc(t.sit)+'</p>'+
       '<div class="lab" style="margin-top:6px"><b>Aufgabe.</b> Schreiben Sie eine Antwort. Behandeln Sie folgende Punkte:</div><ul class="swpts">'+t.points.map(function(p){return "<li>"+esc(p)+"</li>"}).join("")+"</ul>";
   }
   var swRem=function(){return S&&S.sw&&S.sw.t0?SW_LIM*60-Math.floor((Date.now()-S.sw.t0)/1000):SW_LIM*60};
   function viewSW(){
     if(!TP)return loadTopics(function(){render()});
     var w=S.sw;
-    if(w.pick){w.tid=TP[pickIdx("sw",TP.length)].id;w.pick=false;save()}
-    var t=topic();
+    // eski holat (tur tanlanmasdan mavzu berilgan) — o'zgarishsiz davom etadi
+    if(w.pick&&w.ph!=="pre"){var P0=pool(false);w.tid=P0[pickIdx("sw",P0.length)].id;w.pick=false;save()}
+    var t=w.pick?null:topic();
     if(w.ph==="pre"){
-      app.innerHTML=bar("✍️ Schreiben")+'<main><div class="card"><h2>'+(S.mode==="W"?"Schreiben · Beschwerde":"Endi Schreiben boshlanadi")+'</h2><ul class="rules">'+
-        '<li>Shikoyat xati (Beschwerde) yozasiz — mavzu tasodifiy tushdi</li><li>Vaqt: <b>'+SW_LIM+' daqiqa</b>. Tugmani bosganingizda vaqt boshlanadi</li>'+
+      var nB=pool(false).length,nI=pool(true).length;
+      app.innerHTML=bar("✍️ Schreiben")+'<main><div class="card"><h2>'+(S.mode==="W"?"Schreiben":"Endi Schreiben boshlanadi")+'</h2><ul class="rules">'+
+        '<li>Xat turini tanlang — mavzu shu turdan tasodifiy tushadi. Tanlaganingizdan keyin vaqt boshlanadi</li><li>Vaqt: <b>'+SW_LIM+' daqiqa</b></li>'+
         '<li>Barcha bandlarga javob bering: Betreff, Anrede, Einleitung, bandlar, Schluss, Gruß. Kamida <b>150 so\'z</b> tavsiya etiladi</li>'+
+        '<li>Xat faqat qo\'lda yoziladi — nusxa ko\'chirib joylashtirish o\'chirilgan</li>'+
         '<li>AI xatingizni tekshiradi va telc mezonlari bo\'yicha <b>45 ball</b>dan baholaydi</li></ul>'+
-        '<button class="go" id="swgo">✍️ Schreibenni boshlash</button><button class="go alt" id="swsk" style="margin-top:10px">⏭ Schreibenni o\'tkazib yuborish</button><p class="msg" id="msg"></p></div></main>';
-      $("#swgo").onclick=function(){w.ph="run";w.t0=Date.now();save();render();window.scrollTo(0,0)};
+        '<button class="swch" id="swb"><b>📮 Beschwerde</b><small>Shikoyat xati — xizmat yoki mahsulotdan norozilik ('+nB+' ta mavzu)</small></button>'+
+        '<button class="swch" id="swi"><b>ℹ️ Informationsbrief</b><small>Ma\'lumot so\'rash xati — e\'londagi taklif haqida savollar ('+nI+' ta mavzu)</small></button>'+
+        '<button class="go alt" id="swsk" style="margin-top:14px">⏭ Schreibenni o\'tkazib yuborish</button><p class="msg" id="msg"></p></div></main>';
+      var go=function(info){var P=pool(info);if(!P.length)return;w.tid=P[pickIdx(info?"swi":"sw",P.length)].id;w.pick=false;w.ph="run";w.t0=Date.now();save();render();window.scrollTo(0,0)};
+      $("#swb").onclick=function(){go(false)};
+      $("#swi").onclick=function(){go(true)};
       $("#swsk").onclick=askSkip;
       return;
     }
     if(w.ph==="run"){
-      app.innerHTML=bar("✍️ Schreiben",'<span id="swtm">'+fmt(Math.max(0,swRem()))+'</span>')+'<main><section class="card"><div class="ch"><h2>Beschwerde</h2><span>max 45</span></div>'+taskHTML(t)+
+      app.innerHTML=bar("✍️ Schreiben",'<span id="swtm">'+fmt(Math.max(0,swRem()))+'</span>')+'<main><section class="card"><div class="ch"><h2>'+TYP(t)+'</h2><span>max 45</span></div>'+taskHTML(t)+
         '<label class="lab" for="swta">Sizning xatingiz (nemis tilida):</label><textarea id="swta" spellcheck="false" autocapitalize="sentences" placeholder="Betreff: …&#10;&#10;Sehr geehrte Damen und Herren,&#10;…"></textarea>'+
         '<div class="swwc"><span id="swwc">0 so\'z</span><span>tavsiya: 150+ so\'z</span></div><p class="msg" id="msg"></p>'+
         '<button class="go" id="swsend">✅ Tekshirishga yuborish</button><button class="go alt" id="swsk" style="margin-top:10px">⏭ O\'tkazib yuborish</button></section></main>';
@@ -165,7 +178,7 @@
     var R=w.res,ok=R.total>=27;
     var seen={},fixes=(R.fixes||[]).filter(function(f){var k=f.wrong+"|"+f.right;if(seen[f.wrong]||seen[k])return false;seen[k]=seen[f.wrong]=1;return true});
     var ic={ja:"✅",teilweise:"🟡",nein:"❌"};
-    return '<div class="res"><div class="rh"><h3>✍️ Schreiben <small>· '+esc(t?t.title:"")+'</small></h3><b>'+R.total+'/45 ball</b></div>'+
+    return '<div class="res"><div class="rh"><h3>✍️ Schreiben <small>· '+(t?TYP(t)+" · "+esc(t.title):"")+'</small></h3><b>'+R.total+'/45 ball</b></div>'+
       '<div class="verd '+(ok?"pass":"fail")+'"><b>'+R.total+' / 45 ball · '+Math.round(R.total/45*100)+'%</b><small>'+R.words+' so\'z'+(w.auto?" · ⏱ vaqt tugab avtomatik topshirildi":"")+(R.niveau?" · taxminiy daraja: "+esc(R.niveau):"")+'</small></div>'+
       (R.zero?'<p class="key" style="color:var(--red)">I mezon D bo\'lgani uchun (vazifa bajarilmagan) telc qoidasiga ko\'ra butun xat 0 ball.</p>':"")+
       CR.map(function(c){var x=R.c[c[0]]||{};return '<div class="swcr"><span class="g" style="background:'+(GC[x.grade]||"#888")+'">'+esc(x.grade||"?")+'</span><span class="t"><b>'+c[1]+'</b><small>'+c[2]+(x.why?" — "+esc(x.why):"")+'</small></span><span class="p">'+(R.pts?R.pts[c[0]]:0)+'/15</span></div>'}).join("")+
@@ -181,7 +194,7 @@
   }
   function viewDoneW(){
     if(!TP)return loadTopics(function(){render()});
-    app.innerHTML=bar("✍️ Schreiben natijasi")+'<main><div class="card"><div class="sub">Schreiben · Beschwerde</div>'+resHTML(S.sw)+
+    app.innerHTML=bar("✍️ Schreiben natijasi")+'<main><div class="card"><div class="sub">Schreiben · '+TYP(topic())+'</div>'+resHTML(S.sw)+
       '<div id="snd" style="text-align:center;font-weight:600;color:var(--muted)">✅ Natija ustozga yuborildi</div><button class="go alt" id="again">Yangi imtihon</button><p class="msg" id="msg"></p></div></main>';
     againBtn();
   }
