@@ -146,6 +146,23 @@
     var e=html.indexOf("\n",k);if(e<0)return;
     html=html.slice(0,e)+"\nif(!(L&&L.phase))newL15();"+html.slice(e);
   })();
+  // 15.12.2026: Lesen 1 (1–15) bir martalik — ro'yxatdagi ID 15 ta biletning hammasini ishlamaguncha yakunlay/yubora olmaydi
+  // (birinchi safar 1 ta biletdan keyin yuborib yuborgan). Xato bo'lsa (kutilmagan tuzilma) — hech narsani to'smaydi.
+  (function(){
+    var G={"5365547920":1};
+    var uid="";try{uid=String((JSON.parse(new URLSearchParams(init||"").get("user")||"{}")||{}).id||"")}catch(e){}
+    if(!G[uid])return;
+    if(html.indexOf('L15_KEY="telc_lesen1_r1_15"')<0||html.indexOf("finishL15")<0)return;
+    var X1='if(L&&L.phase==="done"&&L.sent){L=null;ls.set(L15_KEY,"")}';
+    var k=html.indexOf(X1);if(k<0)return;
+    var e=html.indexOf("\n",k);if(e<0)return;
+    var G1='(function(){try{var need=function(){try{return !!(L&&L.phase==="run"&&Array.isArray(L.tickets)&&L.tickets.length>1&&L.tickets.some(function(t,i){return !String((L.ans||[])[i]||"").trim()}))}catch(e){return false}};'
+      +'var warn=function(){try{setStatusL("⚠️ Avval barcha "+L.tickets.length+" ta biletni ishlang, keyin yakunlang.")}catch(e){}};'
+      +'if(typeof finishL15==="function"){var f0=finishL15;finishL15=function(){if(need()){warn();return}return f0.apply(this,arguments)}}'
+      +'if(typeof sendL15==="function"){var s0=sendL15;sendL15=function(){if(need()){warn();return}return s0.apply(this,arguments)}}'
+      +'}catch(e){}})();';
+    html=html.slice(0,e)+"\n"+G1+html.slice(e);
+  })();
   var i=html.indexOf("<script>");
   html=i>=0?html.slice(0,i)+boot+html.slice(i):boot+html;
   if(dj&&dj.multi)html+=hbScript(await getDev(W));
