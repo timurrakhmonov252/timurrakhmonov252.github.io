@@ -281,6 +281,24 @@
       };
     }
 
+    // 16.12.2026 (ustoz so'rovi): 1118450941 ID imtihonida Teil 2 = «Glücklich ohne Geld», Teil 3 = «Bücher für die Bibliothek» (x40) — 17.12.2026 23:59 gacha. Teil 1 — o'quvchi o'zi tanlaydi. Boshqalar uchun o'zgarish yo'q.
+    var FORCE_SOLO = [{
+      ids: ["1118450941"], until: Date.parse("2026-12-17T23:59:00+05:00"),
+      t2: /gl[\u00fcu]cklich\s+ohne\s+geld/i, t3: /b[\u00fcu]cher\s+f[\u00fcu]r\s+die\s+bibliothek|lokale\s+bibliothek/i,
+      fb2: { title: "Glücklich ohne Geld", uz: "Pulsiz baxtli", head: "Glücklich ohne Geld", text: "Viele Menschen glauben, dass man viel Geld braucht, um glücklich zu sein. Andere sagen, dass wirklich wichtige Dinge wie Freundschaft, Gesundheit, Familie und Zeit für Hobbys nichts kosten. Studien zeigen, dass Geld zwar Sorgen verringern kann, aber ab einem gewissen Einkommen nicht mehr viel zum Glück beiträgt. Manche Menschen leben bewusst mit wenig Besitz und fühlen sich dabei freier. Kritiker meinen jedoch, dass ohne ein sicheres Einkommen kaum jemand wirklich entspannt leben kann.", textUz: "Ko'pchilik baxtli bo'lish uchun ko'p pul kerak deb o'ylaydi. Boshqalar esa do'stlik, sog'liq, oila va sevimli mashg'ulotlarga vaqt kabi muhim narsalar pulga turmaydi, deydi. Tadqiqotlar pul tashvishlarni kamaytirishi mumkinligini, lekin ma'lum daromaddan keyin baxtga deyarli ta'sir qilmasligini ko'rsatadi. Ba'zilar ongli ravishda kam narsa bilan yashaydi va o'zini erkin his qiladi. Tanqidchilar esa ishonchli daromadsiz hech kim chinakam xotirjam yashay olmaydi, deydi." }
+    }];
+    function myUid() { try { return String((JSON.parse(new URLSearchParams(INIT).get("user") || "{}") || {}).id || ""); } catch (e) { return ""; } }
+    function forcedTopic(tl, L) {
+      var id = myUid(), res = null;
+      FORCE_SOLO.forEach(function (F) {
+        if (res || Date.now() > F.until || F.ids.indexOf(id) < 0) return;
+        var rx = tl === 2 ? F.t2 : tl === 3 ? F.t3 : null; if (!rx) return;
+        for (var i = 0; i < L.length; i++) { if (rx.test((L[i].title || "") + " " + (L[i].head || "") + " " + (L[i].task || ""))) { res = { ix: i, t: L[i] }; return; } }
+        if (tl === 2 && F.fb2) res = { ix: -1, t: F.fb2 };
+      });
+      return res;
+    }
+
     function examHead() {
       return '<div class="ai-top"><b>Mündliche Prüfung · Teil ' + teil + ' / 3</b><span>' + ["Präsentation", "Diskussion", "Gemeinsam planen"][teil - 1] + '</span></div>';
     }
@@ -299,8 +317,10 @@
       }
       var L = teil === 2 ? T2 : T3;
       var ix = +EX.topics[teil];
-      if (!(ix >= 0 && ix < L.length)) { ix = Math.floor(Math.random() * L.length); EX.topics[teil] = ix; if (EX.onTopic) EX.onTopic(teil, ix); }
-      var t = L[ix];
+      var forced = forcedTopic(teil, L);
+      if (forced) { ix = forced.ix; if (ix >= 0 && +EX.topics[teil] !== ix) { EX.topics[teil] = ix; if (EX.onTopic) EX.onTopic(teil, ix); } }
+      else if (!(ix >= 0 && ix < L.length)) { ix = Math.floor(Math.random() * L.length); EX.topics[teil] = ix; if (EX.onTopic) EX.onTopic(teil, ix); }
+      var t = forced ? forced.t : L[ix];
       root.innerHTML = examHead() +
         '<div class="ai-card"><h3>🎲 Ihr Thema · Sizning mavzuingiz</h3><p style="font-size:17px;color:#1b2333"><b>' + esc(teil === 2 ? t.head : t.title) + '</b></p><p>' +
         (teil === 2 ? "Mavzu tasodifiy tanlandi. Matnni o'qiysiz, keyin imtihon oluvchi 5 ta savol beradi." : "Mavzu tasodifiy tanlandi. Imtihon oluvchi bilan birgalikda reja tuzasiz: taklif bering, fikr bildiring, vazifalarni bo'ling.") +

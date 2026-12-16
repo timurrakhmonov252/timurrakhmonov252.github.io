@@ -157,3 +157,7 @@ Added 20.11.2026. telc B2 «Schriftlicher Ausdruck»: a random Beschwerde topic,
 
 ## 10.12.2026 — juftlik: bir martalik mavzu (ikkinchi juftlik)
 - `telc/juft.js`: `FORCE` endi `FORCES` ro'yxati. Ikkinchi yozuv: 953883666 va 8821351482 juftligida Teil 2 = «Alternative Lebensformen» (bankda topilmasa `fb2` — o'zimiz yozgan qisqa matn), Teil 3 = «Infotag Gesundheit»; 11.12.2026 23:59 gacha. Ikkala ID ham `bot_state.juft_testers` va `juft_rec_ids` ga qo'shilgan (ovozlar yoziladi).
+
+## 16.12.2026 — ID 1118450941 uchun belgilangan Sprechen mavzulari (ustoz so'rovi)
+- `telc/ai.js`: `FORCE_SOLO` + `forcedTopic()` — imtihon botidagi Sprechen (yakka rejim) da shu ID uchun Teil 2 = «Glücklich ohne Geld», Teil 3 = «Bücher für die Bibliothek» (x40, kutubxona uchun kitob yig'ish); Teil 1 — o'quvchi o'zi tanlaydi. 17.12.2026 23:59 (Samarqand) gacha; boshqa ID larga ta'sir qilmaydi. Teil 2 matni sahifa ma'lumotida topilmasa, ichki zaxira matn ishlatiladi.
+- Boshqa ID qo'shish/uzaytirish: `FORCE_SOLO` ga ID yoki `until` qo'shing.
