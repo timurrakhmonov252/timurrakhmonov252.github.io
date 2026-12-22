@@ -161,3 +161,9 @@ Added 20.11.2026. telc B2 «Schriftlicher Ausdruck»: a random Beschwerde topic,
 ## 16.12.2026 — ID 1118450941 uchun belgilangan Sprechen mavzulari (ustoz so'rovi)
 - `telc/ai.js`: `FORCE_SOLO` + `forcedTopic()` — imtihon botidagi Sprechen (yakka rejim) da shu ID uchun Teil 2 = «Glücklich ohne Geld», Teil 3 = «Bücher für die Bibliothek» (x40, kutubxona uchun kitob yig'ish); Teil 1 — o'quvchi o'zi tanlaydi. 17.12.2026 23:59 (Samarqand) gacha; boshqa ID larga ta'sir qilmaydi. Teil 2 matni sahifa ma'lumotida topilmasa, ichki zaxira matn ishlatiladi.
 - Boshqa ID qo'shish/uzaytirish: `FORCE_SOLO` ga ID yoki `until` qo'shing.
+
+## 23.12.2026 — 🏥 «Қишлоқ» (@oqdaryo_topshiriq_bot, telc'ga aloqasi yo'q)
+- `qishloq/index.html` — Oqdaryo topshiriqlar botining Mini App'i: 20 ta poliklinika qishloq ko'rinishida, ichida xodimlar va topshiriq holati (qizil — ochmagan, sariq — ochgan, yashil — bajargan yoki topshiriq yo'q). Sahifada hech qanday ism/telefon yo'q — hammasi Telegram initData tekshirilgandan keyin serverdan keladi. Bu faylga ism, telefon yoki kalit yozmang.
+- Server: Supabase `yhljeyxcporqienvdjax`, funksiya `patronaj-app` (bot webhooki + qishloq API). Topshiriq tugmalari va fayllar shu yerda, qolgan xabarlar o'zgarishsiz `patronaj` ga uzatiladi. Topshiriq yuborish: `patronaj-xabar`.
+- Webhook: `patronaj-app?job=setup` (yangi), `patronaj?job=setup` (eskisiga qaytarish), ikkalasi ham `x-cron-key` bilan.
+- Kimga ochiq: `patronaj_config.app_open` = `admin` | `8` (yoki `8,9`) | `all`.
