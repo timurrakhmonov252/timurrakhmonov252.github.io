@@ -151,7 +151,7 @@ ${dec}${tree(W*.5,ry+74,1.25,1)}
 const paintVillage=()=>{
   const end=o=>o.v?o.v.e:Math.max(...o.w.map(p=>+p.dn||0)),full=OPS.filter(o=>cnt(o)&&done(o)==cnt(o)&&end(o)>0).sort((a,b)=>end(a)-end(b))[0];
   document.querySelectorAll('.b').forEach(g=>{const o=OPS[g.dataset.o-1],l=lvl(o),d=done(o),n=cnt(o);
-    g.querySelector('.flag').style.fill=C[l];const mu=o.v?o.v.md&&{name:o.v.md}:o.s.find(p=>p.r=='mudir'&&!p.test);g.classList.toggle('own',!D.admin&&o.id==D.op);g.querySelector('.md').textContent=mu?short(mu,{s:[mu]}):'мудир йўқ';g.querySelector('.n').textContent=n?d+'/'+n:'✓';g.querySelector('.n').style.fill=['#b52f29','#8a5a00','#11703f'][l];
+    g.querySelector('.flag').style.fill=C[l];const mu=o.v?o.v.md&&{name:o.v.md}:o.s.find(p=>p.r=='mudir'&&!p.test);g.classList.toggle('own',!D.admin&&o.id==D.op);g.querySelector('.md').textContent=mu?short(mu,{s:[mu]}):'ботда йўқ';g.querySelector('.n').textContent=n?d+'/'+n:'✓';g.querySelector('.n').style.fill=['#b52f29','#8a5a00','#11703f'][l];
     const k=n?Math.ceil(d/n*6):6;g.querySelectorAll('.w').forEach((w,i)=>w.setAttribute('fill',i<k?'#ffd25e':'#41546f'));
     g.querySelector('.smoke').style.display=d||!n?'':'none';g.querySelector('.cup').style.display=o==full?'':'none';
     g.setAttribute('aria-label',`${o.id}-ОП, ҳисобот ${d}/${n}`)});
