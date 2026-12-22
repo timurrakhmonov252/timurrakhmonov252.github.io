@@ -240,7 +240,7 @@ const legend=(l,z)=>l.map((n,k)=>`<span><i style="background:${C[k]}"></i>${z[k]
 const clock=()=>{if(!D)return;const n=tash(Date.now()+D.skew),h=n.getUTCHours()+n.getUTCMinutes()/60;T=h;$('clock').textContent=pad(n.getUTCHours())+':'+pad(n.getUTCMinutes());
   document.documentElement.style.setProperty('--n',(h<6.5||h>18.5?90:h<8?(8-h)*60:h>16?(h-16)*36:0).toFixed(0)+'%');
   const[a,b]=D.muddat.split(':'),left=a*60+ +b-(n.getUTCHours()*60+n.getUTCMinutes());
-  $('due').textContent=!D.work||!D.today?'':left>0?`Патронаж ҳисоботига ${left/60|0} соат ${left%60} дақиқа қолди (${D.muddat} гача)`:`Патронаж ҳисоботи муддати тугаган (${D.muddat})`;
+  $('due').textContent=!D.work||!D.today||!OPS.some(cnt)?'':left>0?`Патронаж ҳисоботига ${left/60|0} соат ${left%60} дақиқа қолди (${D.muddat} гача)`:`Патронаж ҳисоботи муддати тугаган (${D.muddat})`;
   $('nt').hidden=D.today;$('nt').textContent=`Иш куни 08:00 да бошланади. Ҳозир ${D.day.split('-').reverse().join('.')} ҳолати кўрсатилган.`};
 const paint=()=>{clock();const o=cur,mg=D.admin||D.boss;
   $('bar').hidden=!(o&&mg&&o.w.some(p=>p.s<2&&p.man));
