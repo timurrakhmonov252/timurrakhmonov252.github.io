@@ -167,3 +167,4 @@ Added 20.11.2026. telc B2 «Schriftlicher Ausdruck»: a random Beschwerde topic,
 - Server: Supabase `yhljeyxcporqienvdjax`, funksiya `patronaj-app` (bot webhooki + qishloq API). Topshiriq tugmalari va fayllar shu yerda, qolgan xabarlar o'zgarishsiz `patronaj` ga uzatiladi. Topshiriq yuborish: `patronaj-xabar`.
 - Webhook: `patronaj-app?job=setup` (yangi), `patronaj?job=setup` (eskisiga qaytarish), ikkalasi ham `x-cron-key` bilan.
 - Kimga ochiq: `patronaj_config.app_open` = `admin` | `8` (yoki `8,9`) | `all`.
+- 24.12.2026: таътил ва ишдан бўшаш. Функция `patronaj-xodim` (`?app`: list | dam | qayt | chiq; `?job=muddat|check`): мудир ўз ОПи (бошқа мудирлардан ташқари), админ ҳамма ОП. `patronaj_users.status`: `dam` (`dam_gacha` гача, 1 ой) ёки `rejected`; журнал `patronaj_kadr`. Муддати тугаганларни pg_cron `patronaj-tatil-0750` қайтаради. Таътилдагилар саҳнаси фаслга қараб (`SC`, `fasl()`) ўзи алмашади.
