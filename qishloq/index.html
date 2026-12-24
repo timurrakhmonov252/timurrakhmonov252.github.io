@@ -335,7 +335,7 @@ $('card').addEventListener('click',async e=>{const b=e.target.closest('button');
   if(b.matches('.x'))return pickP(null);
   if(b.matches('.ks')||b.matches('.kq')&&!b.dataset.a){b.closest('.kd').innerHTML=kadr(p,b.dataset.a);return}
   if(b.matches('.kq')){const q=b.closest('.kd');q.querySelectorAll('button').forEach(x=>x.disabled=true);try{await post(b.dataset.a,{k:p.id},API2);pickP(null);await load()}catch(x){q.innerHTML=`<b>${esc(x.message)}</b>`}return}
-  if(b.matches('.go')){b.disabled=true;try{const{sent}=await post('nudge',{k:p.k});b.textContent=sent?'Эслатма юборилди':'10 дақиқа ичида юборилган'}catch(x){b.disabled=false;b.textContent=x.message}}
+  if(b.matches('.go:not(.do)')){b.disabled=true;try{const{sent}=await post('nudge',{k:p.k});b.textContent=sent?'Эслатма юборилди':'10 дақиқа ичида юборилган'}catch(x){b.disabled=false;b.textContent=x.message}}
   if(b.matches('.bk')){card();return}
   if(b.matches('.apv')){b.disabled=true;try{await post('approve',{k:p.k,task:+b.closest('.it').dataset.t});await load();if(sel==p)card()}catch(x){b.disabled=false;b.textContent=x.message}return}
   if(b.matches('.ret')){const d=document.createElement('div');d.innerHTML='<label>Изоҳ (ихтиёрий)<textarea maxlength="300" placeholder="Камчилиги нимада?"></textarea></label><button class="go do">Қайтариб юбориш</button><button class="b2 bk">Бекор</button>';b.replaceWith(d);d.querySelector('textarea').focus()}
