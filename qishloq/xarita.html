@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uz-Cyrl">
+<head>
+<meta charset="utf-8">
+<title>Харита</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="leaflet/leaflet.css"><script src="leaflet/leaflet.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;font:800 15px/1.3 Nunito,"Segoe UI",sans-serif;color:#13294a;background:#fff}
+#t{padding:8px 10px}#t b{display:block;font-size:17px;font-weight:900}body.ich #t{padding:0 0 6px}body.ich #t b{display:none}
+#v{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}button{font:inherit;color:inherit;background:#fff;border:2px solid #13294a44;border-radius:12px;min-height:40px;padding:0 11px;cursor:pointer}button[aria-pressed=true]{background:#13294a;border-color:#13294a;color:#fff}:focus-visible{outline:3px solid #0b63d6;outline-offset:2px}
+#m{flex:1;min-height:180px;background:#e6f1f8}body.ich #m{border-radius:14px}[hidden]{display:none!important}
+.leaflet-tooltip{font:800 13px Nunito,sans-serif;color:#13294a}
+</style>
+</head>
+<body>
+<div id="t"><b id="n"></b><span id="s" role="status">Аниқланяпти…</span><div id="v" role="group" aria-label="Вақт оралиғи" hidden></div></div>
+<div id="m" hidden></div>
+<script>
+/* Ходимнинг ҳозирги жойи ва охирги дақиқаларда юрган йўли. Қишлоқ карточкаси ичида (iframe) ёки ботдан алоҳида очилади. */
+const $=i=>document.getElementById(i),ich=parent!==window;document.body.classList.toggle('ich',ich);
+let W=window.Telegram&&Telegram.WebApp;try{if(ich&&parent.Telegram&&parent.Telegram.WebApp.initData)W=parent.Telegram.WebApp}catch(e){}
+if(W&&!ich){W.ready();W.expand()}
+const K=new URLSearchParams(location.search).get('k'),MIN=[5,15,30,60];let w=5,D,map,qat,sur=false;
+const post=async q=>{let r;try{r=await fetch('https://yhljeyxcporqienvdjax.supabase.co/functions/v1/patronaj-joy?app',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({init:W?W.initData:'',act:'joy',k:K,q})})}catch(e){throw Error('Интернет узилди. Қайта уриниб кўринг.')}const d=await r.json();if(!r.ok)throw Error(d.err||'Хатолик');return d};
+const soat=v=>new Date(new Date(v).getTime()+18e6).toISOString().slice(11,16),oldin=(v,now)=>{const n=Math.max(0,Math.round((now-new Date(v))/6e4));return n<1?'ҳозиргина':n<60?n+' дақиқа олдин':'соат '+soat(v)+' да'};
+const metr=(a,b)=>Math.hypot((a[1]-b[1])*111320,(a[2]-b[2])*111320*Math.cos(a[1]*Math.PI/180)),uz=m=>m<1000?Math.round(m/10)*10+' м':(m/1000).toFixed(1).replace('.',',')+' км';
+const YOQ={yopiq:'Бу поликлиникада жойлашув ҳали ёқилмаган.',vaqt:'Жойлашув фақат иш вақтида кўринади: душанба–шанба, 08:00–16:00.'};
+/* оралиқ бошидаги ўрни ҳам керак: оралиқдан олдинги охирги нуқта қўшилади */
+const yol=()=>{const t0=D.now/1000-w*60,a=D.iz.filter(x=>x[0]<t0).slice(-1),l=a.concat(D.iz.filter(x=>x[0]>=t0)),h=[Date.parse(D.at)/1000,D.lat,D.lon];if(!l.length||metr(l[l.length-1],h)>5)l.push(h);return l};
+const chiz=()=>{
+  const s=D.sorov?' Ёқиш сўрови юборилди.':'';$('n').textContent=D.n||'';
+  if(D.st!='bor'){$('m').hidden=$('v').hidden=true;$('s').textContent=D.st=='rozi_yoq'?(D.rad?'Ходим жойлашувга рози бўлмаган.':'Ходим ҳали розилик бермаган.'):D.st=='yoq'?(D.self?'Ботга жонли жойлашув юборинг: 📎 → Геопозиция → Транслировать.':'Бугун жойлашувини ёқмаган.'+(s||' 10 дақиқа ичида сўралган.')):YOQ[D.st]||'';return}
+  const l=yol(),m=l.reduce((a,x,i)=>i?a+metr(l[i-1],x):0,0),a=l[0],h=[D.lat,D.lon],yur=m>=30,past=yur&&a[1]<=h[0];
+  $('s').textContent=`${D.live?'🟢 Жонли':'⚪ Жонли эмас'}, ${oldin(D.at,D.now)}. ${yur?`Охирги ${w} дақиқада ${uz(m)} юрган.`:`Охирги ${w} дақиқада жойидан силжимаган.`}${s}`;
+  $('m').hidden=$('v').hidden=false;$('v').innerHTML=MIN.map(x=>`<button data-m="${x}" aria-pressed="${x==w}">${x} дақ</button>`).join('')+'<button data-g>Google</button>';
+  if(!map){map=L.map('m',{zoomControl:!ich});map.attributionControl.setPrefix(false);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);qat=L.layerGroup().addTo(map);map.on('dragstart',()=>{sur=true});map.setView(h,16)}
+  qat.clearLayers();
+  if(yur){L.polyline(l.map(x=>[x[1],x[2]]),{color:'#fff',weight:9,opacity:.9}).addTo(qat);L.polyline(l.map(x=>[x[1],x[2]]),{color:'#0b63d6',weight:5}).addTo(qat);
+    l.slice(1,-1).forEach(x=>L.circleMarker([x[1],x[2]],{radius:3.5,color:'#0b63d6',fillColor:'#fff',fillOpacity:1,weight:2}).bindTooltip(soat(x[0]*1e3)).addTo(qat));
+    L.circleMarker([a[1],a[2]],{radius:8,color:'#fff',weight:3,fillColor:'#d97a00',fillOpacity:1}).bindTooltip(soat(a[0]*1e3),{permanent:true,direction:past?'bottom':'top',offset:[0,past?8:-8]}).addTo(qat)}
+  if(D.acc>20)L.circle(h,{radius:D.acc,color:'#178a54',weight:1,fillOpacity:.1}).addTo(qat);
+  L.circleMarker(h,{radius:10,color:'#fff',weight:3,fillColor:D.live?'#178a54':'#6b7a90',fillOpacity:1}).bindTooltip(D.live?'Ҳозир':soat(D.at)+' да',{permanent:true,direction:past?'top':'bottom',offset:[0,past?-9:9]}).addTo(qat);
+  if(!sur){map.invalidateSize();yur?map.fitBounds(l.map(x=>[x[1],x[2]]),{padding:[46,46],maxZoom:17,animate:false}):map.setView(h,16,{animate:false})}};
+$('v').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('g' in b.dataset){const u=`https://www.google.com/maps?q=${D.lat},${D.lon}`;W&&W.openLink?W.openLink(u):open(u,'_blank');return}w=+b.dataset.m;sur=false;chiz()};
+const yukla=q=>post(q).then(d=>{D=d;chiz()}).catch(e=>{if(!q)$('s').textContent=e.message});
+yukla(0);setInterval(()=>{if(!document.hidden&&D&&D.st=='bor')yukla(1)},30000);
+</script>
+</body>
+</html>
