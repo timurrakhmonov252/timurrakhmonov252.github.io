@@ -111,7 +111,7 @@ const WALL=['#f7e3c4','#f4cdbd','#cfe3d6','#e8d5ea','#f6f2e6'],ROOF=['#b5483d','
 const ORD={mudir:0,head:1,amaliy:2,nurse:3};
 /* p.r: сервердаги роль; p.role: чизиш учун */
 const ROLE={mudir:'mudir',head:'bosh',amaliy:'amaliy',nurse:'patronaj'};
-const OPS=Array.from({length:20},(_,i)=>({id:i+1,s:[],wall:WALL[i*7%5],roof:ROOF[i*3%4],get w(){return this.s.filter(p=>p.s<3)},get fw(){return this.s.filter(p=>p.r=='amaliy'||p.r=='nurse').length}}));
+const OPS=Array.from({length:20},(_,i)=>({id:i+1,s:[],wall:WALL[i*7%5],roof:ROOF[i*3%4],get w(){return this.s.filter(p=>p.s<3)}}));
 const hash=k=>[...String(k)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
 let D=null,cur=null,agents=[],sel=null,T=12;const playing=false;
 /* 0 очмаган, 1 очган, 2 бажарган, 3 топшириқ йўқ */
@@ -197,7 +197,7 @@ const desk=(x,y,id)=>`<g transform="translate(${x} ${y})"><rect x="-26" y="-23" 
 const wind=(x,y)=>`<g transform="translate(${x} ${y})"><rect width="30" height="34" rx="2" fill="#fff"/><path d="M3 3H27V31H3Z" fill="var(--sky)"/><path d="M15 2V32M2 17H28" stroke="#fff" stroke-width="2.500"/><path d="M3 31V26Q12 22 27 28V31Z" fill="#fff"/></g>`;
 const drawIn=o=>{
   const m=o.s.find(p=>p.role=='mudir'),am=o.s.filter(p=>p.role=='amaliy').length;AX=am>4?[34,82,130,242,290,338]:[42,114,268,340];const kd=am>4?.82:1,pn=o.s.filter(p=>p.role=='patronaj').length;
-  const dr=Math.ceil(o.fw/6),hr=Math.max(2,Math.ceil(pn/4));HN=hr*4;S0=D0+(dr-1)*82+122;
+  const dr=Math.max(1,Math.ceil(pn/6)),hr=Math.max(2,Math.ceil(pn/4));HN=hr*4;S0=D0+(dr-1)*82+122;
   const H=S0+(hr-1)*112+30,ry=Array.from({length:hr},(_,i)=>S0+i*112);
   $('office').innerHTML=`<svg viewBox="0 0 400 ${H}" role="group" aria-label="${o.id}-ОП ичи"><rect width="400" height="546" fill="var(--sky)"/><path d="M0 496Q100 466 200 491T400 478V${H}H0Z" fill="var(--snow)"/>${tree(10,508,.9)}${tree(392,510,.8)}
 <path d="M6 66L34 24H366L394 66Z" fill="${o.roof}"/><path d="M6 66L34 24H366L394 66Q380 70 372 60T340 57 300 60 262 56 220 60 180 56 138 60 96 56 58 60 30 60 6 66Z" fill="#fff"/><rect x="142" y="32" width="116" height="24" rx="6" fill="#fff"/><text x="200" y="49.500" font-size="16" text-anchor="middle" fill="#13294a">${o.id}-поликлиника</text>
@@ -230,13 +230,14 @@ const tags=snap=>{const done=[];agents.slice().sort((a,b)=>b.y-a.y||a.x-b.x).for
   while(n++<26&&done.some(d=>Math.abs(d.x-x)<(d.w+w)/2+1&&y-d.y<17+d.m&&d.y-y<17+m))y-=5;done.push({x,y,w,m});
   const t=a.y-61-y;a.lift=snap?t:a.lift+(t-a.lift)*.2;a.tag.setAttribute('transform',`translate(${x.toFixed(1)} ${(a.y-61-a.lift).toFixed(1)})`)})};
 const key=a=>a.p.role[0]+st(a.p);
-const slot=a=>{const n=a.p.role=='amaliy'?a.k:a.k+a.am;return[DX[n%6],D0+(n/6|0)*82]};
+/* амалиётчи доим ўз хонасида; ташқарида фақат топшириқни очмаган патронажлар */
+const amx=a=>AX[a.k%AX.length]+(a.k>=AX.length?14:0),slot=a=>a.p.role=='amaliy'?[amx(a),F2]:[DX[a.k%6],D0+(a.k/6|0)*82];
 const goal=a=>{const s=st(a.p),r=a.p.role;
   if(r=='mudir')return[74+a.i*30,F3-3];
   if(r=='bosh'&&s==0)return[272+a.i*44,F3];
   if(r=='bosh'){const q=[[320,F3],[148,F2]];agents.forEach(b=>{if((b.p.role=='amaliy'||b.p.role=='patronaj')&&st(b.p)==0){const[x,y]=slot(b);q.push([x+(x<200?22:-22),y])}});q.push([244,F2],[330,F1]);return q[a.hop%q.length]}
+  if(r=='amaliy')return[amx(a),F2-3];
   if(s==0)return slot(a);
-  if(r=='amaliy')return[AX[a.k%AX.length]+(a.k>=AX.length?14:0),F2-3];
   if(s==2){const R=Math.ceil(a.n/6),q=a.k/6|0;return a.n<=6?[[48,104,160,240,296,344][a.k%6],F1-2]:[[42,98,154,246,302,350][a.k%6]+(q%2?26:0),F1-(R-1-q)*19]}
   let h=(a.hop*3+a.k)%HN;for(let i=0;i<HN&&agents.some(b=>b!=a&&b.home==h&&(b.key=='p1'||b.key=='p3'));i++)h=(h+1)%HN;a.home=h;
   return[HX[h%4],S0+(h/4|0)*112+2]};
