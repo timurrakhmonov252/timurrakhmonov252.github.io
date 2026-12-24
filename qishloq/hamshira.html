@@ -50,7 +50,7 @@ let D,bosh=false,busy=0;const CH='<i><svg viewBox="0 0 20 20" aria-hidden="true"
 const say=t=>$('fm').textContent=t;
 const draw=()=>{const m=D.nurses.filter(n=>n.me).length;
   $('sub').textContent=`${D.op}-поликлиника. Сизга қарашли бўлганларнинг исмини босинг.`;
-  $('list').innerHTML=D.nurses.length?D.nurses.map((n,i)=>`<button class="n" role="checkbox" aria-checked="${n.me}" data-i="${i}" ${n.by?'disabled':''}>${CH}<span>${esc(n.n)}${n.by?`<small>🔒 ${esc(n.by)} олган</small>`:n.dam?'<small>🏖 Таътилда</small>':''}</span></button>`).join(''):'<p>Поликлиникангизда ҳали патронаж ҳамшира йўқ.</p>';
+  $('list').innerHTML=D.nurses.length?D.nurses.map((n,i)=>`${n.by&&!(D.nurses[i-1]||{}).by?'<h2>Бошқа амалиётчи олганлар</h2>':''}<button class="n" role="checkbox" aria-checked="${n.me}" data-i="${i}" ${n.by?'disabled':''}>${CH}<span>${esc(n.n)}${n.by?`<small>🔒 ${esc(n.by)} олган</small>`:n.dam?'<small>🏖 Таътилда</small>':''}</span></button>`).join(''):'<p>Поликлиникангизда ҳали патронаж ҳамшира йўқ.</p>';
   $('yl').innerHTML=D.yoq.length?'<h2>Ботда йўқ, сиз қўшганлар</h2>'+D.yoq.map(y=>`<div class="n y"><span>${esc(y.full_name)}<small>${esc(y.phone)}. Унга айтинг: @oqdaryo_topshiriq_bot га кириб, рўйхатдан ўтсин.</small></span><button data-d="${y.id}">Ўчириш</button></div>`).join(''):'';
   $('ok').textContent=m?`💾 Тайёр: ${m} та ҳамшира`:'💾 Тайёр'};
 const view=s=>{q('main').hidden=q('footer').hidden=q('header').hidden=s!='l';$('fin').hidden=s!='f';$('msg').hidden=s!='m'};
@@ -65,7 +65,7 @@ $('ok').onclick=async()=>{const m=D.nurses.filter(n=>n.me).length;
   $('ok').disabled=true;for(let i=0;busy&&i<50;i++)await new Promise(r=>setTimeout(r,100));
   try{await post('tayyor',{bosh:!m});$('fin').innerHTML=`<svg viewBox="0 0 92 92" style="margin:auto"><circle cx="46" cy="46" r="44" fill="#178a54"/><path d="M26 47 40 61 66 33" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Раҳмат, сақланди!</b>${m?`Сизга ${m} та ҳамшира бириктирилди.`:'Сизга қарашли ҳамшира йўқ деб белгиланди.'}${D.yoq.length?`<br>Ботда йўқ ${D.yoq.length} та ҳамширага рўйхатдан ўтишни айтиб қўйинг.`:''}<br><button id="ed">Ўзгартириш</button>`;view('f');$('ed').onclick=()=>{say('');draw();view('l')};scrollTo(0,0)}catch(x){say(x.message)}$('ok').disabled=false};
 if(TG){TG.ready();TG.expand();try{TG.setHeaderColor('#ffffff')}catch(e){}}
-post('list').then(d=>{D=d;$('demo').hidden=!d.demo;draw();if(d.done)say('Аввал сақлагансиз. Ўзгартирсангиз, яна «Тайёр»ни босинг.');view('l')}).catch(x=>{$('msg').textContent=x.message;view('m')});
+post('list').then(d=>{D=d;const o=n=>n.me?0:n.by?2:1;d.nurses.sort((x,y)=>o(x)-o(y));$('demo').hidden=!d.demo;draw();if(d.done)say('Аввал сақлагансиз. Ўзгартирсангиз, яна «Тайёр»ни босинг.');view('l')}).catch(x=>{$('msg').textContent=x.message;view('m')});
 </script>
 </body>
 </html>
