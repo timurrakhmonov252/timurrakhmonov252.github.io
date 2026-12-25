@@ -214,11 +214,11 @@ const wind=(x,y)=>`<g transform="translate(${x} ${y})"><rect width="30" height="
 const drawIn=o=>{
   const m=o.s.find(p=>p.role=='mudir'),am=o.s.filter(p=>p.role=='amaliy').length;AX=am>4?[34,82,130,242,290,338]:[42,114,268,340];const kd=am>4?.82:1,pn=o.s.filter(p=>p.role=='patronaj').length;
   const dr=Math.max(1,Math.ceil(pn/6)),hr=Math.max(2,Math.ceil(pn/4));HN=hr*4;
-  /* бошқа лавозимлар: ҳар хонага 3 киши, қаватда 2 хона, XD = бино шунчага узаяди */
+  /* бошқа лавозимлар: ҳар хонага 2 киши, қаватда 2 хона, XD = бино шунчага узаяди */
   const xs=o.s.filter(p=>p.role=='x'),rooms=[];XP=new Map();
-  [...new Set(xs.map(p=>p.r))].forEach(k=>{const l=xs.filter(p=>p.r==k);for(let i=0;i<l.length;i+=3)rooms.push([k,l.slice(i,i+3)])});
+  [...new Set(xs.map(p=>p.r))].forEach(k=>{const l=xs.filter(p=>p.r==k);for(let i=0;i<l.length;i+=2)rooms.push([k,l.slice(i,i+2)])});
   const fl=Math.ceil(rooms.length/2),XD=fl*135,rx=i=>i%2?230:22,rb=i=>638+(i>>1)*135;
-  rooms.forEach(([,l],i)=>l.forEach((p,j)=>XP.set(p,[rx(i)+[[78],[52,100],[28,74,120]][l.length-1][j],rb(i)-3])));
+  rooms.forEach(([,l],i)=>l.forEach((p,j)=>XP.set(p,[rx(i)+[[78],[52,100]][l.length-1][j],rb(i)-3])));
   D0=582+XD;S0=D0+(dr-1)*82+122;
   const H=S0+(hr-1)*112+30,ry=Array.from({length:hr},(_,i)=>S0+i*112);
   $('office').innerHTML=`<svg viewBox="0 0 400 ${H}" role="group" aria-label="${o.id}-ОП ичи"><rect width="400" height="${546+XD}" fill="var(--sky)"/><path d="M0 ${496+XD}Q100 ${466+XD} 200 ${491+XD}T400 ${478+XD}V${H}H0Z" fill="var(--snow)"/>${tree(10,508+XD,.9)}${tree(392,510+XD,.8)}
