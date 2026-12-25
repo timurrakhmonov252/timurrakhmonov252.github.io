@@ -68,6 +68,7 @@ background:radial-gradient(circle 2.5px at 30px 40px,#fff 98%,#0000),radial-grad
 @keyframes fall{from{transform:translateY(0)}to{transform:translateY(260px)}}
 </style>
 <main>
+<div id="gps" hidden><button>📍 GPS назорати</button></div>
 <div id="village"></div>
 <div id="office" hidden></div>
 </main>
@@ -81,7 +82,7 @@ background:radial-gradient(circle 2.5px at 30px 40px,#fff 98%,#0000),radial-grad
 .row span:last-child{margin-left:auto;text-align:right;font-size:13px;font-weight:800;flex:none;max-width:44%}
 #card{position:fixed;z-index:8;left:12px;right:12px;bottom:92px;max-width:536px;margin:auto;background:#fff;border-radius:20px;padding:16px;box-shadow:0 10px 30px #13294a55}
 #card h3{margin:0 44px 2px 0;font-size:19px;line-height:1.15;font-weight:900}
-#card p{margin:4px 0}#card .x{position:absolute;right:8px;top:8px;width:44px;font-size:24px}
+#gps{padding:10px 16px;text-align:center;background:var(--sky)}#gps button{background:#fff;border-radius:14px;padding:0 18px;font-weight:900;box-shadow:0 2px 0 #13294a22}#card p{margin:4px 0}#card .x{position:absolute;right:8px;top:8px;width:44px;font-size:24px}
 #card{max-height:62vh;overflow:auto}#card a{color:#0b56b8}#card .it{border-top:1px solid #13294a1f;margin-top:8px;padding-top:8px}#card .it b{display:flex;gap:8px;align-items:center}#card .it i{width:12px;height:12px;border-radius:4px;flex:none}#card .fs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}#card .fs button{border:2px solid #13294a33;border-radius:12px;padding:4px 10px;font-size:14px}#card .fs img{width:92px;height:92px;object-fit:cover;border-radius:10px;display:block}#card textarea{width:100%;font:600 16px Nunito,sans-serif;border:2px solid #13294a55;border-radius:12px;padding:8px;min-height:64px}#card .b2{border:2px solid var(--ink);border-radius:14px;padding:0 14px;font-weight:800;margin:4px 6px 0 0}#card .sn{display:block;width:100%;max-width:260px;min-height:48px;margin-top:4px;font:800 17px Nunito,sans-serif;color:var(--ink);background:#fff;border:2px solid #13294a55;border-radius:12px;padding:8px 12px}#card .tz{margin:6px 0 10px}#card .st{margin:8px 0;font-weight:800}#card .sq{background:var(--ink);color:#fff}#card .sq:disabled{opacity:.5}#card .jb{font-weight:800}#card .jb iframe{display:block;width:100%;height:470px;border:0;border-radius:14px;margin:8px 0;background:#e6f1f8}#card .go:disabled,#play:disabled{opacity:.55}#no{position:fixed;z-index:9;left:16px;right:16px;top:34%;max-width:420px;margin:auto;background:#fff;border-radius:20px;padding:20px;box-shadow:0 0 0 100vmax #0b183099}#no p{margin:0 0 14px;font-size:18px;font-weight:800;line-height:1.35}#mine{background:#157a4a;color:#fff;border-radius:14px;padding:0 18px;font-weight:800;margin-right:8px}#nox{border:2px solid var(--ink);border-radius:14px;padding:0 16px;font-weight:800}.own .pill{fill:#ffe08a;stroke:#13294a;stroke-width:2.5}
 #big{position:fixed;inset:0;z-index:20;background:#0b1830f2;display:grid;place-items:center;padding:12px}#big img{max-width:100%;max-height:88vh}
 #card .go{background:#d43f38;color:#fff;border-radius:14px;padding:0 18px;font-weight:800;margin-top:8px}
@@ -408,7 +409,8 @@ const back=()=>show(null);$('back').onclick=back;if(TG&&TG.BackButton)TG.BackBut
 addEventListener('resize',()=>{if(D&&!cur){drawVillage();paintVillage()}});
 setInterval(()=>{if(D&&!document.hidden&&$('card').hidden)load().then(()=>{if(!cur)paint()}).catch(()=>{})},45000);setInterval(clock,15000);
 if(TG){TG.ready();TG.expand();try{TG.setHeaderColor('#ffffff')}catch(e){}}
-post('men',{},API4).then(r=>{J=!!r.open}).catch(()=>{});
+$('gps').onclick=()=>{location.href='nazorat.html?op='+(cur?cur.id:'')};
+post('men',{},API4).then(r=>{J=!!r.open;$('gps').hidden=!J}).catch(()=>{});
 load().then(()=>{$('msg').hidden=true;show(wide()?null:OPS[D.op-1])}).catch(async e=>{$('msg').textContent=e.message;try{await post('list',{},API2)}catch(x){$('msg').textContent=x.message}});
 let last=0,cd=0;
 const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;

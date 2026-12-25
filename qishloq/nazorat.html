@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uz-Cyrl">
+<head>
+<meta charset="utf-8">
+<title>GPS назорати</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e6f1f8;color:#13294a;font:600 15px/1.35 Nunito,"Segoe UI",sans-serif}
+header{background:#fff;position:sticky;top:0;z-index:2;padding:12px 14px 10px;box-shadow:0 2px 0 #13294a1a}header>div,main{max-width:760px;margin:auto}
+h1{font-size:21px;font-weight:900;margin:0 0 8px}.f{display:flex;gap:8px;flex-wrap:wrap}select,button{font:800 15px Nunito,sans-serif;color:inherit;background:#fff;border:2px solid #13294a44;border-radius:12px;min-height:44px;padding:0 10px;cursor:pointer}
+#kun{flex:1;min-width:150px}#op{min-width:104px}:focus-visible{outline:3px solid #0b63d6;outline-offset:2px}
+#j{display:flex;gap:6px;overflow-x:auto;margin:9px -14px 0;padding:0 14px 2px;scrollbar-width:none}#j button{flex:none;font-size:14px;min-height:40px}#j button[aria-pressed=true]{background:#13294a;color:#fff;border-color:#13294a}#j i,.r i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+main{padding:10px 10px 30px}h2{font-size:15px;font-weight:900;margin:14px 4px 6px}
+.r{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;margin-bottom:6px;padding:8px 12px;min-height:54px}.r span{flex:1;min-width:0}.r b{display:block;font-weight:900}.r small{font-size:13.5px;font-weight:600;color:#4a5f80}.r i{flex:none;margin:0}.r em{font-style:normal;font-weight:900;white-space:nowrap}
+.bar{position:relative;height:7px;border-radius:4px;background:#e3e9f0;margin-top:5px;overflow:hidden}.bar u{position:absolute;top:0;bottom:0;border-radius:4px}
+#s{padding:26px 10px;text-align:center;font-weight:800}.iz{font-size:13px;color:#4a5f80;margin:14px 4px}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div><h1>📍 GPS назорати</h1><div class="f"><select id="kun" aria-label="Кун"></select><select id="op" aria-label="Поликлиника" hidden></select></div><div id="j" role="group" aria-label="Ҳолат бўйича"></div></div></header>
+<main><div id="s" role="status">Юкланмоқда…</div><div id="l"></div><p class="iz" id="iz" hidden>Иш вақти 08:00–16:00. Телефон ўчса ёки интернет узилса ҳам узилиш чиқади. Исмни боссангиз, шу кунги йўли харитада очилади.</p></main>
+<script>
+/* Кунлик GPS назорати: ким қачон ёқди, қанча ёниқ турди. Раҳбар ҳамма ОПни, мудир ва катта ҳамшира ўзиникини кўради (сервер чеклайди). Бу файлда исм йўқ. */
+const $=i=>document.getElementById(i),W=window.Telegram&&Telegram.WebApp,q=new URLSearchParams(location.search);
+if(W){W.ready();W.expand();if(history.length>1&&W.BackButton){W.BackButton.show();W.BackButton.onClick(()=>history.back())}}
+let D,F=-1,st={};try{st=JSON.parse(sessionStorage.naz||'{}')}catch(e){}
+let kun=st.kun||'',op=q.get('op')??st.op??'';if(st.F!=null)F=st.F;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const soat=v=>new Date(v+18e6).toISOString().slice(11,16),mud=n=>n<60?n+' дақ':(n/60|0)+' соат'+(n%60?' '+n%60+' дақ':'');
+const HK=['якшанба','душанба','сешанба','чоршанба','пайшанба','жума','шанба'];
+/* ҳолатлар: 0 яхши, 1 кам ёки узилган, 2 ёқмаган, 3 розилик йўқ, 4 таътилда */
+const NOM=['Тўлиқ','Қисман','Ёқмаган','Розилик йўқ','Таътилда'],R=['#178a54','#e3a008','#d43f38','#7a5fc4','#8fa3bb'];
+/* «тўлиқ»: иш вақтининг (бугун бўлса, шу пайтгача) камида 85 фоизи */
+const kerak=()=>Math.max(1,Math.min(480,D.kun==D.bugun?(D.now-Date.parse(D.kun+'T08:00:00+05:00'))/6e4:480));
+const hol=r=>r.dam?4:r.h?(r.h.m>=kerak()*.85?0:1):r.r==1?2:3;
+const say=r=>{const h=r.h,s=r.s;if(s==4)return'Таътилда';if(s==3)return r.r==2?'Рад этган':'Ҳали розилик бермаган';if(!h)return'GPS ёқилмаган';
+  return`${soat(h.a)} да ёқди${h.uz?`, ${h.uz} марта узилди`:''}${r.live&&D.kun==D.bugun?', ҳозир ёниқ':`, ${soat(h.b)} гача`}`};
+const chiz=()=>{D.rows.forEach(r=>r.s=hol(r));const n=NOM.map((_,i)=>D.rows.filter(r=>r.s==i).length);
+  $('j').innerHTML=`<button data-f="-1" aria-pressed="${F==-1}">Ҳаммаси ${D.rows.length}</button>`+NOM.map((x,i)=>n[i]?`<button data-f="${i}" aria-pressed="${F==i}"><i style="background:${R[i]}"></i>${x} ${n[i]}</button>`:'').join('');
+  let o=0;const l=D.rows.filter(r=>F==-1||r.s==F),a=Date.parse(D.kun+'T08:00:00+05:00');
+  $('l').innerHTML=l.map(r=>{let t='';if(r.op!=o){o=r.op;const g=D.rows.filter(x=>x.op==o);t=`<h2>${o}-ОП: ${g.filter(x=>x.h).length}/${g.filter(x=>x.s!=4).length} ёқган</h2>`}
+    return t+`<button class="r" data-k="${r.k}"${r.r==1&&!r.dam?'':' disabled'}><i style="background:${R[r.s]}"></i><span><b>${esc(r.n)}</b><small>${say(r)}</small>${r.h?`<div class="bar"><u style="left:${(r.h.a-a)/288e3}%;width:${Math.max(1,(r.h.b-r.h.a)/288e3)}%;background:${R[r.s]}"></u></div>`:''}</span><em>${r.h?mud(r.h.m):''}</em></button>`}).join('')||'<p style="text-align:center">Бу ҳолатда ҳеч ким йўқ.</p>';
+  $('s').hidden=true;$('iz').hidden=false;try{sessionStorage.naz=JSON.stringify({kun:D.kun==D.bugun?'':D.kun,op,F})}catch(e){}};
+const sel=()=>{const b=Date.parse(D.bugun);let h='';for(let i=0;i<31;i++){const d=new Date(b-i*864e5),k=d.toISOString().slice(0,10);if(k<'2026-12-25')break;if(d.getUTCDay()||k==D.kun)h+=`<option value="${k}"${k==D.kun?' selected':''}>${k.split('-').reverse().join('.')}, ${i?HK[d.getUTCDay()]:'бугун'}</option>`}$('kun').innerHTML=h;
+  $('op').hidden=!D.admin;if(D.admin&&!$('op').options.length)$('op').innerHTML='<option value="">Ҳамма ОП</option>'+Array.from({length:20},(_,i)=>`<option value="${i+1}">${i+1}-ОП</option>`).join('');$('op').value=op||''};
+const yukla=async jim=>{if(!jim){$('s').hidden=false;$('s').textContent='Юкланмоқда…';$('l').innerHTML='';$('iz').hidden=true}
+  try{const r=await fetch('https://yhljeyxcporqienvdjax.supabase.co/functions/v1/patronaj-joy?app',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({init:W?W.initData:'',act:'naz',kun:kun||undefined,op:op||undefined})}),d=await r.json();if(!r.ok)throw Error(d.err||'Хатолик');D=d;sel();chiz()}
+  catch(e){if(!jim)$('s').textContent=e instanceof TypeError?'Интернет узилди. Қайта уриниб кўринг.':e.message}};
+$('kun').onchange=()=>{kun=$('kun').value;yukla()};$('op').onchange=()=>{op=$('op').value;yukla()};
+$('j').onclick=e=>{const b=e.target.closest('button');if(b){F=+b.dataset.f;chiz()}};
+$('l').onclick=e=>{const b=e.target.closest('.r');if(b)location.href=`xarita.html?k=${encodeURIComponent(b.dataset.k)}&kun=${D.kun}`};
+yukla();setInterval(()=>{if(!document.hidden&&D&&D.kun==D.bugun)yukla(1)},60000);
+</script>
+</body>
+</html>
