@@ -111,7 +111,7 @@ const post=async(act,x={},url=API)=>{const q=await fetch(url,{method:'POST',head
 const RN={mudir:'Мудир',head:'Катта ҳамшира',amaliy:'Амалиётчи ҳамшира',nurse:'Патронаж ҳамшира',oila:'Оила шифокори',ped:'Педиатр',gin:'Гинеколог',ekg:'ЭКГ ҳамшираси',kst:'Кундузги стационар ҳамшираси',muol:'Муолажа ҳамшираси',eml:'Эмлаш ҳамшираси',ster:'Стерилизация ҳамшираси',doya:'Доя ҳамшира',pedh:'Педиатр ҳамшираси'};
 const WALL=['#f7e3c4','#f4cdbd','#cfe3d6','#e8d5ea','#f6f2e6'],ROOF=['#b5483d','#2f7d86','#7a4f8c','#3e6a9e'];
 const ORD=Object.fromEntries(['mudir','head','amaliy','nurse','oila','ped','gin','ekg','kst','muol','eml','ster','doya','pedh'].map((r,i)=>[r,i]));
-/* p.r: сервердаги роль; p.role: чизиш учун. Янги лавозимлар (ROLEда йўқ) бинода чизилмайди, фақат «Ходимлар» рўйхатида; ORDда чизиладиганлардан кейин турсин (data-i = o.s рақами) */
+/* p.r: сервердаги роль; p.role: чизиш учун. Бошқа ҳамма лавозим 'x': биринчи қават остидаги хоналарда (XR: ном, хона ранги, кийим ранги, шифокорми, жиҳоз); XRда йўқ лавозим ҳам умумий хонада чиқади */
 const ROLE={mudir:'mudir',head:'bosh',amaliy:'amaliy',nurse:'patronaj'};
 const OPS=Array.from({length:20},(_,i)=>({id:i+1,s:[],wall:WALL[i*7%5],roof:ROOF[i*3%4],get w(){return this.s.filter(p=>p.s<3)}}));
 const hash=k=>[...String(k)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
@@ -178,7 +178,7 @@ const paintVillage=()=>{
 /* ---- поликлиника ичи ---- */
 const F3=198,F2=333,F1=504,HX=[52,128,272,348],DX=[138,262,84,316,30,370];
 let AX=[42,114,268,340];
-let D0=582,S0=700,HN=8;
+let D0=582,S0=700,HN=8,XP=new Map();
 const sk='#f3c9a5',shade=(y=-13)=>`<path d="M3-34Q6-34 7-32L8 ${y} 3.500 ${y+1}Z" fill="#13294a1f"/>`;
 const legs=(a,b,shoe,skirt)=>['l1','l2'].map((c,i)=>{const x=i?3.4:-3.4;return`<g class="${c}"><path d="M${x} ${skirt?-12:-17}V-2" stroke="${skirt?sk:i?b:a}" stroke-width="${skirt?3.6:5}"/><path d="M${x-2} -1.200h5" stroke="${shoe}" stroke-width="2.600" stroke-linecap="round"/></g>`}).join('');
 const arms=c=>`<path d="M-7-30.500Q-10.500-25-9-18M7-30.500Q10.500-25 9-18" stroke="${c}" stroke-width="3.600" fill="none" stroke-linecap="round"/><path d="M-7-30.500Q-10.500-25-9-18M7-30.500Q10.500-25 9-18" stroke="#13294a22" stroke-width="3.600" fill="none" stroke-linecap="round"/><circle cx="-9" cy="-16.500" r="1.900" fill="${sk}"/><circle cx="9" cy="-16.500" r="1.900" fill="${sk}"/>`;
@@ -191,6 +191,20 @@ bosh:p=>legs('#7a1f35','#681a2d','#fff')+arms('#9c2743')+torso('#9c2743')+shade(
 mudir:p=>legs('#1d2d50','#17243f','#111827',!p.male)+(p.male?'':'<path d="M-7-20L-6.500-9.500Q0-8 6.500-9.500L7-20Z" fill="#1d2d50"/>')+arms('#fff')+torso('#1d2d50',-15)+(p.male?'<path d="M-3-34.800L0-30 3-34.800Z" fill="#fff"/><path d="M0-33l1.400 1.600-.6 1 1 6L0-22.400-1.800-24.400l1-6-.6-1Z" fill="#c0322b"/>':'<path d="M-3-34.800L0-28 3-34.800Z" fill="#e79bb4"/>')+`<path d="M-8.400-9L-7-32Q-4-35-2.500-34.500L-1.800-9.500Q-5-8.500-8.400-9ZM8.400-9L7-32Q4-35 2.500-34.500L1.800-9.500Q5-8.500 8.400-9Z" fill="#fff" stroke="#c9d5e3" stroke-width=".5"/>${badge(5,-27)}${head(p.male,p.hair)}`,
 amaliy:p=>legs('#2c3a55','#1f2a40','#fff')+arms('#7db7e8')+torso('#7db7e8')+shade()+`<path d="M-3-34L0-28 3-34Z" fill="#fff"/>${head(p.male,p.hair)}<path d="${cap}" fill="#fff"/><path d="M0-52v3.600M-1.800-50.200h3.600" stroke="#d43f38" stroke-width="1.200"/>`,
 patronaj:p=>legs('#2c3a55','#1f2a40','#5a3a2a')+arms('#e2574c')+torso('#e2574c')+shade()+`<path d="M-6-33Q0-29 6-33L6-30Q0-26-6-30Z" fill="#fff"/><rect x="7" y="-19" width="8" height="7" rx="1.500" fill="#7a4a2c"/><path d="M11-17.500v4M9-15.500h4" stroke="#fff" stroke-width="1.200"/>${head(p.male,p.hair)}<path d="M-8-44Q-7-53 0-53T8-44Z" fill="#f7f3ea"/><circle cy="-54" r="2.300" fill="#fff" stroke="#d8d2c4" stroke-width=".5"/>`};
+const XR={oila:['Оила шифокори','#cfe0f5','#2b7de0',1,'stol'],ped:['Педиатр','#ffe6b8','#e8792b',1,'ayiq'],gin:['Гинеколог','#f8d3df','#c2457a',1,'stol'],ekg:['ЭКГ хонаси','#d5ecd9','#1f9d6b',0,'ekg'],kst:['Кундузги стационар','#d3e6ee','#3a8fb0',0,'krovat'],muol:['Муолажа хонаси','#e2dcf5','#7a5fc4',0,'shkaf'],eml:['Эмлаш хонаси','#dff0c8','#5c9a2c',0,'muz'],ster:['Стерилизация','#dfe5ec','#5b7186',0,'avto'],doya:['Доя хонаси','#fbdccb','#d9674a',0,'beshik'],pedh:['Педиатр ҳамшираси','#fff0bf','#d99a10',0,'ayiq']};
+const xr=r=>XR[r]||['Ходимлар','#e6e6e6','#4a5f80',0,'stol'];
+LOOK.x=p=>{const[, ,c,d]=xr(p.r);return d?legs('#2c3a55','#1f2a40','#111827')+arms('#fff')+torso(c,-15)+`<path d="M-8.400-8L-7-32Q-4-35-2.500-34.500L-1.800-8.500Q-5-7.500-8.400-8ZM8.400-8L7-32Q4-35 2.500-34.500L1.800-8.500Q5-7.500 8.400-8Z" fill="#fff" stroke="#c9d5e3" stroke-width=".5"/><path d="M-4-34Q-5-25 0-24.500T4-34" stroke="#26344f" stroke-width="1.300" fill="none"/><circle cy="-23.500" r="1.900" fill="#8fa3bb" stroke="#26344f" stroke-width=".6"/>${head(p.male,p.hair)}`
+  :legs('#2c3a55','#1f2a40','#fff')+arms(c)+torso(c)+shade()+`<path d="M-3.500-34L0-28.500 3.500-34Z" fill="#fff"/><path d="M-6-20h4.500v4h-4.500Z" fill="#fff" opacity=".85"/>${head(p.male,p.hair)}<path d="${cap}" fill="#fff"/><path d="M-6.100-49.200Q0-51.500 6.100-49.200" stroke="${c}" stroke-width="1.700" fill="none"/>`};
+/* хона жиҳози: 0,0 = хонанинг пол чизиғи, чап бурчаги */
+const JIH={
+stol:'<rect x="8" y="-64" width="26" height="34" fill="#fff"/><path d="M12-56h18M12-50h12M12-44h16M12-38h9" stroke="#9fb0c6" stroke-width="2"/><rect x="104" y="-24" width="38" height="5" rx="1.500" fill="#b9814e"/><path d="M107-19V0M139-19V0" stroke="#96643a" stroke-width="4"/><rect x="118" y="-39" width="18" height="12" rx="1.500" fill="#26344f"/><rect x="120" y="-37" width="14" height="8" fill="#7fd0f5"/>',
+ayiq:'<path d="M8-62h30M8-40h30" stroke="#96643a" stroke-width="4"/><circle cx="16" cy="-70" r="5" fill="#d43f38"/><rect x="24" y="-75" width="10" height="10" fill="#2b7de0"/><path d="M12-42l6-11 6 11Z" fill="#1fa463"/><circle cx="31" cy="-47" r="5" fill="#ffc021"/><g transform="translate(130 0)"><circle cy="-9" r="9" fill="#a9733f"/><circle cy="-23" r="7" fill="#a9733f"/><circle cx="-6" cy="-29" r="3" fill="#a9733f"/><circle cx="6" cy="-29" r="3" fill="#a9733f"/><circle cy="-21" r="3" fill="#f3dcc0"/><circle cx="-2.500" cy="-25" r="1" fill="#1a1a22"/><circle cx="2.500" cy="-25" r="1" fill="#1a1a22"/></g>',
+ekg:'<rect x="8" y="-72" width="52" height="30" rx="3" fill="#26344f"/><path d="M12-57h12l4-9 6 17 5-12 3 4h14" stroke="#3fce86" stroke-width="2" fill="none"/><rect x="100" y="-22" width="44" height="7" rx="3" fill="#fff"/><path d="M104-15V0M140-15V0" stroke="#5a6b85" stroke-width="3"/><rect x="100" y="-28" width="12" height="6" rx="3" fill="#7db7e8"/>',
+krovat:'<path d="M16-74V0M10 0h12M10-74h12" stroke="#5a6b85" stroke-width="2.500"/><rect x="18" y="-72" width="9" height="14" rx="3" fill="#9fdcf2" stroke="#fff"/><rect x="86" y="-24" width="58" height="9" rx="4" fill="#fff"/><path d="M90-15V0M140-15V0M144-38V-15" stroke="#5a6b85" stroke-width="3"/><rect x="128" y="-31" width="14" height="8" rx="4" fill="#cfe3f5"/><rect x="88" y="-27" width="38" height="7" rx="3" fill="#7db7e8"/>',
+shkaf:'<rect x="8" y="-78" width="34" height="78" rx="2" fill="#fff"/><path d="M25-76V-2" stroke="#b7a9e0"/><path d="M11-52h28M11-28h28" stroke="#b7a9e0" stroke-width="2"/><rect x="13" y="-63" width="5" height="10" fill="#d43f38"/><rect x="29" y="-61" width="5" height="8" fill="#2b7de0"/><rect x="13" y="-38" width="5" height="9" fill="#ffc021"/><rect x="29" y="-39" width="5" height="10" fill="#1fa463"/><rect x="108" y="-24" width="34" height="4" rx="1" fill="#8fa3bb"/><path d="M111-20V0M139-20V0" stroke="#8fa3bb" stroke-width="3"/><path d="M114-28h16l5 0" stroke="#5aa7d6" stroke-width="4"/><path d="M135-28h6" stroke="#5a6b85" stroke-width="1.500"/>',
+muz:'<rect x="8" y="-76" width="34" height="76" rx="4" fill="#fff" stroke="#c5d6e4"/><path d="M8-48h34" stroke="#c5d6e4" stroke-width="2"/><path d="M36-68v12M36-42v14" stroke="#8fa3bb" stroke-width="3"/><path d="M20-68v12M14-62h12M16-66l8 8M24-66l-8 8" stroke="#2b9de0" stroke-width="1.500"/><rect x="106" y="-24" width="36" height="5" fill="#b9814e"/><path d="M109-19V0M139-19V0" stroke="#96643a" stroke-width="4"/><rect x="112" y="-38" width="20" height="14" rx="2" fill="#2b7de0"/><path d="M122-36v10M117-31h10" stroke="#fff" stroke-width="2.500"/>',
+avto:'<rect x="8" y="-52" width="46" height="52" rx="5" fill="#aebccb"/><circle cx="31" cy="-26" r="15" fill="#5b7186"/><circle cx="31" cy="-26" r="10" fill="#8fd3ea"/><circle cx="16" cy="-45" r="2.500" fill="#3fce86"/><circle cx="24" cy="-45" r="2.500" fill="#d43f38"/><path class="t-steam" d="M26-58Q21-65 27-72M36-58Q31-65 37-72" stroke="#fff" stroke-width="3" fill="none"/><path d="M104-30h40" stroke="#8fa3bb" stroke-width="4"/><path d="M108-28V0M140-28V0" stroke="#8fa3bb" stroke-width="3"/><rect x="110" y="-42" width="26" height="10" rx="2" fill="#e9eef4" stroke="#8fa3bb"/>',
+beshik:'<path d="M10-70q10-8 20 0t20 0" stroke="#e79bb4" stroke-width="3" fill="none"/><circle cx="20" cy="-60" r="4" fill="#ffc021"/><circle cx="40" cy="-60" r="4" fill="#7db7e8"/><path d="M102-30h40l-5 20h-30Z" fill="#fff" stroke="#e0a58c"/><path d="M104-6Q122 4 140-6" stroke="#96643a" stroke-width="4" fill="none"/><path d="M108-31q14-9 28 0Z" fill="#f7a8c4"/><circle cx="114" cy="-33" r="5" fill="#f3c9a5"/>'};
 const fig=p=>`<ellipse class="ring" rx="17" ry="5" fill="none" stroke="#0b63d6" stroke-width="3"/><ellipse rx="11" ry="3" fill="#13294a26"/><g class="fl">${LOOK[p.role](p)}</g><rect x="-13" y="-58" width="28" height="62" fill="#0000"/>`;
 const lab=(x,y,t)=>`<g><rect x="${x-t.length*4-7}" y="${y-13}" width="${t.length*8+14}" height="19" rx="9.500" fill="#13294a"/><text x="${x}" y="${y+1}" font-size="13" text-anchor="middle" fill="#fff">${t}</text></g>`;
 /* исм: иккинчи сўз; бир хил исм бўлса фамилия ҳарфи қўшилади */
@@ -199,11 +213,17 @@ const desk=(x,y,id)=>`<g transform="translate(${x} ${y})"><rect x="-26" y="-23" 
 const wind=(x,y)=>`<g transform="translate(${x} ${y})"><rect width="30" height="34" rx="2" fill="#fff"/><path d="M3 3H27V31H3Z" fill="var(--sky)"/><path d="M15 2V32M2 17H28" stroke="#fff" stroke-width="2.500"/><path d="M3 31V26Q12 22 27 28V31Z" fill="#fff"/></g>`;
 const drawIn=o=>{
   const m=o.s.find(p=>p.role=='mudir'),am=o.s.filter(p=>p.role=='amaliy').length;AX=am>4?[34,82,130,242,290,338]:[42,114,268,340];const kd=am>4?.82:1,pn=o.s.filter(p=>p.role=='patronaj').length;
-  const dr=Math.max(1,Math.ceil(pn/6)),hr=Math.max(2,Math.ceil(pn/4));HN=hr*4;S0=D0+(dr-1)*82+122;
+  const dr=Math.max(1,Math.ceil(pn/6)),hr=Math.max(2,Math.ceil(pn/4));HN=hr*4;
+  /* бошқа лавозимлар: ҳар хонага 3 киши, қаватда 2 хона, XD = бино шунчага узаяди */
+  const xs=o.s.filter(p=>p.role=='x'),rooms=[];XP=new Map();
+  [...new Set(xs.map(p=>p.r))].forEach(k=>{const l=xs.filter(p=>p.r==k);for(let i=0;i<l.length;i+=3)rooms.push([k,l.slice(i,i+3)])});
+  const fl=Math.ceil(rooms.length/2),XD=fl*135,rx=i=>i%2?230:22,rb=i=>638+(i>>1)*135;
+  rooms.forEach(([,l],i)=>l.forEach((p,j)=>XP.set(p,[rx(i)+[[78],[52,100],[28,74,120]][l.length-1][j],rb(i)-3])));
+  D0=582+XD;S0=D0+(dr-1)*82+122;
   const H=S0+(hr-1)*112+30,ry=Array.from({length:hr},(_,i)=>S0+i*112);
-  $('office').innerHTML=`<svg viewBox="0 0 400 ${H}" role="group" aria-label="${o.id}-ОП ичи"><rect width="400" height="546" fill="var(--sky)"/><path d="M0 496Q100 466 200 491T400 478V${H}H0Z" fill="var(--snow)"/>${tree(10,508,.9)}${tree(392,510,.8)}
+  $('office').innerHTML=`<svg viewBox="0 0 400 ${H}" role="group" aria-label="${o.id}-ОП ичи"><rect width="400" height="${546+XD}" fill="var(--sky)"/><path d="M0 ${496+XD}Q100 ${466+XD} 200 ${491+XD}T400 ${478+XD}V${H}H0Z" fill="var(--snow)"/>${tree(10,508+XD,.9)}${tree(392,510+XD,.8)}
 <path d="M6 66L34 24H366L394 66Z" fill="${o.roof}"/><path d="M6 66L34 24H366L394 66Q380 70 372 60T340 57 300 60 262 56 220 60 180 56 138 60 96 56 58 60 30 60 6 66Z" fill="#fff"/><rect x="142" y="32" width="116" height="24" rx="6" fill="#fff"/><text x="200" y="49.500" font-size="16" text-anchor="middle" fill="#13294a">${o.id}-поликлиника</text>
-<rect x="14" y="64" width="372" height="447" fill="#fff"/>
+<rect x="14" y="64" width="372" height="${447+XD}" fill="#fff"/>
 <rect x="22" y="72" width="148" height="126" fill="#d9c3e3"/><rect x="230" y="72" width="148" height="126" fill="#bfe3dc"/><rect x="22" y="207" width="148" height="126" fill="#c4dcf3"/><rect x="230" y="207" width="148" height="126" fill="#c4dcf3"/><rect x="22" y="342" width="356" height="162" fill="#ffd9c4"/><rect x="176" y="72" width="48" height="261" fill="#f1ead9"/>
 ${[186,321].map(y=>[22,230].map(x=>`<rect x="${x}" y="${y}" width="148" height="12" fill="#13294a1f"/>`).join('')).join('')}<rect x="22" y="482" width="356" height="22" fill="#13294a1f"/>
 ${Array.from({length:20},(_,i)=>`<path d="M183 ${206+i*15}h34" stroke="#c9b48a" stroke-width="4"/>`).join('')}<path d="M183 198V504M217 198V504" stroke="#a88f5f" stroke-width="3"/>
@@ -213,7 +233,7 @@ ${wind(338,116)}<rect x="238" y="120" width="34" height="78" rx="2" fill="#fff"/
 ${wind(80,244)}${wind(290,244)}
 <rect x="34" y="366" width="62" height="42" fill="#fff"/><path d="M38 396Q50 374 62 388T92 376" stroke="#69b3d6" stroke-width="4" fill="none"/>${[[44,380],[58,400],[76,396],[84,384]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.500" fill="#d43f38"/>`).join('')}<path d="M112 374H166" stroke="#96643a" stroke-width="4"/>${['#e2574c','#f7f3ea','#e2574c'].map((c,i)=>`<path d="M${118+i*18} 376l6 0 4 24h-14Z" fill="${c}"/>`).join('')}${tree(362,484,1.1,1)}
 <path d="M22 76Q60 92 96 76T170 76M230 76Q268 92 304 76T378 76" fill="none" stroke="#1f6b52" stroke-width="3"/>${[36,58,80,110,134,156,244,266,290,318,342,364].map((x,i)=>`<circle class="bulb" cx="${x}" cy="84" r="3" fill="${['#ff5a4f','#ffb700','#2b9de0'][i%3]}"/>`).join('')}
-<rect x="14" y="198" width="372" height="8" fill="#fff"/><rect x="14" y="333" width="372" height="8" fill="#fff"/><rect x="14" y="504" width="372" height="8" fill="#e9eef4"/><path d="M182 512V586L176 ${H}H224L218 586V512Z" fill="var(--shade)"/><path d="M${ry.map(y=>`20 ${y+3}H380`).join('M')}" stroke="var(--shade)" stroke-width="16" stroke-linecap="round"/><rect x="172" y="508" width="56" height="7" fill="#b9814e"/>
+<rect x="14" y="198" width="372" height="8" fill="#fff"/><rect x="14" y="333" width="372" height="8" fill="#fff"/><rect x="14" y="504" width="372" height="8" fill="${XD?'#fff':'#e9eef4'}"/>${XD?`<rect x="176" y="512" width="48" height="${XD-8}" fill="#f1ead9"/>${Array.from({length:Math.floor((XD-10)/15)},(_,i)=>`<path d="M183 ${520+i*15}h34" stroke="#c9b48a" stroke-width="4"/>`).join('')}<path d="M183 512V${504+XD}M217 512V${504+XD}" stroke="#a88f5f" stroke-width="3"/>`:''}${Array.from({length:fl*2},(_,i)=>{const q=rooms[i],[t,c,,,j]=q?xr(q[0]):['Кутиш зали','#efe6d3','',0,''],x=rx(i),b=rb(i),e=x<200?170:224;return`<rect x="${x}" y="${b-126}" width="148" height="126" fill="${c}"/><rect x="${x}" y="${b-12}" width="148" height="12" fill="#13294a1f"/><path d="M${e} ${b}v-70h6v70Z" fill="#f1ead9"/><g transform="translate(${x} ${b})">${JIH[j]||[20,62,104].map(k=>`<path d="M${k}-34v20h24v-20Z" fill="#7db7e8"/><path d="M${k+2}-14V0M${k+22}-14V0" stroke="#5a6b85" stroke-width="3"/>`).join('')}</g>${lab(x+74,b-110,t)}`}).join('')}${XD?`<rect x="14" y="${504+XD}" width="372" height="8" fill="#e9eef4"/>`:''}<path d="M182 ${512+XD}V${586+XD}L176 ${H}H224L218 ${586+XD}V${512+XD}Z" fill="var(--shade)"/><path d="M${ry.map(y=>`20 ${y+3}H380`).join('M')}" stroke="var(--shade)" stroke-width="16" stroke-linecap="round"/><rect x="172" y="${508+XD}" width="56" height="7" fill="#b9814e"/>
 ${ry.map((y,r)=>HX.map((x,i)=>`<g transform="translate(${x} ${y-6}) scale(1.650)">${hut(0,0,['#e8c9a0','#d9b3a0','#bcd3d6','#ecd9b0'][(i+r)%4])}</g>`).join('')).join('')}
 ${lab(96,104,m?(m.male?'Мудир':'Мудира'):'Бўш хона')}${lab(304,104,'Катта ҳамшира')}${lab(96,226,'Амалиётчилар')}${lab(304,226,'Амалиётчилар')}${lab(200,361,'Патронажлар хонаси')}${lab(200,S0-88,'Хонадонлар')}
 <g id="ppl">${o.s.map((p,i)=>`<g class="p" data-i="${i}" tabindex="0" role="button" aria-label="${esc(p.name)}">${fig(p)}</g>`).join('')}</g>
@@ -235,6 +255,7 @@ const key=a=>a.p.role[0]+st(a.p);
 /* амалиётчи доим ўз хонасида; ташқарида фақат топшириқни очмаган патронажлар */
 const amx=a=>AX[a.k%AX.length]+(a.k>=AX.length?14:0),slot=a=>a.p.role=='amaliy'?[amx(a),F2]:[DX[a.k%6],D0+(a.k/6|0)*82];
 const goal=a=>{const s=st(a.p),r=a.p.role;
+  if(r=='x'){const[x,y]=XP.get(a.p)||[200,F1];return[x+(s?a.hop%3*4-4:0),y]}
   if(r=='mudir')return[74+a.i*30,F3-3];
   if(r=='bosh'&&s==0)return[272+a.i*44,F3];
   if(r=='bosh'){const q=[[320,F3],[148,F2]];agents.forEach(b=>{if((b.p.role=='amaliy'||b.p.role=='patronaj')&&st(b.p)==0){const[x,y]=slot(b);q.push([x+(x<200?22:-22),y])}});q.push([244,F2],[330,F1]);return q[a.hop%q.length]}
@@ -256,7 +277,7 @@ const step=(a,dt,now)=>{
   if(a.path.length){let d=62*dt;const[g,h]=a.path[0],dx=g-a.x,dy=h-a.y,l=Math.hypot(dx,dy);if(Math.abs(dx)>1)a.dir=dx<0?-1:1;
     if(l<=d){a.x=g;a.y=h;a.path.shift();if(!a.path.length){a.wait=2.500+a.k%3;if(a.p.role=='mudir'||a.p.role=='amaliy')a.dir=1}}else{a.x+=dx/l*d;a.y+=dy/l*d}
     put(a,now/90)}
-  else{put(a,0);if((a.p.role=='bosh'&&a.key!='b0')||a.key=='p1'||a.key=='p3'){a.wait-=dt;if(a.wait<=0){a.hop++;a.path=route(a,goal(a))}}}};
+  else{put(a,0);if((a.p.role=='bosh'&&a.key!='b0')||(a.p.role=='x'&&st(a.p))||a.key=='p1'||a.key=='p3'){a.wait-=dt;if(a.wait<=0){a.hop++;a.path=route(a,goal(a))}}}};
 
 /* ---- таътил жойи: фаслга қараб ўзи алмашади ---- */
 const fasl=()=>{const m=tash(Date.now()+(D?D.skew:0)).getUTCMonth()+1;return m==12||m<3?'qish':m<6?'bahor':m<9?'yoz':'kuz'};
@@ -282,7 +303,7 @@ kuz:{t:'Таътилда: кузги боғда',bg:`<rect width="400" height="2
 const drawTatil=o=>{const l=o.s.map((p,i)=>[p,i]).filter(([p])=>p.dam);if(!l.length)return'';const s=SC[fasl()];let h='';
   for(let i=0;i<l.length;i+=2)h+=`<svg viewBox="0 0 400 230" role="group" aria-label="${s.t}">${s.bg}${l.slice(i,i+2).map(([p,k],j)=>{const[f,x,y]=s.p[j];return`<g class="p" data-i="${k}" tabindex="0" role="button" aria-label="${esc(p.name)}, таътилда">${f(p)}${ttag(x,y,p,o)}</g>`}).join('')}<g pointer-events="none">${s.fg}${i?'':lab(200,20,s.t)}</g></svg>`;
   return h};
-const drawOffice=o=>{drawIn(Object.create(o,{s:{value:o.s.filter(p=>!p.dam&&p.role)}}));$('office').insertAdjacentHTML('beforeend',drawTatil(o))};
+const drawOffice=o=>{drawIn(Object.create(o,{s:{value:o.s.filter(p=>!p.dam)}}));$('office').insertAdjacentHTML('beforeend',drawTatil(o))};
 
 /* ---- умумий ---- */
 const NOT='<span><i style="background:var(--ok)"></i>Топшириқ йўқ, ҳамма яшил</span>';
@@ -336,12 +357,12 @@ const show=o=>{cur=o||null;pickP(null);$('bmsg').textContent='';$('play').disabl
   $('village').hidden=!!o;$('office').hidden=$('staff').hidden=!o;$('back').hidden=!o||!wide();$('no').hidden=true;$('ttl').textContent=o?`${o.id}-оилавий поликлиника`:'Оқдарё поликлиникалари';
   if(TG&&TG.BackButton)o&&wide()?TG.BackButton.show():TG.BackButton.hide();
   if(o){drawOffice(o);list(o)}else{vw=0;drawVillage()}scrollTo(0,o?0:show.y||0);chips();paint()};
-const sig=o=>o.s.map(p=>p.k+p.role+p.name+(p.dam||'')).join('|');
+const sig=o=>o.s.map(p=>p.k+p.r+p.name+(p.dam||'')).join('|');
 /* X: таътилдагилар ва ким ўзгартира олиши (patronaj-xodim) */
 let X={people:[]};
 const load=async()=>{const[d,x]=await Promise.all([post('state'),post('list',{},API2).catch(()=>X)]);X=x;if(YO.size){d.ts=(d.ts||[]).filter(t=>!YO.has(String(t.id)));d.people.forEach(p=>{const z=i=>!YO.has(String(i));if(p.d){p.d=p.d.filter(i=>z(i[0]));if(!p.d.length)p.s=3}if(p.it)p.it=p.it.filter(i=>z(i.id))})}d.people=d.people.concat(x.people.map(p=>({...p,k:'t'+p.k,id:p.k,s:3})));d.skew=d.now-Date.now();if(F&&!(d.ts||[]).some(t=>t.id==F))F=null;const old=cur&&sig(cur);D=d;const F0=()=>OPS.forEach(o=>o.s.forEach(p=>{if(!p.dam)eva(p)}));
   const seen=new Map(OPS.flatMap(o=>o.s).map(p=>[p.k,p]));
-  OPS.forEach((o,i)=>{o.v=d.vil?d.vil[i]:null;o.s=d.people.filter(p=>p.op==o.id).sort((a,b)=>!!a.dam-!!b.dam||(ORD[a.r]??99)-(ORD[b.r]??99)||(a.n<b.n?-1:1)).map(p=>Object.assign(seen.get(p.k)||{},{k:p.k,name:p.n||'Исмсиз ходим',r:p.r,role:ROLE[p.r],op:p.op,male:p.m,tel:p.t,d:p.d||(p.s<3?[[0,p.s,0]]:[]),s:p.s,me:p.me,man:p.man,dam:p.dam||null,id:p.id||p.k,can:p.dam?p.can:!p.me&&!p.test&&(X.role=='admin'||X.role=='mudir'&&p.man),test:p.test,it:p.it,hair:['#3a2418','#1f1a1c','#6b3f22'][hash(p.n)%3],dn:(p.it||[]).reduce((a,i)=>Math.max(a,i.done?Date.parse(i.done):0),0)}))});
+  OPS.forEach((o,i)=>{o.v=d.vil?d.vil[i]:null;o.s=d.people.filter(p=>p.op==o.id).sort((a,b)=>!!a.dam-!!b.dam||(ORD[a.r]??99)-(ORD[b.r]??99)||(a.n<b.n?-1:1)).map(p=>Object.assign(seen.get(p.k)||{},{k:p.k,name:p.n||'Исмсиз ходим',r:p.r,role:ROLE[p.r]||'x',op:p.op,male:p.m,tel:p.t,d:p.d||(p.s<3?[[0,p.s,0]]:[]),s:p.s,me:p.me,man:p.man,dam:p.dam||null,id:p.id||p.k,can:p.dam?p.can:!p.me&&!p.test&&(X.role=='admin'||X.role=='mudir'&&p.man),test:p.test,it:p.it,hair:['#3a2418','#1f1a1c','#6b3f22'][hash(p.n)%3],dn:(p.it||[]).reduce((a,i)=>Math.max(a,i.done?Date.parse(i.done):0),0)}))});
   F0();if(D.ts)chips();
   if(cur){if(sig(cur)!=old){drawOffice(cur);list(cur)}paint()}};
 const open=e=>{const b=e.target.closest('.b');if(!b)return;show.y=scrollY;if(D.admin||b.dataset.o==D.op)return show(OPS[b.dataset.o-1]);$('no').hidden=false;$('mine').focus()};
