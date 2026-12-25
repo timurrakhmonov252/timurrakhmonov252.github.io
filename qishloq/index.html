@@ -108,9 +108,9 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const API2=API.replace('patronaj-app','patronaj-xodim'),API3=API.replace('patronaj-app','patronaj-yop'),API4=API.replace('patronaj-app','patronaj-joy');
 const post=async(act,x={},url=API)=>{const q=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({init:TG?TG.initData:'',act,...x})});
   if((q.headers.get('content-type')||'').startsWith('image/'))return{blob:await q.blob()};const j=await q.json();if(!q.ok||j.err)throw Error(j.err||'Хатолик');return j};
-const RN={mudir:'Мудир',head:'Катта ҳамшира',amaliy:'Амалиётчи ҳамшира',nurse:'Патронаж ҳамшира',oila:'Оила шифокори',ped:'Педиатр',gin:'Гинеколог',ekg:'ЭКГ ҳамшираси',kst:'Кундузги стационар ҳамшираси',muol:'Муолажа ҳамшираси',eml:'Эмлаш ҳамшираси',ster:'Стерилизация ҳамшираси',doya:'Доя ҳамшира'};
+const RN={mudir:'Мудир',head:'Катта ҳамшира',amaliy:'Амалиётчи ҳамшира',nurse:'Патронаж ҳамшира',oila:'Оила шифокори',ped:'Педиатр',gin:'Гинеколог',ekg:'ЭКГ ҳамшираси',kst:'Кундузги стационар ҳамшираси',muol:'Муолажа ҳамшираси',eml:'Эмлаш ҳамшираси',ster:'Стерилизация ҳамшираси',doya:'Доя ҳамшира',pedh:'Педиатр ҳамшираси'};
 const WALL=['#f7e3c4','#f4cdbd','#cfe3d6','#e8d5ea','#f6f2e6'],ROOF=['#b5483d','#2f7d86','#7a4f8c','#3e6a9e'];
-const ORD=Object.fromEntries(['mudir','head','amaliy','nurse','oila','ped','gin','ekg','kst','muol','eml','ster','doya'].map((r,i)=>[r,i]));
+const ORD=Object.fromEntries(['mudir','head','amaliy','nurse','oila','ped','gin','ekg','kst','muol','eml','ster','doya','pedh'].map((r,i)=>[r,i]));
 /* p.r: сервердаги роль; p.role: чизиш учун. Янги лавозимлар (ROLEда йўқ) бинода чизилмайди, фақат «Ходимлар» рўйхатида; ORDда чизиладиганлардан кейин турсин (data-i = o.s рақами) */
 const ROLE={mudir:'mudir',head:'bosh',amaliy:'amaliy',nurse:'patronaj'};
 const OPS=Array.from({length:20},(_,i)=>({id:i+1,s:[],wall:WALL[i*7%5],roof:ROOF[i*3%4],get w(){return this.s.filter(p=>p.s<3)}}));
