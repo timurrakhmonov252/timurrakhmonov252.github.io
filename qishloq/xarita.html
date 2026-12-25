@@ -38,6 +38,10 @@ const toxtash=()=>{const h=[Date.parse(D.at)/1000,D.lat,D.lon],l=D.iz.filter(x=>
   for(const x of l){if(c&&metr([0,c.la,c.lo],x)<=RAD){c.n++;c.la+=(x[1]-c.la)/c.n;c.lo+=(x[2]-c.lo)/c.n;c.b=x[0]}
     else{if(c&&x[0]-c.b<=300)c.b=x[0];yop();c={a:x[0],b:x[0],la:x[1],lo:x[2],n:1}}}
   yop();if(c&&o[o.length-1]==c)c.hoz=D.live&&D.now/1000-c.b<900;return o};
+/* GPS хатоси: бир зумда узоққа сакраб, дарров қайтган нуқта чизилмайди (тезлик 150 км/соатдан кўп ва қўшнилари бир-бирига яқин) */
+const toza=l=>l.filter((x,i)=>{const a=l[i-1],b=l[i+1];if(!a||!b)return true;const d=metr(a,x),e=metr(x,b);return!(d>300&&e>300&&d/(x[0]-a[0]||1)>42&&metr(a,b)<Math.min(d,e)*.6)});
+/* ёқилган, лекин 20 дақиқадан бери янги жой келмаган */
+const jim=()=>D.live&&D.now-Date.parse(D.at)>12e5;
 let TT=[];
 /* оралиқ бошидаги ўрни ҳам керак: оралиқдан олдинги охирги нуқта қўшилади */
 const t0=()=>w==KUN?0:D.now/1000-w*60,otgan=()=>D.kun&&D.kun!=D.bugun;
@@ -48,9 +52,9 @@ const nazr=()=>{const h=D.naz;$('z').hidden=!D.kun||D.st=='rozi_yoq';$('z').text
 const yol=()=>{const t=t0(),a=D.iz.filter(x=>x[0]<t).slice(-1),l=a.concat(D.iz.filter(x=>x[0]>=t)),h=[Date.parse(D.at)/1000,D.lat,D.lon];if(!l.length||metr(l[l.length-1],h)>5)l.push(h);return l};
 const chiz=()=>{
   const s=D.sorov?' Ёқиш сўрови юборилди.':'';$('n').textContent=D.n||'';if(!w||otgan())w=D.oy?KUN:180;nazr();
-  if(D.st!='bor'){$('m').hidden=$('v').hidden=$('q').hidden=true;$('s').textContent=D.st=='rozi_yoq'?(D.rad?'Ходим жойлашувга рози бўлмаган.':'Ходим ҳали розилик бермаган.'):D.st=='yoq'?(D.self?'Ботга жонли жойлашув юборинг: 📎 → Геопозиция → Транслировать.':'Бугун жойлашувини ёқмаган.'+(s||(D.ish?' 10 дақиқа ичида сўралган.':''))):YOQ[D.st]||'';return}
+  if(D.st!='bor'){$('m').hidden=$('v').hidden=$('q').hidden=true;$('s').textContent=D.st=='rozi_yoq'?(D.rad?'Ходим жойлашувга рози бўлмаган.':'Ходим ҳали розилик бермаган.'):D.st=='yoq'?(D.self?'Ботга жонли жойлашув юборинг: 📎 → Геопозиция → Транслировать.':D.naz&&!otgan()?'GPS ёқилган, лекин телефон жойини ҳали аниқлай олмаяпти. Очиқ жойга чиқиб, қайта ёқиш керак.':'Бугун жойлашувини ёқмаган.'+(s||(D.ish?' 10 дақиқа ичида сўралган.':''))):YOQ[D.st]||'';return}
   const l=yol(),m=l.reduce((a,x,i)=>i?a+metr(l[i-1],x):0,0),a=l[0],h=[D.lat,D.lon],yur=m>=30,past=yur&&a[1]<=h[0];
-  const orl=w==KUN?(otgan()?'Шу куни':'Бугун'):`Охирги ${muddat(w)}да`;$('s').textContent=(otgan()?'':`${D.live?'🟢 Жонли':'⚪ Жонли эмас'}, ${oldin(D.at,D.now)}. `)+(yur?`${orl} ${uz(m)} юрган.`:`${orl} жойидан силжимаган.`)+s;
+  const orl=w==KUN?(otgan()?'Шу куни':'Бугун'):`Охирги ${muddat(w)}да`;$('s').textContent=(otgan()?'':jim()?`🟡 Ёқилган, лекин соат ${soat(D.at)} дан бери янги жой келмаган (телефон силжимаган ёки алоқа йўқ). `:`${D.live?'🟢 Жонли':'⚪ Жонли эмас'}, ${oldin(D.at,D.now)}. `)+(yur?`${orl} ${uz(m)} юрган.`:`${orl} жойидан силжимаган.`)+s;
   $('m').hidden=$('v').hidden=false;$('v').innerHTML=(otgan()?[]:D.oy?[...MIN,KUN]:MIN).map(x=>`<button data-m="${x}" aria-pressed="${x==w}">${nom(x)}</button>`).join('')+'<button data-g>Google</button>';
   TT=toxtash();$('q').hidden=false;$('q').innerHTML=TT.length?TT.map((x,i)=>{const n=Math.round((x.b-x.a)/60);return`<button data-i="${i}" class="${n>=60?'uz':''}">⏸ ${soat(x.a*1e3)}–${x.hoz?'ҳозир':soat(x.b*1e3)}, ${muddat(n)} бир жойда</button>`}).join(''):`<p>${D.oy?(otgan()?'Шу куни':'Бугун'):'Охирги 3 соатда'} 20 дақиқадан кўп тўхтаган жойи йўқ.</p>`;
   if(!map){map=L.map('m',{zoomControl:!ich});map.attributionControl.setPrefix(false);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);qat=L.layerGroup().addTo(map);map.on('dragstart',()=>{sur=true});map.setView(h,16)}
@@ -60,12 +64,12 @@ const chiz=()=>{
     L.circleMarker([a[1],a[2]],{radius:8,color:'#fff',weight:3,fillColor:'#d97a00',fillOpacity:1}).bindTooltip(soat(a[0]*1e3),{permanent:true,direction:past?'bottom':'top',offset:[0,past?8:-8]}).addTo(qat)}
   TT.filter(x=>x.b>=t0()).forEach(x=>{const n=Math.round((x.b-x.a)/60);L.circle([x.la,x.lo],{radius:RAD/2,color:n>=60?'#b52f29':'#d97a00',weight:2,fillOpacity:.18}).bindTooltip('⏸ '+muddat(n),{permanent:true,direction:'right',offset:[12,0]}).addTo(qat)});
   if(D.acc>20)L.circle(h,{radius:D.acc,color:'#178a54',weight:1,fillOpacity:.1}).addTo(qat);
-  L.circleMarker(h,{radius:10,color:'#fff',weight:3,fillColor:D.live?'#178a54':'#6b7a90',fillOpacity:1}).bindTooltip(D.live?'Ҳозир':soat(D.at)+' да',{permanent:true,direction:past?'top':'bottom',offset:[0,past?-9:9]}).addTo(qat);
+  L.circleMarker(h,{radius:10,color:'#fff',weight:3,fillColor:jim()?'#e3a008':D.live?'#178a54':'#6b7a90',fillOpacity:1}).bindTooltip(D.live&&!jim()?'Ҳозир':soat(D.at)+' да',{permanent:true,direction:past?'top':'bottom',offset:[0,past?-9:9]}).addTo(qat);
   if(!sur){map.invalidateSize();yur?map.fitBounds(l.map(x=>[x[1],x[2]]),{padding:[46,46],maxZoom:17,animate:false}):map.setView(h,16,{animate:false})}};
 $('v').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('g' in b.dataset){const u=`https://www.google.com/maps?q=${D.lat},${D.lon}`;W&&W.openLink?W.openLink(u):open(u,'_blank');return}w=+b.dataset.m;sur=false;chiz()};
 $('q').onclick=e=>{const b=e.target.closest('button'),x=b&&TT[b.dataset.i];if(!x)return;w=D.oy?KUN:180;sur=true;chiz();map.invalidateSize();map.setView([x.la,x.lo],17,{animate:false})};
 $('k').onchange=()=>{kq=$('k').value;w=0;sur=false;$('s').textContent='Юкланмоқда…';yukla(0)};
-const yukla=q=>post(q).then(d=>{D=d;chiz()}).catch(e=>{if(!q)$('s').textContent=e.message});
+const yukla=q=>post(q).then(d=>{if(d.iz)d.iz=toza(d.iz);D=d;chiz()}).catch(e=>{if(!q)$('s').textContent=e.message});
 yukla(0);setInterval(()=>{if(!document.hidden&&D&&D.st=='bor'&&!otgan())yukla(1)},30000);
 </script>
 </body>

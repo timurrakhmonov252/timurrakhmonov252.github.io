@@ -37,7 +37,7 @@ const NOM=['Тўлиқ','Қисман','Ёқмаган','Розилик йўқ',
 const kerak=()=>Math.max(1,Math.min(480,D.kun==D.bugun?(D.now-Date.parse(D.kun+'T08:00:00+05:00'))/6e4:480));
 const hol=r=>r.dam?4:r.h?(r.h.m>=kerak()*.85?0:1):r.r==1?2:3;
 const say=r=>{const h=r.h,s=r.s;if(s==4)return'Таътилда';if(s==3)return r.r==2?'Рад этган':'Ҳали розилик бермаган';if(!h)return'GPS ёқилмаган';
-  return`${soat(h.a)} да ёқди${h.uz?`, ${h.uz} марта узилди`:''}${yoniq(r)?', <b class="yn">ҳозир ёниқ</b>':`, ${soat(h.b)} гача`}`};
+  return`${soat(h.a)} да ёқди${h.uz?`, ${h.uz} марта узилди`:''}${yoniq(r)?', <b class="yn">ҳозир ёниқ</b>'+(D.now-h.oxir>18e5?`, охирги жой ${soat(h.oxir)} да`:''):`, ${soat(h.b)} гача`}`};
 /* қўшимча саралаш: 10 = бугун (шу куни) ёққанлар, 11 = ҳозир ёниқ */
 const yoniq=r=>!!r.h&&r.live&&D.kun==D.bugun,mos=r=>F==-1||(F==10?!!r.h:F==11?yoniq(r):r.s==F);
 const chiz=()=>{D.rows.forEach(r=>r.s=hol(r));if(F==11&&D.kun!=D.bugun)F=10;const yq=D.rows.filter(r=>r.h).length,yn=D.rows.filter(yoniq).length,n=NOM.map((_,i)=>D.rows.filter(r=>r.s==i).length);
