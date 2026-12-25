@@ -178,7 +178,7 @@ const paintVillage=()=>{
 /* ---- поликлиника ичи ---- */
 const F3=198,QP=150,HX=[52,128,272,348],DX=[138,262,84,316,30,370];
 let AX=[42,114,268,340];
-let F2=333,F1=504,D0=582,S0=700,HN=8,XP=new Map();
+let F2=333,F1=504,D0=582,S0=700,HN=8,XP=new Map(),XQ=new Map();
 const sk='#f3c9a5',shade=(y=-13)=>`<path d="M3-34Q6-34 7-32L8 ${y} 3.500 ${y+1}Z" fill="#13294a1f"/>`;
 const legs=(a,b,shoe,skirt)=>['l1','l2'].map((c,i)=>{const x=i?3.4:-3.4;return`<g class="${c}"><path d="M${x} ${skirt?-12:-17}V-2" stroke="${skirt?sk:i?b:a}" stroke-width="${skirt?3.6:5}"/><path d="M${x-2} -1.200h5" stroke="${shoe}" stroke-width="2.600" stroke-linecap="round"/></g>`}).join('');
 const arms=c=>`<path d="M-7-30.500Q-10.500-25-9-18M7-30.500Q10.500-25 9-18" stroke="${c}" stroke-width="3.600" fill="none" stroke-linecap="round"/><path d="M-7-30.500Q-10.500-25-9-18M7-30.500Q10.500-25 9-18" stroke="#13294a22" stroke-width="3.600" fill="none" stroke-linecap="round"/><circle cx="-9" cy="-16.500" r="1.900" fill="${sk}"/><circle cx="9" cy="-16.500" r="1.900" fill="${sk}"/>`;
@@ -230,6 +230,8 @@ const drawIn=o=>{
   if(rooms.length%2)rooms.push(kut);
   const XD=rooms.length/2*QP,rx=i=>i%2?230:22,rb=i=>F3+((i>>1)+1)*QP;F2=333+XD;F1=504+XD;
   rooms.forEach(([,l],i)=>(l||[]).forEach((p,j)=>XP.set(p,[rx(i)+[[76],[54,98]][l.length-1][j],rb(i)-3])));
+  /* бўш ёрдамчи хона (кўрик хонаси, кутиш зали): унга ҳамма оила шифокори ёки ёнидаги хона ходимлари ўтиб юради; XQ: ходим → хонадаги 2 жой */
+  XQ=new Map();rooms.forEach(([k,l],i)=>{if(!l)(k=='oila'?xs.filter(p=>p.r=='oila'):rooms[i^1][1]||[]).forEach(p=>XQ.set(p,[52,100].map(d=>[rx(i)+d,rb(i)-3])))});
   D0=582+XD;S0=D0+(dr-1)*82+122;
   const H=S0+(hr-1)*112+30,ry=Array.from({length:hr},(_,i)=>S0+i*112);
   $('office').innerHTML=`<svg viewBox="0 0 400 ${H}" role="group" aria-label="${o.id}-ОП ичи"><rect width="400" height="${546+XD}" fill="var(--sky)"/><path d="M0 ${496+XD}Q100 ${466+XD} 200 ${491+XD}T400 ${478+XD}V${H}H0Z" fill="var(--snow)"/>${tree(10,508+XD,.9)}${tree(392,510+XD,.8)}
@@ -266,7 +268,9 @@ const key=a=>a.p.role[0]+st(a.p);
 /* амалиётчи доим ўз хонасида; ташқарида фақат топшириқни очмаган патронажлар */
 const amx=a=>AX[a.k%AX.length]+(a.k>=AX.length?14:0),slot=a=>a.p.role=='amaliy'?[amx(a),F2]:[DX[a.k%6],D0+(a.k/6|0)*82];
 const goal=a=>{const s=st(a.p),r=a.p.role;
-  if(r=='x'){const[x,y]=XP.get(a.p)||[200,F1];return[x+(s?a.hop%3*4-4:0),y]}
+  if(r=='x'){const[x,y]=XP.get(a.p)||[200,F1],q=XQ.get(a.p);
+    const v=s&&q&&a.hop%4>1&&q.find(v=>!agents.some(b=>b!=a&&b.vis==v.join()));a.vis=v?v.join():null;if(v)return v;
+    return[x+(s?a.hop%3*4-4:0),y]}
   if(r=='mudir')return[74+a.i*30,F3-3];
   if(r=='bosh'&&s==0)return[272+a.i*44,F3];
   if(r=='bosh'){const q=[[320,F3],[148,F2]];agents.forEach(b=>{if((b.p.role=='amaliy'||b.p.role=='patronaj')&&st(b.p)==0){const[x,y]=slot(b);q.push([x+(x<200?22:-22),y])}});q.push([244,F2],[330,F1]);return q[a.hop%q.length]}
