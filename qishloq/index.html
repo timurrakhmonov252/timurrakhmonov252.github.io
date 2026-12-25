@@ -130,7 +130,7 @@ const DC=['#e0453d','#ffc021','#1fa463'],nd=p=>p.d.filter(x=>x[1]==2).length;
 const vt=(o,i)=>Object.entries(o.v.t).reduce((a,[k,x])=>a+(!F||k==F?x[i]:0),0),dl=o=>o.w.flatMap(dF);
 const done=o=>o.v?o.v.t?vt(o,1):o.v.d:dl(o).filter(x=>x[1]==2).length,cnt=o=>o.v?o.v.t?vt(o,0):o.v.n:dl(o).length;
 const lvl=o=>{const d=done(o);return d>=cnt(o)?2:d?1:0};
-const wide=()=>D.admin||D.boss;
+const wide=()=>D.admin||D.hamma||D.boss;
 const C=['var(--bad)','var(--mid)','var(--ok)','var(--ok)'];
 const pad=n=>String(n).padStart(2,'0'),tash=v=>new Date(new Date(v).getTime()+18e6),when=v=>{const d=tash(v);return`${pad(d.getUTCDate())}.${pad(d.getUTCMonth()+1)} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`};
 const say=p=>{const l=dF(p),n=l.length,k=l.filter(x=>x[1]==2).length,z=l.filter(x=>x[2]).length;return p.dam?`Таътилда, ${p.dam} гача`:n==1&&(p.it||[]).some(i=>i.id==l[0][0]&&i.wait)?'⏳ Файли текширувда':z?n>1?`⏰ Муддати ўтган: ${z} та`:'⏰ Муддати ўтган':n>1?[`${n} тадан биттасини ҳам очмаган`,k?`${n} тадан ${k} таси бажарилди`:`Очган, ${n} таси ҳам қолган`,`${n} таси ҳам бажарилди`][st(p)]:say1(p)};
@@ -382,7 +382,7 @@ const load=async()=>{const[d,x]=await Promise.all([post('state'),post('list',{},
   OPS.forEach((o,i)=>{o.v=d.vil?d.vil[i]:null;o.s=d.people.filter(p=>p.op==o.id).sort((a,b)=>!!a.dam-!!b.dam||(ORD[a.r]??99)-(ORD[b.r]??99)||(a.n<b.n?-1:1)).map(p=>Object.assign(seen.get(p.k)||{},{k:p.k,name:p.n||'Исмсиз ходим',r:p.r,role:ROLE[p.r]||'x',op:p.op,male:p.m,tel:p.t,d:p.d||(p.s<3?[[0,p.s,0]]:[]),s:p.s,me:p.me,man:p.man,dam:p.dam||null,id:p.id||p.k,can:p.dam?p.can:!p.me&&!p.test&&(X.role=='admin'||X.role=='mudir'&&p.man),test:p.test,it:p.it,hair:['#3a2418','#1f1a1c','#6b3f22'][hash(p.n)%3],dn:(p.it||[]).reduce((a,i)=>Math.max(a,i.done?Date.parse(i.done):0),0)}))});
   F0();if(D.ts)chips();
   if(cur){if(sig(cur)!=old){drawOffice(cur);list(cur)}paint()}};
-const open=e=>{const b=e.target.closest('.b');if(!b)return;show.y=scrollY;if(D.admin||b.dataset.o==D.op)return show(OPS[b.dataset.o-1]);$('no').hidden=false;$('mine').focus()};
+const open=e=>{const b=e.target.closest('.b');if(!b)return;show.y=scrollY;if(D.admin||D.hamma||b.dataset.o==D.op)return show(OPS[b.dataset.o-1]);$('no').hidden=false;$('mine').focus()};
 $('village').addEventListener('click',open);$('village').addEventListener('keydown',e=>{if(e.key=='Enter')open(e)});
 const tap=e=>{const g=e.target.closest('.p');pickP(g?cur.s[g.dataset.i]:null)};
 $('office').addEventListener('click',tap);$('office').addEventListener('keydown',e=>{if(e.key=='Enter')tap(e)});
