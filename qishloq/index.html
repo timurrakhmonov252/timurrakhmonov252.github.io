@@ -222,10 +222,12 @@ const drawIn=o=>{
      rooms: [лавозим, одамлар, ном, жиҳоз], жуфт рақам чапда; ҳар хонага 2 киши; XD = бино шунчага узаяди */
   const xs=o.s.filter(p=>p.role=='x'),rooms=[],by=k=>{const l=xs.filter(p=>p.r==k),q=[];for(let i=0;i<l.length;i+=2)q.push([k,l.slice(i,i+2)]);return q};XP=new Map();
   const gi=by('gin'),pe=by('ped'),oi=by('oila');
-  for(let i=0;i<Math.max(1,gi.length,pe.length);i++)rooms.push(gi[i]||['gin',[]],pe[i]||['ped',[]]);
+  /* тор мутахассислар фақат 1–6-ОПда (қолгани 1-тип): у ерда хона бўш бўлса ҳам туради, бошқа ОПда фақат ходим қўшилса очилади */
+  const tor=+o.id<=6,kut=['',null,'Кутиш зали','kut'];
+  for(let i=0;i<Math.max(tor?1:0,gi.length,pe.length);i++)rooms.push(gi[i]||(tor&&!i?['gin',[]]:kut),pe[i]||(tor&&!i?['ped',[]]:kut));
   if(!oi.length)oi.push(['oila',[]]);if(oi.length%2)oi.push(['oila',null,'Кўрик хонаси','korik']);rooms.push(...oi);
   [...new Set(xs.map(p=>p.r))].filter(k=>!['gin','ped','oila'].includes(k)).forEach(k=>rooms.push(...by(k)));
-  if(rooms.length%2)rooms.push(['',null,'Кутиш зали','kut']);
+  if(rooms.length%2)rooms.push(kut);
   const XD=rooms.length/2*QP,rx=i=>i%2?230:22,rb=i=>F3+((i>>1)+1)*QP;F2=333+XD;F1=504+XD;
   rooms.forEach(([,l],i)=>(l||[]).forEach((p,j)=>XP.set(p,[rx(i)+[[76],[54,98]][l.length-1][j],rb(i)-3])));
   D0=582+XD;S0=D0+(dr-1)*82+122;
