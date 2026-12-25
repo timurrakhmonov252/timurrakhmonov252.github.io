@@ -108,10 +108,10 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const API2=API.replace('patronaj-app','patronaj-xodim'),API3=API.replace('patronaj-app','patronaj-yop'),API4=API.replace('patronaj-app','patronaj-joy');
 const post=async(act,x={},url=API)=>{const q=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({init:TG?TG.initData:'',act,...x})});
   if((q.headers.get('content-type')||'').startsWith('image/'))return{blob:await q.blob()};const j=await q.json();if(!q.ok||j.err)throw Error(j.err||'Хатолик');return j};
-const RN={mudir:'Мудир',head:'Катта ҳамшира',amaliy:'Амалиётчи ҳамшира',nurse:'Патронаж ҳамшира'};
+const RN={mudir:'Мудир',head:'Катта ҳамшира',amaliy:'Амалиётчи ҳамшира',nurse:'Патронаж ҳамшира',oila:'Оила шифокори',ped:'Педиатр',gin:'Гинеколог',ekg:'ЭКГ ҳамшираси',kst:'Кундузги стационар ҳамшираси',muol:'Муолажа ҳамшираси',eml:'Эмлаш ҳамшираси',ster:'Стерилизация ҳамшираси',doya:'Доя ҳамшира'};
 const WALL=['#f7e3c4','#f4cdbd','#cfe3d6','#e8d5ea','#f6f2e6'],ROOF=['#b5483d','#2f7d86','#7a4f8c','#3e6a9e'];
-const ORD={mudir:0,head:1,amaliy:2,nurse:3};
-/* p.r: сервердаги роль; p.role: чизиш учун */
+const ORD=Object.fromEntries(['mudir','head','amaliy','nurse','oila','ped','gin','ekg','kst','muol','eml','ster','doya'].map((r,i)=>[r,i]));
+/* p.r: сервердаги роль; p.role: чизиш учун. Янги лавозимлар (ROLEда йўқ) бинода чизилмайди, фақат «Ходимлар» рўйхатида; ORDда чизиладиганлардан кейин турсин (data-i = o.s рақами) */
 const ROLE={mudir:'mudir',head:'bosh',amaliy:'amaliy',nurse:'patronaj'};
 const OPS=Array.from({length:20},(_,i)=>({id:i+1,s:[],wall:WALL[i*7%5],roof:ROOF[i*3%4],get w(){return this.s.filter(p=>p.s<3)}}));
 const hash=k=>[...String(k)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
@@ -282,7 +282,7 @@ kuz:{t:'Таътилда: кузги боғда',bg:`<rect width="400" height="2
 const drawTatil=o=>{const l=o.s.map((p,i)=>[p,i]).filter(([p])=>p.dam);if(!l.length)return'';const s=SC[fasl()];let h='';
   for(let i=0;i<l.length;i+=2)h+=`<svg viewBox="0 0 400 230" role="group" aria-label="${s.t}">${s.bg}${l.slice(i,i+2).map(([p,k],j)=>{const[f,x,y]=s.p[j];return`<g class="p" data-i="${k}" tabindex="0" role="button" aria-label="${esc(p.name)}, таътилда">${f(p)}${ttag(x,y,p,o)}</g>`}).join('')}<g pointer-events="none">${s.fg}${i?'':lab(200,20,s.t)}</g></svg>`;
   return h};
-const drawOffice=o=>{drawIn(Object.create(o,{s:{value:o.s.filter(p=>!p.dam)}}));$('office').insertAdjacentHTML('beforeend',drawTatil(o))};
+const drawOffice=o=>{drawIn(Object.create(o,{s:{value:o.s.filter(p=>!p.dam&&p.role)}}));$('office').insertAdjacentHTML('beforeend',drawTatil(o))};
 
 /* ---- умумий ---- */
 const NOT='<span><i style="background:var(--ok)"></i>Топшириқ йўқ, ҳамма яшил</span>';
@@ -312,7 +312,7 @@ const chips=()=>{const t=(D.ts||[]).filter(t=>!cur||cur.s.some(p=>(p.d||[]).some
   $('flt').innerHTML=[{id:'',title:'Ҳаммаси'},...t].map(t=>`<button data-f="${esc(t.id)}" aria-pressed="${(F||'')==t.id}">${esc(t.title)}</button>`).join('')};
 const filt=f=>{F=f;OPS.forEach(o=>o.s.forEach(p=>{if(!p.dam)eva(p)}));if(sel)pickP(null);chips();paint()};
 $('flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=$('flt').scrollLeft;filt(b.dataset.f||null);$('flt').scrollLeft=x};
-const post1=p=>p.r=='mudir'&&!p.male?'Мудира':RN[p.r];
+const post1=p=>p.r=='mudir'&&!p.male?'Мудира':RN[p.r]||'Ходим';
 /* таътил санаси: тез танлов (кун ёки ой) ва календарь */
 const isoT=()=>tash(Date.now()+D.skew).toISOString().slice(0,10),plus=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10),dmy=d=>d.split('-').reverse().join('.');
 const oy=(d,n)=>{const[y,m,k]=d.split('-').map(Number),l=new Date(Date.UTC(y,m-1+n+1,0)).getUTCDate();return new Date(Date.UTC(y,m-1+n,Math.min(k,l))).toISOString().slice(0,10)};
@@ -341,7 +341,7 @@ const sig=o=>o.s.map(p=>p.k+p.role+p.name+(p.dam||'')).join('|');
 let X={people:[]};
 const load=async()=>{const[d,x]=await Promise.all([post('state'),post('list',{},API2).catch(()=>X)]);X=x;if(YO.size){d.ts=(d.ts||[]).filter(t=>!YO.has(String(t.id)));d.people.forEach(p=>{const z=i=>!YO.has(String(i));if(p.d){p.d=p.d.filter(i=>z(i[0]));if(!p.d.length)p.s=3}if(p.it)p.it=p.it.filter(i=>z(i.id))})}d.people=d.people.concat(x.people.map(p=>({...p,k:'t'+p.k,id:p.k,s:3})));d.skew=d.now-Date.now();if(F&&!(d.ts||[]).some(t=>t.id==F))F=null;const old=cur&&sig(cur);D=d;const F0=()=>OPS.forEach(o=>o.s.forEach(p=>{if(!p.dam)eva(p)}));
   const seen=new Map(OPS.flatMap(o=>o.s).map(p=>[p.k,p]));
-  OPS.forEach((o,i)=>{o.v=d.vil?d.vil[i]:null;o.s=d.people.filter(p=>p.op==o.id).sort((a,b)=>!!a.dam-!!b.dam||ORD[a.r]-ORD[b.r]||(a.n<b.n?-1:1)).map(p=>Object.assign(seen.get(p.k)||{},{k:p.k,name:p.n||'Исмсиз ходим',r:p.r,role:ROLE[p.r],op:p.op,male:p.m,tel:p.t,d:p.d||(p.s<3?[[0,p.s,0]]:[]),s:p.s,me:p.me,man:p.man,dam:p.dam||null,id:p.id||p.k,can:p.dam?p.can:!p.me&&!p.test&&(X.role=='admin'||X.role=='mudir'&&p.man),test:p.test,it:p.it,hair:['#3a2418','#1f1a1c','#6b3f22'][hash(p.n)%3],dn:(p.it||[]).reduce((a,i)=>Math.max(a,i.done?Date.parse(i.done):0),0)}))});
+  OPS.forEach((o,i)=>{o.v=d.vil?d.vil[i]:null;o.s=d.people.filter(p=>p.op==o.id).sort((a,b)=>!!a.dam-!!b.dam||(ORD[a.r]??99)-(ORD[b.r]??99)||(a.n<b.n?-1:1)).map(p=>Object.assign(seen.get(p.k)||{},{k:p.k,name:p.n||'Исмсиз ходим',r:p.r,role:ROLE[p.r],op:p.op,male:p.m,tel:p.t,d:p.d||(p.s<3?[[0,p.s,0]]:[]),s:p.s,me:p.me,man:p.man,dam:p.dam||null,id:p.id||p.k,can:p.dam?p.can:!p.me&&!p.test&&(X.role=='admin'||X.role=='mudir'&&p.man),test:p.test,it:p.it,hair:['#3a2418','#1f1a1c','#6b3f22'][hash(p.n)%3],dn:(p.it||[]).reduce((a,i)=>Math.max(a,i.done?Date.parse(i.done):0),0)}))});
   F0();if(D.ts)chips();
   if(cur){if(sig(cur)!=old){drawOffice(cur);list(cur)}paint()}};
 const open=e=>{const b=e.target.closest('.b');if(!b)return;show.y=scrollY;if(D.admin||b.dataset.o==D.op)return show(OPS[b.dataset.o-1]);$('no').hidden=false;$('mine').focus()};
