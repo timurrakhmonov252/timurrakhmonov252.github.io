@@ -21,7 +21,7 @@ main{padding:10px 10px 30px}h2{font-size:15px;font-weight:900;margin:14px 4px 6p
 </head>
 <body>
 <header><div><h1>📍 GPS назорати</h1><div class="f"><select id="kun" aria-label="Кун"></select><select id="op" aria-label="Поликлиника" hidden></select></div><div id="j" role="group" aria-label="Ҳолат бўйича"></div></div></header>
-<main><div id="s" role="status">Юкланмоқда…</div><div id="l"></div><p class="iz" id="iz" hidden>Иш вақти 08:00–16:00. Телефон ўчса ёки интернет узилса ҳам узилиш чиқади. Исмни боссангиз, шу кунги йўли харитада очилади.</p></main>
+<main><div id="s" role="status">Юкланмоқда…</div><div id="l"></div><p class="iz" id="iz" hidden>Иш вақти душанба–жума, 08:00–16:00. Телефон ўчса ёки интернет узилса ҳам узилиш чиқади. Исмни боссангиз, шу кунги йўли харитада очилади.</p></main>
 <script>
 /* Кунлик GPS назорати: ким қачон ёқди, қанча ёниқ турди. Раҳбар ҳамма ОПни, мудир ва катта ҳамшира ўзиникини кўради (сервер чеклайди). Бу файлда исм йўқ. */
 const $=i=>document.getElementById(i),W=window.Telegram&&Telegram.WebApp,q=new URLSearchParams(location.search);
@@ -46,7 +46,7 @@ const chiz=()=>{D.rows.forEach(r=>r.s=hol(r));if(F==11&&D.kun!=D.bugun)F=10;cons
   $('l').innerHTML=l.map(r=>{let t='';if(r.op!=o){o=r.op;const g=D.rows.filter(x=>x.op==o);t=`<h2>${o}-ОП: ${g.filter(x=>x.h).length}/${g.filter(x=>x.s!=4).length} ёқган</h2>`}
     return t+`<button class="r" data-k="${r.k}"${r.r==1&&!r.dam?'':' disabled'}><i style="background:${R[r.s]}"></i><span><b>${esc(r.n)}</b><small>${say(r)}</small>${r.h?`<div class="bar"><u style="left:${(r.h.a-a)/288e3}%;width:${Math.max(1,(r.h.b-r.h.a)/288e3)}%;background:${R[r.s]}"></u></div>`:''}</span><em>${r.h?mud(r.h.m):''}</em></button>`}).join('')||'<p style="text-align:center">Бу ҳолатда ҳеч ким йўқ.</p>';
   $('s').hidden=true;$('iz').hidden=false;try{sessionStorage.naz=JSON.stringify({kun:D.kun==D.bugun?'':D.kun,op,F})}catch(e){}};
-const sel=()=>{const b=Date.parse(D.bugun);let h='';for(let i=0;i<31;i++){const d=new Date(b-i*864e5),k=d.toISOString().slice(0,10);if(k<'2026-12-25')break;if(d.getUTCDay()||k==D.kun)h+=`<option value="${k}"${k==D.kun?' selected':''}>${k.split('-').reverse().join('.')}, ${i?HK[d.getUTCDay()]:'бугун'}</option>`}$('kun').innerHTML=h;
+const sel=()=>{const b=Date.parse(D.bugun);let h='';for(let i=0;i<31;i++){const d=new Date(b-i*864e5),k=d.toISOString().slice(0,10);if(k<'2026-12-25')break;if(d.getUTCDay()%6||k==D.kun)h+=`<option value="${k}"${k==D.kun?' selected':''}>${k.split('-').reverse().join('.')}, ${i?HK[d.getUTCDay()]:'бугун'}</option>`}$('kun').innerHTML=h;
   $('op').hidden=!D.admin;if(D.admin&&!$('op').options.length)$('op').innerHTML='<option value="">Ҳамма ОП</option>'+Array.from({length:20},(_,i)=>`<option value="${i+1}">${i+1}-ОП</option>`).join('');$('op').value=op||''};
 const yukla=async jim=>{if(!jim){$('s').hidden=false;$('s').textContent='Юкланмоқда…';$('l').innerHTML='';$('iz').hidden=true}
   try{const r=await fetch('https://yhljeyxcporqienvdjax.supabase.co/functions/v1/patronaj-joy?app',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({init:W?W.initData:'',act:'naz',kun:kun||undefined,op:op||undefined})}),d=await r.json();if(!r.ok)throw Error(d.err||'Хатолик');D=d;sel();chiz()}

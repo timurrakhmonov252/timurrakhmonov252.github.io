@@ -28,7 +28,7 @@ const K=new URLSearchParams(location.search).get('k'),MIN=[15,60,180],KUN=1440,n
 const post=async q=>{let r;try{r=await fetch('https://yhljeyxcporqienvdjax.supabase.co/functions/v1/patronaj-joy?app',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({init:W?W.initData:'',act:'joy',k:K,q,kun:kq||undefined})})}catch(e){throw Error('Интернет узилди. Қайта уриниб кўринг.')}const d=await r.json();if(!r.ok)throw Error(d.err||'Хатолик');return d};
 const soat=v=>new Date(new Date(v).getTime()+18e6).toISOString().slice(11,16),oldin=(v,now)=>{const n=Math.max(0,Math.round((now-new Date(v))/6e4));return n<1?'ҳозиргина':n<60?n+' дақиқа олдин':'соат '+soat(v)+' да'};
 const metr=(a,b)=>Math.hypot((a[1]-b[1])*111320,(a[2]-b[2])*111320*Math.cos(a[1]*Math.PI/180)),uz=m=>m<1000?Math.round(m/10)*10+' м':(m/1000).toFixed(1).replace('.',',')+' км';
-const YOQ={yopiq:'Бу поликлиникада жойлашув ҳали ёқилмаган.',vaqt:'Жойлашув фақат иш вақтида кўринади: душанба–шанба, 08:00–16:00.',kunyoq:'Бу куни жойлашув ёзилмаган.'};
+const YOQ={yopiq:'Бу поликлиникада жойлашув ҳали ёқилмаган.',vaqt:'Жойлашув фақат иш вақтида кўринади: душанба–жума, 08:00–16:00.',kunyoq:'Бу куни жойлашув ёзилмаган.'};
 const muddat=n=>n<60?n+' дақиқа':(n/60|0)+' соат'+(n%60?' '+n%60+' дақиқа':'');
 /* узоқ тўхтаган жойлар: 100 метр ичида 20 дақиқадан кўп. Нуқта келмай турса (телефон жойидан силжимаса ёки алоқа узилса),
    кейинги нуқта яқинда бўлсагина тўхтаган ҳисобланади */
