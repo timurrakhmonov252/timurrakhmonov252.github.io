@@ -14,7 +14,7 @@ h1{font-size:21px;font-weight:900;margin:0 0 8px}.f{display:flex;gap:8px;flex-wr
 #kun{flex:1;min-width:150px}#op{min-width:104px}:focus-visible{outline:3px solid #0b63d6;outline-offset:2px}
 #j{display:flex;gap:6px;overflow-x:auto;margin:9px -14px 0;padding:0 14px 2px;scrollbar-width:none}#j button{flex:none;font-size:14px;min-height:40px}#j button[aria-pressed=true]{background:#13294a;color:#fff;border-color:#13294a}#j i,.r i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
 main{padding:10px 10px 30px}h2{font-size:15px;font-weight:900;margin:14px 4px 6px}
-.r{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;margin-bottom:6px;padding:8px 12px;min-height:54px}.r span{flex:1;min-width:0}.r b{display:block;font-weight:900}.r small{font-size:13.5px;font-weight:600;color:#4a5f80}.r i{flex:none;margin:0}.r em{font-style:normal;font-weight:900;white-space:nowrap}
+.r{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;margin-bottom:6px;padding:8px 12px;min-height:54px}.r span{flex:1;min-width:0}.r b{display:block;font-weight:900}.r small{font-size:13.5px;font-weight:600;color:#4a5f80}.r i{flex:none;margin:0}.r .yn{display:inline;color:#178a54}.r em{font-style:normal;font-weight:900;white-space:nowrap}
 .bar{position:relative;height:7px;border-radius:4px;background:#e3e9f0;margin-top:5px;overflow:hidden}.bar u{position:absolute;top:0;bottom:0;border-radius:4px}
 #s{padding:26px 10px;text-align:center;font-weight:800}.iz{font-size:13px;color:#4a5f80;margin:14px 4px}[hidden]{display:none!important}
 </style>
@@ -37,10 +37,12 @@ const NOM=['Тўлиқ','Қисман','Ёқмаган','Розилик йўқ',
 const kerak=()=>Math.max(1,Math.min(480,D.kun==D.bugun?(D.now-Date.parse(D.kun+'T08:00:00+05:00'))/6e4:480));
 const hol=r=>r.dam?4:r.h?(r.h.m>=kerak()*.85?0:1):r.r==1?2:3;
 const say=r=>{const h=r.h,s=r.s;if(s==4)return'Таътилда';if(s==3)return r.r==2?'Рад этган':'Ҳали розилик бермаган';if(!h)return'GPS ёқилмаган';
-  return`${soat(h.a)} да ёқди${h.uz?`, ${h.uz} марта узилди`:''}${r.live&&D.kun==D.bugun?', ҳозир ёниқ':`, ${soat(h.b)} гача`}`};
-const chiz=()=>{D.rows.forEach(r=>r.s=hol(r));const n=NOM.map((_,i)=>D.rows.filter(r=>r.s==i).length);
-  $('j').innerHTML=`<button data-f="-1" aria-pressed="${F==-1}">Ҳаммаси ${D.rows.length}</button>`+NOM.map((x,i)=>n[i]?`<button data-f="${i}" aria-pressed="${F==i}"><i style="background:${R[i]}"></i>${x} ${n[i]}</button>`:'').join('');
-  let o=0;const l=D.rows.filter(r=>F==-1||r.s==F),a=Date.parse(D.kun+'T08:00:00+05:00');
+  return`${soat(h.a)} да ёқди${h.uz?`, ${h.uz} марта узилди`:''}${yoniq(r)?', <b class="yn">ҳозир ёниқ</b>':`, ${soat(h.b)} гача`}`};
+/* қўшимча саралаш: 10 = бугун (шу куни) ёққанлар, 11 = ҳозир ёниқ */
+const yoniq=r=>!!r.h&&r.live&&D.kun==D.bugun,mos=r=>F==-1||(F==10?!!r.h:F==11?yoniq(r):r.s==F);
+const chiz=()=>{D.rows.forEach(r=>r.s=hol(r));if(F==11&&D.kun!=D.bugun)F=10;const yq=D.rows.filter(r=>r.h).length,yn=D.rows.filter(yoniq).length,n=NOM.map((_,i)=>D.rows.filter(r=>r.s==i).length);
+  $('j').innerHTML=`<button data-f="-1" aria-pressed="${F==-1}">Ҳаммаси ${D.rows.length}</button>`+`<button data-f="10" aria-pressed="${F==10}"><i style="background:#0b63d6"></i>Ёққанлар ${yq}</button>`+(D.kun==D.bugun?`<button data-f="11" aria-pressed="${F==11}"><i style="background:#178a54;border-radius:50%"></i>Ҳозир ёниқ ${yn}</button>`:'')+NOM.map((x,i)=>n[i]?`<button data-f="${i}" aria-pressed="${F==i}"><i style="background:${R[i]}"></i>${x} ${n[i]}</button>`:'').join('');
+  let o=0;const l=D.rows.filter(mos),a=Date.parse(D.kun+'T08:00:00+05:00');
   $('l').innerHTML=l.map(r=>{let t='';if(r.op!=o){o=r.op;const g=D.rows.filter(x=>x.op==o);t=`<h2>${o}-ОП: ${g.filter(x=>x.h).length}/${g.filter(x=>x.s!=4).length} ёқган</h2>`}
     return t+`<button class="r" data-k="${r.k}"${r.r==1&&!r.dam?'':' disabled'}><i style="background:${R[r.s]}"></i><span><b>${esc(r.n)}</b><small>${say(r)}</small>${r.h?`<div class="bar"><u style="left:${(r.h.a-a)/288e3}%;width:${Math.max(1,(r.h.b-r.h.a)/288e3)}%;background:${R[r.s]}"></u></div>`:''}</span><em>${r.h?mud(r.h.m):''}</em></button>`}).join('')||'<p style="text-align:center">Бу ҳолатда ҳеч ким йўқ.</p>';
   $('s').hidden=true;$('iz').hidden=false;try{sessionStorage.naz=JSON.stringify({kun:D.kun==D.bugun?'':D.kun,op,F})}catch(e){}};
