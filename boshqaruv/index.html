@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23123a5c'/><path d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='white'/></svg>">
+<link rel="icon" href="i192.png"><link rel="apple-touch-icon" href="i192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#123a5c">
 <link rel="stylesheet" href="../qishloq/leaflet/leaflet.css"><script src="../qishloq/leaflet/leaflet.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
 <style>
@@ -47,9 +47,10 @@ table{border-collapse:collapse;width:100%}th{position:sticky;top:0;background:#f
   <div id="b1"><label for="tel">Телефон рақамингиз ёки Telegram ID</label><input id="tel" inputmode="tel" autocomplete="username" placeholder="90 123 45 67" required></div>
   <div id="b2" hidden><label for="kod">Ботга келган 6 хонали код</label><input id="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" class="num"></div>
   <button class="asos" id="yb">Код олиш</button><button type="button" class="matn" id="qayta" hidden>Рақамни ўзгартириш</button><p id="kx" role="alert"></p>
+  <button type="button" class="matn orn" hidden>Компьютерга дастур қилиб ўрнатиш</button>
 </form></div>
 <div id="oyna" hidden>
-  <header><h1>Оқдарё топшириқ: бошқарув</h1><span id="vaqt" class="num"></span><div class="o"><span id="kim"></span><button id="chiq">Чиқиш</button></div></header>
+  <header><h1>Оқдарё топшириқ: бошқарув</h1><span id="vaqt" class="num"></span><div class="o"><span id="kim"></span><button class="orn" hidden>Дастур қилиб ўрнатиш</button><button id="chiq">Чиқиш</button></div></header>
   <div><div id="xat" role="alert" hidden></div><div id="k" class="num"></div></div>
   <main>
     <aside id="chap"><div class="bosh"><h2>20 та ОП</h2><select id="tar" aria-label="Тартиблаш"><option value="op">Рақами бўйича</option><option value="past">Орқадагилар аввал</option></select></div><div class="ro num" id="opl"></div></aside>
@@ -67,12 +68,19 @@ const $=i=>document.getElementById(i),URLP='https://yhljeyxcporqienvdjax.supabas
 const POS={nurse:'Патронаж ҳамшира',amaliy:'Амалиётчи ҳамшира',head:'Катта ҳамшира',mudir:'Мудир',oila:'Оила шифокори',ped:'Педиатр',gin:'Гинеколог',ekg:'ЭКГ ҳамшираси',kst:'Кундузги стационар ҳамшираси',muol:'Муолажа ҳамшираси',eml:'Эмлаш ҳамшираси',ster:'Стерилизация ҳамшираси',doya:'Доя',pedh:'Педиатр ҳамшираси'},ORD=Object.fromEntries(['mudir','head','gin','ped','oila','pedh','ekg','kst','muol','eml','ster','doya','amaliy','nurse'].map((r,i)=>[r,i]));
 const SN=['Очмаган','Бажармаган','Бажарган','Топшириқ йўқ'],GN=['Тўлиқ','Қисман','Ёқмаган','Розилик йўқ','Таътилда'],GS=[2,1,0,3,3];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),soat=v=>new Date(new Date(v).getTime()+18e6).toISOString().slice(11,16),sana=k=>k.split('-').reverse().join('.'),mud=n=>n<60?n+' дақ':(n/60|0)+' соат'+(n%60?' '+n%60+' дақ':''),tz=s=>String(s??'').replace(/\./g,' ').replace(/\s+/g,' ').trim();
-const ol=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},qoy=(k,v)=>{try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}};
+/* ўрнатилган дастурда ойна ёпилса ҳам 12 соат ичида код сўралмайди; оддий браузерда ойна ёпилгунча */
+const dast=matchMedia('(display-mode: standalone)').matches,OMB=()=>dast?localStorage:sessionStorage;
+const ol=k=>{try{return OMB().getItem(k)}catch(e){return null}},qoy=(k,v)=>{try{v==null?OMB().removeItem(k):OMB().setItem(k,v)}catch(e){}};
 let tok=ol('p_tok'),S,G,J,op=0,k=null,tab='x',ts='',kunT='',fl='',map,qat,joyO=false;
 const sor=async b=>{let r;try{r=await fetch(URLP,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...b,tok})})}catch(e){throw Error('Интернет узилди. Қайта уриниб кўринг.')}const d=await r.json().catch(()=>({}));if(d.chiq){kirishga(d.err);throw Error(d.err)}if(!r.ok)throw Error(d.err||'Серверда хатолик.');return d};
 const api=(fn,body)=>sor({act:'api',fn,body});
 /* харита саҳифаси (iframe) сўровларини шу ойнанинг кириши билан юборади */
 window.panelPost=(fn,body)=>api('patronaj-'+fn,body);
+
+/* ---------- ўрнатиш ---------- */
+let orn;const ornK=x=>document.querySelectorAll('.orn').forEach(b=>b.hidden=!x);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();orn=e;ornK(true)});addEventListener('appinstalled',()=>{orn=null;ornK(false)});
+document.querySelectorAll('.orn').forEach(b=>b.onclick=async()=>{if(!orn)return;orn.prompt();await orn.userChoice;orn=null;ornK(false)});
 
 /* ---------- кириш ---------- */
 let tel='',kutT;
