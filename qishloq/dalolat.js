@@ -16,7 +16,7 @@ async function harita(c,x0,y0,W2,H2,l,T){
   const ish=[];for(let i=Math.floor(ox/256);i*256<ox+W2;i++)for(let j=Math.floor(oy/256);j*256<oy+H2;j++)ish.push(rasm(`https://tile.openstreetmap.org/${z}/${i}/${j}.png`).then(m=>{if(m)c.drawImage(m,x0+i*256-ox,y0+j*256-oy);return!!m}));
   const bor=(await Promise.all(ish)).some(Boolean);
   const yozuv=(t,x,y,f='#13294a')=>{c.font='bold 19px '+F;const k=c.measureText(t).width+16;x=Math.min(Math.max(x-k/2,x0+4),x0+W2-k-4);y=Math.min(Math.max(y,y0+4),y0+H2-34);c.fillStyle='#fff';c.strokeStyle=f;c.lineWidth=2;c.fillRect(x,y,k,28);c.strokeRect(x,y,k,28);c.fillStyle='#13294a';c.fillText(t,x+8,y+21)};
-  c.lineJoin=c.lineCap='round';for(const[r,s]of[['#fff',11],['#0b63d6',6]]){c.strokeStyle=r;c.lineWidth=s;c.beginPath();l.forEach((q,i)=>{const p=xy([q[1],q[2]]);i?c.lineTo(...p):c.moveTo(...p)});c.stroke()}
+  c.lineJoin=c.lineCap='round';for(const[r,s]of[['#fff',11],['#0b63d6',6]])for(const b of bolak(l)){if(b.u&&s==11)continue;c.strokeStyle=b.u?'#5b6b82':r;c.lineWidth=b.u?4:s;c.setLineDash(b.u?[4,12]:[]);c.beginPath();b.p.forEach((q,i)=>{const p=xy([q[1],q[2]]);i?c.lineTo(...p):c.moveTo(...p)});c.stroke()}c.setLineDash([]);
   T.forEach((t,i)=>{const p=xy([t.la,t.lo]);c.beginPath();c.arc(p[0],p[1],19,0,7);c.fillStyle=t.op&&t.op==D.op?'#178a54':'#b52f29';c.fill();c.lineWidth=3;c.strokeStyle='#fff';c.stroke();c.fillStyle='#fff';c.font='bold 21px '+F;c.textAlign='center';c.fillText(i+1,p[0],p[1]+8);c.textAlign='left'});
   const f=l[0],e=l[l.length-1],p1=xy([f[1],f[2]]),p2=xy([e[1],e[2]]);yozuv('Бошланди '+soat(f[0]*1e3),p1[0],p1[1]-54,'#d97a00');yozuv('Охирги жой '+soat(e[0]*1e3),p2[0],p2[1]+26,'#0b63d6');
   (D.opl||[]).forEach(o=>{const p=xy([o[1],o[2]]);if(p[0]>x0&&p[0]<x0+W2&&p[1]>y0&&p[1]<y0+H2)yozuv(o[0]+'-ОП',p[0],p[1]+22,o[0]==D.op?'#178a54':'#6b7a90')});
@@ -29,7 +29,8 @@ async function bet(id,test,sabab){
   let y=172;const qat=(a,b)=>{c.font='bold 23px '+F;c.fillText(a,X,y);const o=c.measureText(a).width+10;c.font='23px '+F;y=yoz(c,b,X+o,y,K2-o,31,2)};
   qat('Ходим:',test?'(намуна, исм ёзилмаган)':D.n+', патронаж ҳамшира');qat('Поликлиника:',D.op+'-сон оилавий поликлиника');qat('Сана:',sn(D.kun)+(test?' (1 кунлик тест)':''));
   qat('GPS:',n?`${soat(n.a)} да ёқилган, ${soat(n.b)} гача, жами ${muddat(n.m)} ёниқ, ${n.uz} марта узилган`:'маълумот йўқ');
-  y+=4;await harita(c,X,y,K2,520,l,T);y+=556;
+  const[ma,mt]=masofa(l);qat('Йўли:',`${uz(ma)} ${D.sf&&D.sf.o!=null?'аниқ ':''}ёзилган${mt>=30?`, ${uz(mt)} оралиқда GPS узилган (узуқ чизиқ: қайси йўлдан юргани номаълум)`:''}`);if(sifat()){c.font='19px '+F;y=yoz(c,sifat(),X,y,K2,27,2)}
+  y+=2;await harita(c,X,y,K2,440,l,T);y+=476;
   c.fillStyle='#111';c.font='bold 23px '+F;c.fillText('Узоқ тўхтаган жойлари (20 дақиқадан кўп):',X,y);y+=31;c.font='21px '+F;
   if(!T.length){c.fillText('Йўқ.',X,y);y+=28}
   T.slice(0,8).forEach((t,i)=>{c.fillText(`${i+1}. ${soat(t.a*1e3)}–${soat(t.b*1e3)}, ${muddat(Math.round((t.b-t.a)/60))}${t.op?', '+opnom(t.op):''}`,X,y);y+=28});if(T.length>8){c.fillText(`Яна ${T.length-8} та жой бор.`,X,y);y+=28}
@@ -39,7 +40,7 @@ async function bet(id,test,sabab){
   /* имзолар доим саҳифа пастида */
   y=Math.max(y+46,h-262);c.font='22px '+F;['Ходим','Мудир (мудира)','Далолатнома тузган'].forEach(t=>{c.fillText(t+':',X,y);c.fillText('________________________  /  ______________________________',X+260,y);y+=42});
   c.fillText('Тузилган сана: «____» ________________ 20____ й.',X,y);y+=38;
-  c.font='17px '+F;c.fillStyle='#555';yoz(c,'Эслатма: GPS узилиши телефон ўчиши ёки интернет йўқлигидан ҳам бўлиши мумкин. Якуний хулоса ходимнинг ёзма тушунтиришидан кейин чиқарилади.',X,y,K2,23);
+  c.font='17px '+F;c.fillStyle='#555';yoz(c,'Эслатма: GPS телефоннинг жойини кўрсатади. Узилиш телефон ўчиши ёки интернет йўқлигидан ҳам бўлиши мумкин. Якуний хулоса ходимнинг ёзма тушунтиришидан кейин чиқарилади.',X,y,K2,23);
   if(test){c.save();c.translate(w/2,h/2+330);c.rotate(-.45);c.textAlign='center';c.fillStyle='rgba(181,47,41,.13)';c.font='bold 150px '+F;c.fillText('НАМУНА',0,0);c.font='bold 48px '+F;c.fillText('жазога асос эмас',0,70);c.restore()}
   return k}
 const b=document.createElement('div');b.hidden=true;b.style.cssText='margin-top:8px';b.innerHTML='<button id="dq">📄 Далолатнома қилиб сақлаш</button><div id="df" hidden><textarea id="ds" maxlength="400" rows="3" aria-label="Аниқланган ҳолат" placeholder="Аниқланган ҳолат (ихтиёрий): нима бузилган?" style="width:100%;font:inherit;border:2px solid #13294a44;border-radius:12px;padding:8px;margin:6px 0"></textarea><button id="dy" style="background:#13294a;color:#fff">PDF қилиб ботга юбориш</button></div><p id="dh" role="status" style="margin:6px 0 0"></p>';
