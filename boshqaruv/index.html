@@ -39,6 +39,7 @@ table{border-collapse:collapse;width:100%}th{position:sticky;top:0;background:#f
 #yol{flex:1;min-height:0;display:flex;flex-direction:column}#yol iframe{border:0;flex:1;width:100%;padding:12px 14px 0}.bosh0{padding:30px 20px;color:var(--mut);text-align:center}
 .leaflet-container{font:13px "Golos Text",Arial,sans-serif}.pn span{display:block;background:#fff;border:2px solid var(--navy);border-radius:7px;padding:0 6px;font-weight:700;white-space:nowrap;width:max-content;transform:translate(-50%,-50%)}
 @media(max-width:1000px){#oyna{min-width:0;height:auto}main{grid-template-columns:1fr}#k{flex-wrap:wrap}#m{height:60vh;flex:none}.ro{max-height:60vh}header{flex-wrap:wrap}}
+dialog{border:1px solid var(--line);border-radius:14px;padding:26px;width:460px;max-width:calc(100% - 32px);color:var(--ink)}dialog::backdrop{background:#0b2033a6}dialog h2{margin:0 0 10px;font-size:19px}dialog ol{margin:0;padding-left:22px;font-size:16px}dialog li{margin-bottom:9px;overflow-wrap:anywhere}dialog p{color:var(--mut)}
 </style>
 </head>
 <body>
@@ -49,6 +50,7 @@ table{border-collapse:collapse;width:100%}th{position:sticky;top:0;background:#f
   <button class="asos" id="yb">Код олиш</button><button type="button" class="matn" id="qayta" hidden>Рақамни ўзгартириш</button><p id="kx" role="alert"></p>
   <button type="button" class="matn orn" hidden>Компьютерга дастур қилиб ўрнатиш</button>
 </form></div>
+<dialog id="yor" aria-labelledby="yt"><h2 id="yt">Дастур қилиб ўрнатиш</h2><ol id="yl"></ol><p>Менюда бундай банд бўлмаса, дастур аввал ўрнатилган бўлиши мумкин: «Пуск»га «Оқдарё» деб ёзиб кўринг.</p><form method="dialog"><button class="asos">Тушунарли</button></form></dialog>
 <div id="oyna" hidden>
   <header><h1>Оқдарё топшириқ: бошқарув</h1><span id="vaqt" class="num"></span><div class="o"><span id="kim"></span><button class="orn" hidden>Дастур қилиб ўрнатиш</button><button id="chiq">Чиқиш</button></div></header>
   <div><div id="xat" role="alert" hidden></div><div id="k" class="num"></div></div>
@@ -78,9 +80,16 @@ const api=(fn,body)=>sor({act:'api',fn,body});
 window.panelPost=(fn,body)=>api('patronaj-'+fn,body);
 
 /* ---------- ўрнатиш ---------- */
-let orn;const ornK=x=>document.querySelectorAll('.orn').forEach(b=>b.hidden=!x);
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();orn=e;ornK(true)});addEventListener('appinstalled',()=>{orn=null;ornK(false)});
-document.querySelectorAll('.orn').forEach(b=>b.onclick=async()=>{if(!orn)return;orn.prompt();await orn.userChoice;orn=null;ornK(false)});
+let orn;const ornK=x=>document.querySelectorAll('.orn').forEach(b=>b.hidden=!x);ornK(!dast);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();orn=e});addEventListener('appinstalled',()=>{orn=null;ornK(false);$('yor').close?.()});
+/* браузер ўзи ўрнатмаса, шу браузернинг менюсидаги йўли кўрсатилади */
+const yorq=()=>{const u=navigator.userAgent,M='https://timurrakhmonov252.github.io/boshqaruv/';
+  const y=/YaBrowser|OPR\/|Firefox|TelegramBot|Telegram/i.test(u)?['Бу браузер дастур қилиб ўрната олмаслиги мумкин.','Windows’даги <b>Microsoft Edge</b> ёки <b>Google Chrome</b> ни очинг.',`Манзилни ёзинг: <b>${M}</b>`,'Шу тугмани ўша ерда босинг.']
+    :/Edg\//.test(u)?['Юқори ўнгдаги <b>⋯</b> ни босинг.','<b>Приложения</b> (Apps) ни танланг.','<b>Установить этот сайт как приложение</b> (Install this site as an app) ни босинг.']
+    :/Chrome\//.test(u)?['Юқори ўнгдаги <b>⋮</b> ни босинг.','<b>Транслировать, сохранить и поделиться</b> (Cast, save, and share) ни танланг.','<b>Установить страницу как приложение</b> (Install page as app) ни босинг.']
+    :[`<b>Google Chrome</b> ёки <b>Microsoft Edge</b> да очинг: <b>${M}</b>`,'Шу тугмани ўша ерда босинг.'];
+  $('yl').innerHTML=y.map(x=>`<li>${x}</li>`).join('');$('yor').showModal()};
+document.querySelectorAll('.orn').forEach(b=>b.onclick=async()=>{if(!orn)return yorq();const e=orn;orn=null;e.prompt();await e.userChoice});
 
 /* ---------- кириш ---------- */
 let tel='',kutT;
