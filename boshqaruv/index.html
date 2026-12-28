@@ -6,11 +6,11 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="i192.png"><link rel="apple-touch-icon" href="i192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#123a5c">
-<link rel="stylesheet" href="../qishloq/leaflet/leaflet.css"><script src="../qishloq/leaflet/leaflet.js"></script><script src="../qishloq/gsap.min.js"></script><script src="vodiy.js?v=1"></script>
+<link rel="icon" href="i192.png"><link rel="apple-touch-icon" href="i192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d4f3f">
+<link rel="stylesheet" href="../qishloq/leaflet/leaflet.css"><script src="../qishloq/leaflet/leaflet.js"></script><script src="../qishloq/gsap.min.js"></script><script src="vodiy.js?v=2"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
 <style>
-:root{--ink:#14283c;--mut:#5a6d80;--line:#d9e1e8;--bg:#eef2f5;--card:#fff;--navy:#123a5c;--ok:#17804f;--warn:#b87400;--bad:#c23b32;--no:#8a9bab;--sel:#e4eef6}
+:root{--ink:#14283c;--mut:#5a6d80;--line:#d9e1e8;--bg:#eef2f5;--card:#fff;--navy:#1d4f3f;--ok:#17804f;--warn:#b87400;--bad:#c23b32;--no:#8a9bab;--sel:#e3efe4}
 *{box-sizing:border-box}html,body{height:100%;margin:0}body{font:14px/1.4 "Golos Text","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #2f7fc1;outline-offset:1px}[hidden]{display:none!important}
 .num{font-variant-numeric:tabular-nums}
@@ -18,13 +18,18 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visi
 #kirish{height:100%;display:grid;grid-template-columns:minmax(380px,460px) 1fr;background:#e3e9d6}#kchap{background:var(--card);display:flex;flex-direction:column;padding:44px 48px 28px;overflow:auto;z-index:1}#kirish form{margin:auto 0;width:100%}
 #kirish h1{font-size:40px;line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;color:var(--navy)}#kirish p{margin:0 0 30px;color:var(--mut);font-size:16px;max-width:34ch}#kirish label{display:block;font-weight:600;margin:0 0 6px}#kirish input{width:100%;height:50px;border:1px solid #aebdca;border-radius:9px;padding:0 14px;font-size:18px;margin-bottom:14px}#kod{letter-spacing:.35em;font-weight:600}#kirish .avt{margin:20px 0 0;font-size:13px}
 #kman{min-width:0;overflow:hidden}#kman svg,#vod svg{display:block;width:100%;height:100%}
-.asos{width:100%;height:46px;border:0;border-radius:9px;background:var(--navy);color:#fff;font-weight:600}.asos:disabled{opacity:.55}.matn{border:0;background:none;color:#1b5f94;padding:10px 0 0;text-decoration:underline}#kirish #kx{color:var(--bad);min-height:22px;margin:10px 0 0;font-size:14px}.asos:hover{background:#1b4f7c}
+.asos{width:100%;height:46px;border:0;border-radius:9px;background:var(--navy);color:#fff;font-weight:600}.asos:disabled{opacity:.55}.matn{border:0;background:none;color:#1d6a50;padding:10px 0 0;text-decoration:underline}#kirish #kx{color:var(--bad);min-height:22px;margin:10px 0 0;font-size:14px}.asos:hover{background:#286852}
 /* ойна */
 #oyna{height:100%;display:grid;grid-template-rows:auto auto 1fr;min-width:1000px}
 header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:16px;padding:10px 18px}header h1{font-size:17px;margin:0;font-weight:600}header .o{margin-left:auto;display:flex;align-items:center;gap:14px}header button{background:none;border:1px solid #ffffff66;border-radius:8px;color:#fff;height:34px;padding:0 12px}header button:hover{background:#ffffff1f}
 #xat{background:#fdeceb;color:#8d231c;padding:8px 18px;font-weight:600}
-#k{display:flex;background:var(--card);border-bottom:1px solid var(--line)}#k div{padding:10px 22px 10px 18px;border-right:1px solid var(--line)}#k b{font-size:24px;font-weight:700;display:block;line-height:1.15}#k span{color:var(--mut)}#ulush{display:flex;height:6px;background:#e3e9ee}#ulush i{height:100%;transition:width .8s cubic-bezier(.2,.7,.2,1)}
-#k .bad b{color:var(--bad)}#k .ok b{color:var(--ok)}#k .warn b{color:var(--warn)}
+#k{display:grid;grid-template-columns:auto minmax(320px,1fr) auto;gap:0 36px;align-items:center;background:var(--card);border-bottom:1px solid var(--line);padding:12px 20px 10px 18px}
+#kb{display:flex;align-items:center;gap:12px}#kb b{font-size:52px;line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--ok)}#kb span{font-size:16px;font-weight:600;line-height:1.25}#kb small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
+#yq{position:relative;height:46px;margin:0 46px 0 10px}#yt0{position:absolute;left:0;right:0;bottom:4px;height:14px;border-radius:7px;background:#dfe5df;overflow:hidden;display:flex}#yt0 i{height:100%;width:0;transition:width 1s cubic-bezier(.3,.6,.2,1)}
+#yq::after{content:"";position:absolute;left:8px;right:8px;bottom:10px;height:2px;background:repeating-linear-gradient(90deg,#ffffffb8 0 12px,transparent 12px 24px)}
+#yh{position:absolute;bottom:9px;left:0;width:28px;margin-left:-14px;transition:left 1s cubic-bezier(.3,.6,.2,1);z-index:1}#yu{position:absolute;right:-46px;bottom:2px;width:46px}
+#ks{display:flex;gap:4px;margin-top:2px}#ks button{border:0;background:none;border-radius:7px;padding:4px 9px;font-weight:600;white-space:nowrap}#ks button:hover{background:var(--sel)}#ks button b{font-size:17px;margin-right:5px}
+#kf{color:var(--mut);line-height:1.45;border-left:1px solid var(--line);padding-left:20px}#kf b{color:var(--ink);font-size:16px}
 main{display:grid;grid-template-columns:320px minmax(0,1fr) 340px;min-height:0}
 aside,section{min-height:0;display:flex;flex-direction:column;background:var(--card)}#chap{border-right:1px solid var(--line)}#ong{border-left:1px solid var(--line)}
 .bosh{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;min-height:58px}.bosh h2{font-size:15px;margin:0;font-weight:600;flex:1;min-width:0}.bosh select,.bosh input{height:34px;border:1px solid #b9c6d1;border-radius:8px;background:#fff;padding:0 8px;min-width:0}
@@ -41,7 +46,7 @@ table{border-collapse:collapse;width:100%}th{position:sticky;top:0;background:#f
 .kart{padding:14px;border-bottom:1px solid var(--line)}.kart h3{margin:0 0 2px;font-size:17px}.kart p{margin:3px 0;color:var(--mut)}.kart ul{margin:10px 0 0;padding:0;list-style:none}.kart li{padding:7px 0;border-top:1px solid #edf1f4}.kart li small{display:block;color:var(--mut);font-size:13px}
 #yol{flex:1;min-height:0;display:flex;flex-direction:column}#yol iframe{border:0;flex:1;width:100%;padding:12px 14px 0}.bosh0{padding:30px 20px;color:var(--mut);text-align:center}
 .leaflet-container{font:13px "Golos Text",Arial,sans-serif}.pn span{display:block;background:#fff;border:2px solid var(--navy);border-radius:7px;padding:0 6px;font-weight:700;white-space:nowrap;width:max-content;transform:translate(-50%,-50%)}
-@media(max-width:1000px){#kirish{height:auto;min-height:100%;grid-template-columns:1fr;grid-template-rows:auto 1fr}#kchap{padding:32px 22px}#kman{min-height:300px}#vod{height:70vw;flex:none}#oyna{min-width:0;height:auto}main{grid-template-columns:1fr}#k{flex-wrap:wrap}#m{height:60vh;flex:none}.ro{max-height:60vh}header{flex-wrap:wrap}}
+@media(max-width:1000px){#kirish{height:auto;min-height:100%;grid-template-columns:1fr;grid-template-rows:auto 1fr}#kchap{padding:32px 22px}#kman{min-height:300px}#vod{height:70vw;flex:none}#oyna{min-width:0;height:auto}main{grid-template-columns:1fr}main section{order:-1}#k{grid-template-columns:auto 1fr;gap:8px 28px}#kyo{grid-column:1/-1;grid-row:2}#ks{flex-wrap:wrap}#m{height:60vh;flex:none}.ro{max-height:60vh}header{flex-wrap:wrap}}
 dialog{border:1px solid var(--line);border-radius:14px;padding:26px;width:460px;max-width:calc(100% - 32px);color:var(--ink)}dialog::backdrop{background:#0b2033a6}dialog h2{margin:0 0 10px;font-size:19px}dialog ol{margin:0;padding-left:22px;font-size:16px}dialog li{margin-bottom:9px;overflow-wrap:anywhere}dialog p{color:var(--mut)}
 </style>
 </head>
@@ -56,7 +61,9 @@ dialog{border:1px solid var(--line);border-radius:14px;padding:26px;width:460px;
 <dialog id="yor" aria-labelledby="yt"><h2 id="yt">Дастур қилиб ўрнатиш</h2><ol id="yl"></ol><p>Менюда бундай банд бўлмаса, дастур аввал ўрнатилган бўлиши мумкин: «Пуск»га «Оқдарё» деб ёзиб кўринг.</p><form method="dialog"><button class="asos">Тушунарли</button></form></dialog>
 <div id="oyna" hidden>
   <header><h1>Оқдарё топшириқ: бошқарув</h1><span id="vaqt" class="num"></span><div class="o"><span id="kim"></span><button class="orn" hidden>Дастур қилиб ўрнатиш</button><button id="chiq">Чиқиш</button></div></header>
-  <div><div id="xat" role="alert" hidden></div><div id="k" class="num"></div><div id="ulush" aria-hidden="true"><i style="width:0;background:var(--ok)"></i><i style="width:0;background:#d08a12"></i><i style="width:0;background:var(--bad)"></i></div></div>
+  <div><div id="xat" role="alert" hidden></div><div id="k" class="num"><div id="kb"><b>0</b><span></span></div>
+    <div id="kyo"><div id="yq"><div id="yt0"><i style="background:var(--ok)"></i><i style="background:#d08a12"></i><i style="background:var(--bad)"></i></div><svg id="yh" viewBox="-14 -39 28 41" aria-hidden="true"><path d="M-3 0V-9M3 0V-9" stroke="#123a5c" stroke-width="3.4" stroke-linecap="round"/><path d="M-7.5 -7Q-6 -24 0 -24T7.5 -7Z" fill="#fff" stroke="#7f9c8d" stroke-width="1.2"/><rect x="4.6" y="-15" width="8" height="8" rx="1.8" fill="#c23b32"/><path d="M8.6 -13.4V-8.6M6.2 -11H11" stroke="#fff" stroke-width="1.5"/><circle cy="-29" r="5.6" fill="#e9b995"/><path d="M-6 -30Q-6 -37 0 -37T6 -30Q0 -33 -6 -30Z" fill="#fff" stroke="#7f9c8d" stroke-width="1.2"/></svg><svg id="yu" viewBox="-52 -44 104 78" aria-hidden="true"><path d="M-44 -10H44V32H-44Z" fill="#fff" stroke="#9fb6c6" stroke-width="2"/><path d="M-51 -10L-39 -31H39L51 -10Z" fill="#2f6f9f"/><circle cy="-22" r="15" fill="#fff" stroke="#2f6f9f" stroke-width="3"/><path d="M0 -30V-14M-8 -22H8" stroke="#c23b32" stroke-width="5"/><path d="M-36 -1H-16V11H-36ZM16 -1H36V11H16Z" fill="#8fc0dc"/><path d="M-7 8H7V32H-7Z" fill="#123a5c"/></svg></div>
+    <div id="ks"><button data-f="2" class="s2" title="Рўйхатини очиш"><b>0</b>бажарди</button><button data-f="1" class="s1" title="Рўйхатини очиш"><b>0</b>очди, ҳали бажармади</button><button data-f="0" class="s0" title="Рўйхатини очиш"><b>0</b>очмади ёки кечикди</button></div></div><div id="kf"></div></div></div>
   <main>
     <aside id="chap"><div class="bosh"><h2>20 та ОП</h2><select id="tar" aria-label="Тартиблаш"><option value="op">Рақами бўйича</option><option value="past">Орқадагилар аввал</option></select></div><div class="ro num" id="opl"></div></aside>
     <section>
@@ -121,12 +128,14 @@ setInterval(()=>{const d=new Date(Date.now()+18e6).toISOString();$('vaqt').textC
 const odam=()=>S?S.people.filter(p=>!p.test):[];
 const sanoq=l=>{const c=[0,0,0,0];l.forEach(p=>c[sh(p)]++);return c};
 const chiz=()=>{kpi();opr();tabl();if(!$('ong').dataset.k||$('ong').dataset.k!=String(k)+op)ongr();else if(!k)ongr()};
-let eskK=[];const kpi=()=>{const o=odam(),c=sanoq(o),j=c[0]+c[1]+c[2],yon=J?J.l.filter(x=>x.live).length:0,pat=o.filter(p=>p.r=='nurse').length;
-  const q=(b,t,s='')=>`<div class="${s}"><b>${b}</b><span>${t}</span></div>`;
-  $('k').innerHTML=S?q(j?Math.round(c[2]/j*100)+'%':'–','топшириқ бажарилди')+q(c[2],'бажарган','ok')+q(c[1],'очган, бажармаган','warn')+q(c[0],'очмаган ёки кечиккан','bad')+(J&&J.ochiq?q(`${yon} / ${pat}`,'GPS ҳозир ёниқ'):q('–','GPS ҳозир ўчиқ'))+q(o.length,'ходим'):'';
-  if(!S)return;[...$('ulush').children].forEach((e,i)=>e.style.width=(j?c[2-i]/j*100:0)+'%');
-  /* ўзгарган рақам эскисидан янгисигача саналади */
-  document.querySelectorAll('#k b').forEach((b,i)=>{const t=b.textContent,m=t.match(/^\d+/),y=m?+m[0]:0,e=eskK[i]||0;eskK[i]=y;if(!m||y==e||!window.gsap||matchMedia('(prefers-reduced-motion: reduce)').matches||document.hidden)return;const v={n:e};gsap.to(v,{n:y,duration:.8,ease:'power2.out',onUpdate:()=>b.textContent=Math.round(v.n)+t.slice(m[0].length),onComplete:()=>b.textContent=t})})};
+const jim=()=>!window.gsap||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ўзгарган рақам эскисидан янгисигача саналади */
+const sana1=(e,n)=>{const o=+e.dataset.n||0;if(e.dataset.n==n)return;e.dataset.n=n;if(jim())return e.textContent=n;const v={n:o};gsap.to(v,{n,duration:1,ease:'power2.out',onUpdate:()=>e.textContent=Math.round(v.n),onComplete:()=>e.textContent=e.dataset.n})};
+const kpi=()=>{if(!S)return;const o=odam(),c=sanoq(o),j=c[0]+c[1]+c[2],yon=J?J.l.filter(x=>x.live).length:0,pat=o.filter(p=>p.r=='nurse').length,f=j?Math.round(c[2]/j*100):0,h=$('yh');
+  sana1(document.querySelector('#kb b'),c[2]);document.querySelector('#kb span').innerHTML=j?`ходим топшириғини бажарди<small>${j} нафардан, яъни ${f}%</small>`:'Ҳозир очиқ топшириқ йўқ';
+  [2,1,0].forEach((q,i)=>{$('yt0').children[i].style.width=(j?c[q]/j*100:0)+'%';sana1($('ks').children[i].firstChild,c[q])});
+  const x=(j?c[2]/j*100:0)+'%';if(h.style.left!=x){h.style.left=x;if(!jim())gsap.fromTo(h,{y:0},{y:-3,duration:.125,repeat:7,yoyo:true})}
+  $('kf').innerHTML=`${J&&J.ochiq?`<b>${yon}</b> ҳамширада GPS ёниқ, жами ${pat}`:'GPS ҳозир ўчиқ'}<br><b>${o.length}</b> ходим${c[3]?`, ${c[3]} нафарида топшириқ йўқ`:''}`};
 const opr=()=>{if(!S)return;const g={};if(J)J.l.forEach(x=>{if(x.live)g[x.op]=(g[x.op]||0)+1});
   let l=[...Array(20)].map((_,i)=>{const o=odam().filter(p=>p.op==i+1),c=sanoq(o),j=c[0]+c[1]+c[2];return{i:i+1,c,j,f:j?c[2]/j:2,p:o.filter(p=>p.r=='nurse').length}});if($('tar').value=='past')l.sort((a,b)=>a.f-b.f||a.i-b.i);
   $('opl').innerHTML=`<button class="op" data-op="0" aria-pressed="${!op}"><b>Ҳаммаси</b><em>бутун туман</em></button>`+l.map(x=>`<button class="op" data-op="${x.i}" aria-pressed="${op==x.i}"><b>${x.i}-ОП</b><span class="bar">${[2,1,0].map(s=>x.c[s]?`<i style="width:${x.c[s]/x.j*100}%;background:var(--${['bad','warn','ok'][s]})"></i>`:'').join('')}</span><em>${x.j?x.c[2]+' / '+x.j:'–'}</em>${J&&J.ochiq?`<span></span><em class="gps">GPS ёниқ: ${g[x.i]||0} / ${x.p}</em>`:''}</button>`).join('')};
@@ -167,6 +176,7 @@ const yolr=()=>{const p=k&&S&&tanlangan(),nur=!!k&&(p?p.r=='nurse':true),y=$('yo
 $('opl').onclick=e=>{const b=e.target.closest('.op');if(b)tanla(+b.dataset.op)};$('tar').onchange=opr;
 $('ong').onclick=e=>{const b=e.target.closest('.x');if(b)tanlaK(b.dataset.k,+b.dataset.op)};
 $('jad').onclick=e=>{const b=e.target.closest('tr[data-k]');if(b)tanlaK(b.dataset.k,+b.dataset.op)};$('jad').onkeydown=e=>{if(e.key=='Enter')$('jad').onclick(e)};
+$('ks').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab='t';fl=b.dataset.f;k=null;op=0;$('ong').dataset.k='';$('jad').scrollTop=0;chiz()};
 $('tab').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;fl='';if(k){k=null;ongr()}$('jad').scrollTop=0;tabl()};
 $('ts').onchange=()=>{ts=$('ts').value;$('ong').dataset.k='';chiz()};$('hol').onchange=()=>{fl=$('hol').value;tabl()};
 $('kun').onchange=async()=>{kunT=$('kun').value;$('jad').innerHTML='<div class="bosh0">Юкланмоқда…</div>';try{await yukG();xato('')}catch(e){xato(e.message)}if(kunT==G?.bugun)kunT='';tabl()};

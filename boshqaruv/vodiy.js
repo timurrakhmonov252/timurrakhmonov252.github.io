@@ -6,11 +6,11 @@ let u=7;const r=()=>(u=(u*16807)%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*r();
 const X=[125,362,600,838,1075],Y=[92,262,540,712];
 const OP=[...Array(20)].map((_,i)=>({i:i+1,x:X[i%5]+rr(-14,14),y:Y[i/5|0]+rr(-10,10)}));
 /* далалар: бурчаклари суриб чизилган катаклар */
-const nx=9,ny=7,v=[...Array(ny+1)].map((_,b)=>[...Array(nx+1)].map((_,a)=>[a*W/nx+(a%nx?rr(-26,26):a?30:-30),b*H/ny+(b%ny?rr(-20,20):b?30:-30)]));
+const nx=21,ny=11,v=[...Array(ny+1)].map((_,b)=>[...Array(nx+1)].map((_,a)=>[(a-6)*W/9+rr(-26,26),(b-2)*H/7+rr(-20,20)]));
 const RG=['#9dbb86','#b4c990','#86a878','#cdd3a0','#c2aa88','#a8c39a','#d8cda6'],NQ=['','e1','e2','e3','',''];
 let dala='';for(let b=0;b<ny;b++)for(let a=0;a<nx;a++){const q=[v[b][a],v[b][a+1],v[b+1][a+1],v[b+1][a]],cx=q.reduce((s,p)=>s+p[0],0)/4,cy=q.reduce((s,p)=>s+p[1],0)/4,d='M'+q.map(p=>p.map((c,i)=>(c+([cx,cy][i]-c)*.05).toFixed(1)).join()).join('L')+'Z',n=NQ[r()*6|0];
   dala+=`<path d="${d}" fill="${RG[r()*7|0]}" stroke-linejoin="round"/>`+(n?`<path d="${d}" fill="url(#${ID}${n})"/>`:'')}
-const DR='M-40 432C90 372 190 372 300 402S500 452 620 408S840 352 950 396S1130 436 1240 376';
+const DR='M-900 400C-700 340 -560 470 -360 440S-170 492 -40 432C90 372 190 372 300 402S500 452 620 408S840 352 950 396S1130 436 1240 376S1500 340 1640 400S1900 440 2100 390';
 const uy=(x,y)=>`<g class="v-uy" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path d="M-10 0V-9L0 -17L10 -9V0Z" fill="#fffdf8"/><path d="M-13 -8L0 -19L13 -8" fill="none" stroke="#8a5a44" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M-3 0V-7H3V0Z" fill="#8a5a44"/><g class="v-ok"><circle cy="-27" r="8" fill="#17804f"/><path d="M-3.6 -27L-1 -24.2L3.8 -29.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g></g>`;
 const daraxt=(x,y,s)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})"><path d="M-1.6 0H1.6V-9H-1.6Z" fill="#7a5b45"/><ellipse cy="-20" rx="6.5" ry="14" fill="#4f7f5a"/><path d="M0 -34A6.5 14 0 0 1 0 -6Z" fill="#3f6c4b"/></g>`;
 /* бино: оқ девор, кўк том; рақам пештоқда */
@@ -28,7 +28,7 @@ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid ${bos?'
 <pattern id="${ID}e1" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 4H9" stroke="#51703f" stroke-opacity=".28" stroke-width="2"/></pattern><pattern id="${ID}e2" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><path d="M0 5H11" stroke="#fff" stroke-opacity=".38" stroke-width="2.4"/></pattern><pattern id="${ID}e3" width="17" height="17" patternUnits="userSpaceOnUse" patternTransform="rotate(12)"><circle cx="8" cy="8" r="4" fill="#4f7f5a" fill-opacity=".5"/></pattern></defs>
 <rect x="-900" y="-900" width="3000" height="2640" fill="#e3e9d6"/>${dala}
 <path d="${DR}" fill="none" stroke="#7fa5a0" stroke-width="66" stroke-opacity=".55"/><path d="${DR}" fill="none" stroke="#a5cfe0" stroke-width="54"/><path d="${DR}" fill="none" stroke="#e9f5fa" stroke-width="38"/><path class="v-oq" d="${DR}" fill="none" stroke="#8fc3d8" stroke-width="3" stroke-dasharray="46 74" stroke-linecap="round" transform="translate(0 -8)"/><path class="v-oq" d="${DR}" fill="none" stroke="#8fc3d8" stroke-width="3" stroke-dasharray="30 90" stroke-linecap="round" transform="translate(0 9)"/>
-${[[481,1],[957,-1]].map(([x])=>`<path d="M${x} -20V${H+20}" stroke="#f6f3ea" stroke-width="13"/><path d="M${x-16} 366H${x+16}V446H${x-16}Z" fill="#cbb79a"/><path d="M${x-16} 366V446M${x+16} 366V446" stroke="#8f7a5e" stroke-width="4"/><path d="M${x} -20V${H+20}" stroke="#cfc8b4" stroke-width="1.6" stroke-dasharray="12 12"/>`).join('')}
+${[[481,1],[957,-1]].map(([x])=>`<path d="M${x} -300V${H+300}" stroke="#f6f3ea" stroke-width="13"/><path d="M${x-16} 366H${x+16}V446H${x-16}Z" fill="#cbb79a"/><path d="M${x-16} 366V446M${x+16} 366V446" stroke="#8f7a5e" stroke-width="4"/><path d="M${x} -300V${H+300}" stroke="#cfc8b4" stroke-width="1.6" stroke-dasharray="12 12"/>`).join('')}
 ${OP.map(o=>`<path d="${yolak(o)}" fill="none" stroke="#fffdf6" stroke-width="5" stroke-linejoin="round" stroke-dasharray="1 9" stroke-linecap="round"/>`).join('')}${dar}${OP.map(o=>o.u.map(p=>uy(...p)).join('')).join('')}${OP.map(bino).join('')}${OP.map(ham).join('')}</svg>`;
 const q=(s,p=el)=>p.querySelector(s),qa=(s,p=el)=>[...p.querySelectorAll(s)];
 const TL=tinch?null:gsap.timeline(),yur={};
