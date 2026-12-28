@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uz-Cyrl">
+<head>
+<meta charset="utf-8">
+<title>Оқдарё топшириқ: бошқарув</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23123a5c'/><path d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='white'/></svg>">
+<link rel="stylesheet" href="../qishloq/leaflet/leaflet.css"><script src="../qishloq/leaflet/leaflet.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#14283c;--mut:#5a6d80;--line:#d9e1e8;--bg:#eef2f5;--card:#fff;--navy:#123a5c;--ok:#17804f;--warn:#b87400;--bad:#c23b32;--no:#8a9bab;--sel:#e4eef6}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font:14px/1.4 "Golos Text","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #2f7fc1;outline-offset:1px}[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+/* кириш */
+#kirish{min-height:100%;display:grid;place-items:center;padding:20px}#kirish form{width:380px;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px}
+#kirish h1{font-size:22px;margin:0 0 4px}#kirish p{margin:0 0 18px;color:var(--mut)}#kirish label{display:block;font-weight:600;margin:0 0 6px}#kirish input{width:100%;height:46px;border:1px solid #aebdca;border-radius:9px;padding:0 12px;font-size:17px;margin-bottom:14px}
+.asos{width:100%;height:46px;border:0;border-radius:9px;background:var(--navy);color:#fff;font-weight:600}.asos:disabled{opacity:.55}.matn{border:0;background:none;color:#1b5f94;padding:10px 0 0;text-decoration:underline}#kx{color:var(--bad);min-height:20px;margin:10px 0 0}
+/* ойна */
+#oyna{height:100%;display:grid;grid-template-rows:auto auto 1fr;min-width:1000px}
+header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:16px;padding:10px 18px}header h1{font-size:17px;margin:0;font-weight:600}header .o{margin-left:auto;display:flex;align-items:center;gap:14px}header button{background:none;border:1px solid #ffffff66;border-radius:8px;color:#fff;height:34px;padding:0 12px}header button:hover{background:#ffffff1f}
+#xat{background:#fdeceb;color:#8d231c;padding:8px 18px;font-weight:600}
+#k{display:flex;background:var(--card);border-bottom:1px solid var(--line)}#k div{padding:10px 22px 10px 18px;border-right:1px solid var(--line)}#k b{font-size:24px;font-weight:700;display:block;line-height:1.15}#k span{color:var(--mut)}#k .bad b{color:var(--bad)}#k .ok b{color:var(--ok)}#k .warn b{color:var(--warn)}
+main{display:grid;grid-template-columns:320px minmax(0,1fr) 340px;min-height:0}
+aside,section{min-height:0;display:flex;flex-direction:column;background:var(--card)}#chap{border-right:1px solid var(--line)}#ong{border-left:1px solid var(--line)}
+.bosh{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;min-height:58px}.bosh h2{font-size:15px;margin:0;font-weight:600;flex:1;min-width:0}.bosh select,.bosh input{height:34px;border:1px solid #b9c6d1;border-radius:8px;background:#fff;padding:0 8px;min-width:0}
+.bosh .t{height:34px;border:1px solid #b9c6d1;border-radius:8px;background:#fff;padding:0 12px}.t:hover{background:var(--sel)}
+.ro{overflow:auto;flex:1}
+.op{display:grid;grid-template-columns:64px 1fr auto;gap:2px 10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid #edf1f4;background:none;padding:9px 14px}.op:hover{background:#f5f8fa}.op[aria-pressed=true]{background:var(--sel);box-shadow:inset 4px 0 var(--navy)}
+.op b{font-size:15px}.op em{font-style:normal;color:var(--mut);font-size:13px}.op em.gps{grid-column:2/4}.bar{height:8px;border-radius:4px;background:#e3e9ee;overflow:hidden;display:flex}.bar i{height:100%}
+.tab{display:flex;gap:4px}.tab button,.bosh .t{white-space:nowrap;flex:none}.tab button{border:0;background:none;height:36px;border-radius:8px;padding:0 14px;font-weight:600;color:var(--mut)}.tab button[aria-selected=true]{background:var(--sel);color:var(--ink)}
+#m{flex:1;min-height:200px}#mx{padding:7px 14px;color:var(--mut);border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%}th{position:sticky;top:0;background:#f4f7f9;text-align:left;font-weight:600;color:var(--mut);padding:9px 12px;border-bottom:1px solid var(--line);z-index:1}td{padding:8px 12px;border-bottom:1px solid #edf1f4;vertical-align:top}tr[data-k]{cursor:pointer}tr[data-k]:hover{background:#f5f8fa}
+.h{display:inline-block;white-space:nowrap;font-weight:600}.h::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:currentColor}.s0{color:var(--bad)}.s1{color:var(--warn)}.s2{color:var(--ok)}.s3{color:var(--no)}
+.x{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #edf1f4;background:none;padding:10px 14px}.x:hover{background:#f5f8fa}.x b{font-weight:600;display:block}.x small{font-size:13px;color:var(--mut);display:block}
+.kart{padding:14px;border-bottom:1px solid var(--line)}.kart h3{margin:0 0 2px;font-size:17px}.kart p{margin:3px 0;color:var(--mut)}.kart ul{margin:10px 0 0;padding:0;list-style:none}.kart li{padding:7px 0;border-top:1px solid #edf1f4}.kart li small{display:block;color:var(--mut);font-size:13px}
+#yol{flex:1;min-height:0;display:flex;flex-direction:column}#yol iframe{border:0;flex:1;width:100%;padding:12px 14px 0}.bosh0{padding:30px 20px;color:var(--mut);text-align:center}
+.leaflet-container{font:13px "Golos Text",Arial,sans-serif}.pn span{display:block;background:#fff;border:2px solid var(--navy);border-radius:7px;padding:0 6px;font-weight:700;white-space:nowrap;width:max-content;transform:translate(-50%,-50%)}
+@media(max-width:1000px){#oyna{min-width:0;height:auto}main{grid-template-columns:1fr}#k{flex-wrap:wrap}#m{height:60vh;flex:none}.ro{max-height:60vh}header{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div id="kirish" hidden><form id="f">
+  <h1>Оқдарё топшириқ</h1><p>Бошқарув ойнаси. Код Telegram ботингизга келади.</p>
+  <div id="b1"><label for="tel">Телефон рақамингиз ёки Telegram ID</label><input id="tel" inputmode="tel" autocomplete="username" placeholder="90 123 45 67" required></div>
+  <div id="b2" hidden><label for="kod">Ботга келган 6 хонали код</label><input id="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" class="num"></div>
+  <button class="asos" id="yb">Код олиш</button><button type="button" class="matn" id="qayta" hidden>Рақамни ўзгартириш</button><p id="kx" role="alert"></p>
+</form></div>
+<div id="oyna" hidden>
+  <header><h1>Оқдарё топшириқ: бошқарув</h1><span id="vaqt" class="num"></span><div class="o"><span id="kim"></span><button id="chiq">Чиқиш</button></div></header>
+  <div><div id="xat" role="alert" hidden></div><div id="k" class="num"></div></div>
+  <main>
+    <aside id="chap"><div class="bosh"><h2>20 та ОП</h2><select id="tar" aria-label="Тартиблаш"><option value="op">Рақами бўйича</option><option value="past">Орқадагилар аввал</option></select></div><div class="ro num" id="opl"></div></aside>
+    <section>
+      <div class="bosh"><div class="tab" role="tablist" id="tab"><button role="tab" data-t="x">Харита</button><button role="tab" data-t="t">Топшириқлар</button><button role="tab" data-t="g">GPS назорати</button></div><span style="flex:1"></span>
+        <select id="ts" aria-label="Топшириқ" style="max-width:260px" hidden></select><select id="kun" aria-label="Кун" hidden></select><select id="hol" aria-label="Ҳолат" hidden></select><button class="t" id="csv" hidden>Excel учун юклаш</button></div>
+      <div id="yol" hidden></div><div id="m"></div><div id="mx"></div><div class="ro num" id="jad" hidden></div>
+    </section>
+    <aside id="ong"></aside>
+  </main>
+</div>
+<script>
+/* Бошқарув ойнаси: фақат кўриш. Ҳамма маълумот patronaj-panel орқали келади, рухсатни сервер текширади. */
+const $=i=>document.getElementById(i),URLP='https://yhljeyxcporqienvdjax.supabase.co/functions/v1/patronaj-panel';
+const POS={nurse:'Патронаж ҳамшира',amaliy:'Амалиётчи ҳамшира',head:'Катта ҳамшира',mudir:'Мудир',oila:'Оила шифокори',ped:'Педиатр',gin:'Гинеколог',ekg:'ЭКГ ҳамшираси',kst:'Кундузги стационар ҳамшираси',muol:'Муолажа ҳамшираси',eml:'Эмлаш ҳамшираси',ster:'Стерилизация ҳамшираси',doya:'Доя',pedh:'Педиатр ҳамшираси'},ORD=Object.fromEntries(['mudir','head','gin','ped','oila','pedh','ekg','kst','muol','eml','ster','doya','amaliy','nurse'].map((r,i)=>[r,i]));
+const SN=['Очмаган','Бажармаган','Бажарган','Топшириқ йўқ'],GN=['Тўлиқ','Қисман','Ёқмаган','Розилик йўқ','Таътилда'],GS=[2,1,0,3,3];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),soat=v=>new Date(new Date(v).getTime()+18e6).toISOString().slice(11,16),sana=k=>k.split('-').reverse().join('.'),mud=n=>n<60?n+' дақ':(n/60|0)+' соат'+(n%60?' '+n%60+' дақ':''),tz=s=>String(s??'').replace(/\./g,' ').replace(/\s+/g,' ').trim();
+const ol=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},qoy=(k,v)=>{try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}};
+let tok=ol('p_tok'),S,G,J,op=0,k=null,tab='x',ts='',kunT='',fl='',map,qat,joyO=false;
+const sor=async b=>{let r;try{r=await fetch(URLP,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...b,tok})})}catch(e){throw Error('Интернет узилди. Қайта уриниб кўринг.')}const d=await r.json().catch(()=>({}));if(d.chiq){kirishga(d.err);throw Error(d.err)}if(!r.ok)throw Error(d.err||'Серверда хатолик.');return d};
+const api=(fn,body)=>sor({act:'api',fn,body});
+/* харита саҳифаси (iframe) сўровларини шу ойнанинг кириши билан юборади */
+window.panelPost=(fn,body)=>api('patronaj-'+fn,body);
+
+/* ---------- кириш ---------- */
+let tel='',kutT;
+const kirishga=x=>{tok=null;qoy('p_tok',null);$('oyna').hidden=true;$('ong').innerHTML='';$('kirish').hidden=false;qadam(1);$('kx').textContent=x||''};
+const qadam=n=>{$('b1').hidden=n!=1;$('b2').hidden=$('qayta').hidden=n!=2;$('tel').required=n==1;$('yb').textContent=n==1?'Код олиш':'Кириш';$('yb').disabled=false;$('kod').value='';$(n==1?'tel':'kod').focus()};
+$('f').onsubmit=async e=>{e.preventDefault();$('kx').textContent='';$('yb').disabled=true;
+  try{if(!$('b1').hidden){tel=$('tel').value;await sor({act:'kod',tel});qadam(2);$('kx').textContent=''}
+    else{const d=await sor({act:'kir',tel,kod:$('kod').value.trim()});tok=d.tok;qoy('p_tok',tok);och(d)}}
+  catch(x){$('kx').textContent=x.message;$('yb').disabled=false}};
+$('qayta').onclick=()=>{$('kx').textContent='';qadam(1)};
+$('chiq').onclick=()=>{const p=sor({act:'chiq'}).catch(()=>{});p.finally(()=>kirishga())};
+
+/* ---------- маълумот ---------- */
+const gh=r=>r.dam?4:r.h?(r.h.m>=Math.max(1,Math.min(480,G.kun==G.bugun?(G.now-Date.parse(G.kun+'T08:00:00+05:00'))/6e4:480))*.85?0:1):r.r==1?2:3;
+const sh=p=>{if(!ts)return p.s;const x=(p.d||[]).find(i=>String(i[0])==ts);return x?x[1]:3};
+const xato=e=>{$('xat').hidden=!e;$('xat').textContent=e?`${e} Экрандаги маълумот эскирган бўлиши мумкин.`:''};
+const yukS=async()=>{S=await api('patronaj-app',{act:'state'})},yukJ=async()=>{J=await sor({act:'jonli'})},yukG=async()=>{const d=await api('patronaj-joy',{act:'naz',kun:kunT||undefined});d.rows.forEach(r=>0);G=d};
+let band=false;
+const yangila=async hammasi=>{if(band||!tok)return;band=true;try{const l=[yukJ()];if(hammasi)l.push(yukS(),yukG());const r=await Promise.allSettled(l),x=r.find(q=>q.status=='rejected');xato(x&&tok?x.reason.message:'');if(tok)chiz()}finally{band=false}};
+const och=async d=>{$('kirish').hidden=true;$('oyna').hidden=false;$('kim').textContent=d.n+(d.l?', '+d.l:'');$('ong').innerHTML='<div class="bosh0">Юкланмоқда…</div>';xarita();await yangila(true)};
+let n=0;setInterval(()=>{if(!document.hidden&&tok&&!$('oyna').hidden)yangila(++n%3==0)},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tok&&!$('oyna').hidden)yangila(true)});
+setInterval(()=>{const d=new Date(Date.now()+18e6).toISOString();$('vaqt').textContent=sana(d.slice(0,10))+', '+d.slice(11,16)},1000);
+
+/* ---------- чизиш ---------- */
+const odam=()=>S?S.people.filter(p=>!p.test):[];
+const sanoq=l=>{const c=[0,0,0,0];l.forEach(p=>c[sh(p)]++);return c};
+const chiz=()=>{kpi();opr();tabl();if(!$('ong').dataset.k||$('ong').dataset.k!=String(k)+op)ongr();else if(!k)ongr()};
+const kpi=()=>{const o=odam(),c=sanoq(o),j=c[0]+c[1]+c[2],yon=J?J.l.filter(x=>x.live).length:0,pat=o.filter(p=>p.r=='nurse').length;
+  const q=(b,t,s='')=>`<div class="${s}"><b>${b}</b><span>${t}</span></div>`;
+  $('k').innerHTML=S?q(j?Math.round(c[2]/j*100)+'%':'–','топшириқ бажарилди')+q(c[2],'бажарган','ok')+q(c[1],'очган, бажармаган','warn')+q(c[0],'очмаган ёки кечиккан','bad')+(J&&J.ochiq?q(`${yon} / ${pat}`,'GPS ҳозир ёниқ'):q('–','GPS ҳозир ўчиқ'))+q(o.length,'ходим'):''};
+const opr=()=>{if(!S)return;const g={};if(J)J.l.forEach(x=>{if(x.live)g[x.op]=(g[x.op]||0)+1});
+  let l=[...Array(20)].map((_,i)=>{const o=odam().filter(p=>p.op==i+1),c=sanoq(o),j=c[0]+c[1]+c[2];return{i:i+1,c,j,f:j?c[2]/j:2,p:o.filter(p=>p.r=='nurse').length}});if($('tar').value=='past')l.sort((a,b)=>a.f-b.f||a.i-b.i);
+  $('opl').innerHTML=`<button class="op" data-op="0" aria-pressed="${!op}"><b>Ҳаммаси</b><em>бутун туман</em></button>`+l.map(x=>`<button class="op" data-op="${x.i}" aria-pressed="${op==x.i}"><b>${x.i}-ОП</b><span class="bar">${[2,1,0].map(s=>x.c[s]?`<i style="width:${x.c[s]/x.j*100}%;background:var(--${['bad','warn','ok'][s]})"></i>`:'').join('')}</span><em>${x.j?x.c[2]+' / '+x.j:'–'}</em>${J&&J.ochiq?`<span></span><em class="gps">GPS ёниқ: ${g[x.i]||0} / ${x.p}</em>`:''}</button>`).join('')};
+const xarita=()=>{if(map)return;map=L.map('m').setView([39.86,66.8],11);map.attributionControl.setPrefix(false);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);qat=L.layerGroup().addTo(map)};
+let mos=null;
+const mapr=()=>{if(!J)return;qat.clearLayers();J.opl.forEach(o=>{if(!op||o[0]==op)L.marker([o[1],o[2]],{icon:L.divIcon({className:'pn',iconSize:[0,0],html:`<span>${o[0]}-ОП</span>`}),zIndexOffset:-500}).on('click',()=>tanla(o[0])).addTo(qat)});
+  const l=J.l.filter(x=>!op||x.op==op),eski=x=>J.now-Date.parse(x.at)>12e5;l.forEach(x=>{const f=!x.live?'#8a9bab':eski(x)?'#d79a1e':'#17804f';L.circleMarker([x.lat,x.lon],{radius:x.k==k?11:7,color:x.k==k?'#123a5c':'#fff',weight:x.k==k?4:2,fillColor:f,fillOpacity:1}).bindTooltip(`${esc(x.n)}, ${x.op}-ОП<br>${x.live?(eski(x)?'Ёниқ, охирги жой соат ':'Жонли, соат '):'Ўчирилган, охирги жой соат '}${soat(x.at)}`).on('click',()=>tanlaK(x.k,x.op)).addTo(qat)});
+  const y=l.filter(x=>x.live);$('mx').innerHTML=!J.ochiq?'GPS ҳозир ўчирилган. Ўтган кунларни «GPS назорати»да кўринг.':l.length?`<span class="h s2">Жонли: ${y.filter(x=>!eski(x)).length}</span> &nbsp; <span class="h s1">20 дақиқадан бери жойи янгиланмаган: ${y.filter(eski).length}</span> &nbsp; <span class="h s3">Ўчирган: ${l.length-y.length}</span>`:'Бугун ҳали ҳеч ким GPS ёқмаган. Иш вақти: душанба–жума, 08:00–16:00.';
+  const b=JSON.stringify([op,!!l.length]);if(mos!=b){mos=b;const p=l.map(x=>[x.lat,x.lon]).concat(J.opl.filter(o=>!op||o[0]==op).map(o=>[o[1],o[2]]));map.invalidateSize();if(p.length)map.fitBounds(p,{padding:[40,40],maxZoom:15})}};
+const tanlangan=()=>S.people.find(p=>p.k==k);
+let CSV=[];
+const jadval=(h,l)=>{CSV=[h,...l.map(x=>x.c)];return`<table><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${l.map(x=>`<tr${x.k?` data-k="${esc(x.k)}" data-op="${x.op}" tabindex="0"`:''}>${x.c.map((v,i)=>`<td>${x.s&&i==x.s[0]?`<span class="h s${x.s[1]}">${esc(v)}</span>`:esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>${l.length?'':'<div class="bosh0">Бу танловда ҳеч ким йўқ.</div>'}`};
+const tanlov=(el,o,v)=>{const h=o.map(([a,b])=>`<option value="${esc(a)}">${esc(b)}</option>`).join('');if(el.dataset.h!=h){el.innerHTML=h;el.dataset.h=h}el.value=v;if(el.value!=v)el.value=o[0]?.[0]??''};
+const tabl=()=>{document.querySelectorAll('#tab button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==tab));const x=tab=='x';$('m').hidden=$('mx').hidden=!x;$('jad').hidden=x;$('ts').hidden=tab=='g';$('kun').hidden=tab!='g';$('hol').hidden=$('csv').hidden=x;
+  if(S)tanlov($('ts'),[['','Ҳамма топшириқ'],...S.ts.map(t=>[t.id,t.title])],ts);
+  if(yolr()){$('m').hidden=$('mx').hidden=$('jad').hidden=$('csv').hidden=$('ts').hidden=$('kun').hidden=$('hol').hidden=true;return}
+  if(x){map.invalidateSize();return mapr()}const tp=$('jad').scrollTop;
+  if(tab=='t'&&S){tanlov($('hol'),[['','Ҳамма ҳолат'],...SN.map((t,i)=>[String(i),t])],fl);
+    const l=odam().filter(p=>(!op||p.op==op)&&(fl===''||sh(p)==fl)).sort((a,b)=>a.op-b.op||(ORD[a.r]??99)-(ORD[b.r]??99)||(a.n<b.n?-1:1));
+    $('jad').innerHTML=jadval(['ОП','Ф.И.Ш.','Лавозими','Телефон','Ҳолати'],l.map(p=>({k:p.k,op:p.op,s:[4,sh(p)],c:[p.op,tz(p.n),POS[p.r]||p.r,p.t||'',SN[sh(p)]]})))}
+  else if(tab=='g'&&G){const o=[],b=Date.parse(G.bugun);for(let i=0;i<31;i++){const d=new Date(b-i*864e5),q=d.toISOString().slice(0,10);if(q<'2026-12-25')break;if(d.getUTCDay()%6||q==G.kun)o.push([q,sana(q)+(i?'':', бугун')])}tanlov($('kun'),o,G.kun);
+    tanlov($('hol'),[['','Ҳамма ҳолат'],...GN.map((t,i)=>[String(i),t])],fl);
+    const l=G.rows.filter(r=>(!op||r.op==op)&&(fl===''||gh(r)==fl));
+    $('jad').innerHTML=jadval(['ОП','Ҳамшира','GPS','Ёқилган','Охирги','Жами ёниқ','Узилиш'],l.map(r=>({k:r.k,op:r.op,s:[2,GS[gh(r)]],c:[r.op,r.n,GN[gh(r)],r.h?soat(r.h.a):'',r.h?(r.live&&G.kun==G.bugun?'ҳозир ёниқ':soat(r.h.b)):'',r.h?mud(r.h.m):'',r.h?r.h.uz:'']})))}
+  $('jad').scrollTop=tp};
+const ongr=()=>{const o=$('ong');if(!S)return;o.dataset.k=String(k)+op;const p=k&&tanlangan();
+  if(p||k){const g=G&&G.rows.find(r=>r.k==k),n=tz(p?p.n:g?.n);
+    o.innerHTML=`<div class="bosh"><button class="t" id="orq">← Рўйхат</button><h2>${p?p.op:g?.op}-ОП</h2></div><div class="kart"><h3>${esc(n)}</h3><p>${POS[p?p.r:'nurse']||''}</p>${p?.t?`<p class="num">${esc(p.t)}</p>`:''}${p&&p.it?.length?`<ul>${p.it.map(i=>`<li><span class="h s${i.s}">${SN[i.s]}</span> ${esc(i.title)}<small>${i.done?'Топширган: '+sana(new Date(Date.parse(i.done)+18e6).toISOString().slice(0,10))+', '+soat(i.done):i.late?'Муддати ўтган':i.due?'Муддат: '+sana(new Date(Date.parse(i.due)+18e6).toISOString().slice(0,10))+', '+soat(i.due):''}</small></li>`).join('')}</ul>`:'<p>Очиқ топшириғи йўқ.</p>'}</div>`;$('orq').onclick=()=>{k=null;ongr();chiz()};return}
+  const l=odam().filter(q=>!op||q.op==op).filter(q=>op||sh(q)==0||q.d?.some(i=>i[2])).sort((a,b)=>sh(a)-sh(b)||a.op-b.op||(ORD[a.r]??99)-(ORD[b.r]??99)||(a.n<b.n?-1:1)),tp=o.querySelector('.ro')?.scrollTop||0;
+  o.innerHTML=`<div class="bosh"><h2>${op?op+'-ОП ходимлари: '+l.length:'Эътибор керак: '+l.length}</h2></div><div class="ro">${l.map(q=>`<button class="x" data-k="${esc(q.k)}" data-op="${q.op}"><b>${esc(tz(q.n))}</b><small>${op?'':q.op+'-ОП, '}${POS[q.r]||q.r}</small><span class="h s${sh(q)}">${SN[sh(q)]}${q.d?.some(i=>i[2])?', муддати ўтган':''}</span></button>`).join('')||'<div class="bosh0">Ҳамма топшириғини очган.</div>'}</div>`;o.querySelector('.ro').scrollTop=tp};
+const tanla=o=>{op=o;k=null;chiz()},tanlaK=(q,o)=>{k=q;if(op&&o!=op)op=o;$('ong').dataset.k='';chiz()};
+const yolr=()=>{const p=k&&S&&tanlangan(),nur=!!k&&(p?p.r=='nurse':true),y=$('yol');y.hidden=!nur;if(!nur){y.innerHTML='';y.dataset.k='';return false}const q=k+(tab=='g'&&G?G.kun:'');if(y.dataset.k!=q){y.dataset.k=q;y.innerHTML=`<iframe title="Юрган йўли" src="../qishloq/xarita.html?k=${encodeURIComponent(k)}${tab=='g'&&G?'&kun='+G.kun:''}"></iframe>`}return true};
+$('opl').onclick=e=>{const b=e.target.closest('.op');if(b)tanla(+b.dataset.op)};$('tar').onchange=opr;
+$('ong').onclick=e=>{const b=e.target.closest('.x');if(b)tanlaK(b.dataset.k,+b.dataset.op)};
+$('jad').onclick=e=>{const b=e.target.closest('tr[data-k]');if(b)tanlaK(b.dataset.k,+b.dataset.op)};$('jad').onkeydown=e=>{if(e.key=='Enter')$('jad').onclick(e)};
+$('tab').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;fl='';if(k){k=null;ongr()}$('jad').scrollTop=0;tabl()};
+$('ts').onchange=()=>{ts=$('ts').value;$('ong').dataset.k='';chiz()};$('hol').onchange=()=>{fl=$('hol').value;tabl()};
+$('kun').onchange=async()=>{kunT=$('kun').value;$('jad').innerHTML='<div class="bosh0">Юкланмоқда…</div>';try{await yukG();xato('')}catch(e){xato(e.message)}if(kunT==G?.bugun)kunT='';tabl()};
+/* Excel формула деб ўқимасин */
+$('csv').onclick=()=>{const q=v=>{v=String(v);if(/^[=+\-@]/.test(v)&&!/^\+?\d+$/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+CSV.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv'}));a.download=`${tab=='g'?'GPS_'+G.kun:'Topshiriq_'+S.day}${op?'_'+op+'-OP':''}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+tok?sor({act:'men'}).then(och).catch(e=>{if(tok){kirishga(e.message)}}):kirishga();
+</script>
+</body>
+</html>
