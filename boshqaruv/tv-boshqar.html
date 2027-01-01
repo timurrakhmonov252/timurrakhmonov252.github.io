@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uz-Cyrl">
+<head>
+<meta charset="utf-8"><title>Телевизорни бошқариш</title><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:12px;font:16px/1.4 "Segoe UI",Roboto,Arial,sans-serif;background:#eef2f5;color:#14283c}[hidden]{display:none!important}
+section{background:#fff;border-radius:12px;padding:12px;margin-bottom:12px}h2{font-size:16px;margin:0 0 8px}small{color:#5a6d80}
+button,textarea,select{font:inherit;color:inherit}button{border:1px solid #b9c6d1;border-radius:9px;background:#fff;padding:9px 12px;min-height:42px}button.a{background:#1d4f3f;border-color:#1d4f3f;color:#fff}
+.q{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #edf1f4}.q>span{flex:1;min-width:0;overflow-wrap:anywhere}
+textarea{width:100%;border:1px solid #b9c6d1;border-radius:9px;padding:9px;min-height:64px}.k{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#ops{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#xat{color:#c23b32;font-weight:600}
+</style>
+</head>
+<body>
+<p id="xat">Юкланмоқда…</p>
+<section id="bir" hidden><h2 id="bn"></h2><p>Катта экранда кўрсатилсинми?</p><div class="k"><button id="ha">✅ Ҳа, кўрсатилсин</button><button id="yoq">🚫 Йўқ</button></div></section>
+<div id="hamma" hidden>
+<section id="tvs"><h2>📺 Телевизор</h2><div id="tvl"></div></section>
+<section><h2>📋 Топшириқлар</h2><small>Чапдаги тугма экранда кўрсатишни ёқади. ⏸ экранда тўхтатиб туради.</small><div id="tl"></div></section>
+<section><h2>📢 Эълон</h2><textarea id="matn" maxlength="200" placeholder="Бугун 15:00 да йиғилиш"></textarea><div class="k"><button data-m="soat">1 соатга</button><button data-m="bugun">Бугунга</button><button data-m="">Ўчиргунча</button><button id="eo">🗑 Эълонни ўчириш</button></div><small id="eh"></small></section>
+<section><h2>🏥 ОП ни экранда очиш</h2><small>Исмлар билан, 5 дақиқадан кейин ўзи ёпилади. Эслатма: экранни хонадаги ҳамма кўради.</small><div class="k" id="ops"></div><div class="k"><button id="yop">✖ Ёпиш</button></div></section>
+</div>
+<script>
+const $=i=>document.getElementById(i),W=window.Telegram?.WebApp,URLP='https://yhljeyxcporqienvdjax.supabase.co/functions/v1/patronaj-tv',T=+new URLSearchParams(location.search).get('t')||0;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sor=async b=>{const r=await fetch(URLP,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...b,init:W?.initData||''})}).catch(()=>{throw Error('Интернет узилди.')});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.err||'Серверда хатолик.');return d};
+let S,band=false;
+const chiz=()=>{$('hamma').hidden=false;$('xat').textContent='';
+  $('tvl').innerHTML=S.tvlar.map(t=>`<div class="q"><span>${t.ok?'Уланган телевизор':'Кутяпти'} <b>№ ${t.code}</b>${t.ok&&t.seen?`<br><small>Охирги алоқа: ${new Date(Date.parse(t.seen)+18e6).toISOString().slice(11,16)}</small>`:''}</span><button class="${t.ok?'':'a'}" data-tv="${t.ok?'uz':'ulash'}" data-id="${t.id}">${t.ok?'Узиш':'Улаш'}</button></div>`).join('')||'<small>Телевизорда tv.html саҳифасини очинг, код шу ерда чиқади.</small>';
+  $('tl').innerHTML=S.tasks.map(t=>`<div class="q"><button data-t="${t.id}" data-v="${t.tv?0:1}" ${t.doim?'disabled':''} aria-pressed="${t.tv}">${t.tv?'✅':'🚫'}</button><span>${esc(t.nom)}<br><small>${t.doim?'Ҳар куни кўрсатилади':new Date(Date.parse(t.sent)+18e6).toISOString().slice(0,10).split('-').reverse().join('.')+' да берилган'}</small></span>${t.tv?`<button class="${S.pin==t.id?'a':''}" data-p="${S.pin==t.id?0:t.id}" aria-label="Тўхтатиб туриш">${S.pin==t.id?'▶️':'⏸'}</button>`:''}</div>`).join('')||'<small>Очиқ топшириқ йўқ.</small>';
+  $('eh').textContent=S.elon?'Экранда: '+S.elon:'';
+  $('ops').innerHTML=[...Array(20)].map((_,i)=>`<button class="${S.op==i+1?'a':''}" data-op="${i+1}">${i+1}</button>`).join('')};
+const qil=async b=>{if(band)return;band=true;try{S=await sor(b);chiz()}catch(e){$('xat').textContent=e.message;W?.showAlert?.(e.message)}finally{band=false}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!S)return;const d=b.dataset;
+  if(d.tv)qil({act:d.tv,id:d.id});else if(d.t)qil({act:'tv',task:d.t,v:+d.v}).then(()=>qil({act:'holat'}));else if(d.p!==undefined)qil({act:'pin',task:+d.p});else if(d.op)qil({act:'op',op:+d.op});else if(b.id=='yop')qil({act:'op',op:0});
+  else if(d.m!==undefined){if($('matn').value.trim())qil({act:'elon',matn:$('matn').value,muddat:d.m}).then(()=>$('matn').value='')}else if(b.id=='eo')qil({act:'elon',matn:''})});
+const javob=async v=>{try{await sor({act:'tv',task:T,v});$('bn').textContent='Сақланди';$('bir').querySelector('p').textContent=v?'Экранда кўрсатилади.':'Экранда кўрсатилмайди.';setTimeout(()=>W?.close?.(),900)}catch(e){$('xat').textContent=e.message}};
+$('ha').onclick=()=>javob(1);$('yoq').onclick=()=>javob(0);
+(async()=>{W?.ready();W?.expand();try{if(T){const d=await sor({act:'bitta',task:T});$('bn').textContent='«'+d.task.nom+'»';$('bir').hidden=false;$('xat').textContent=''}else{S=await sor({act:'holat'});chiz();setInterval(()=>{if(!document.hidden)qil({act:'holat'})},5000)}}catch(e){$('xat').textContent=e.message}})();
+</script>
+</body>
+</html>
