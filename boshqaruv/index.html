@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="i192.png"><link rel="apple-touch-icon" href="i192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d4f3f">
-<link rel="stylesheet" href="../qishloq/leaflet/leaflet.css"><script src="../qishloq/leaflet/leaflet.js"></script><script src="../qishloq/gsap.min.js"></script><script src="vodiy.js?v=2"></script><script src="vodiy3d.js?v=2"></script>
+<link rel="stylesheet" href="../qishloq/leaflet/leaflet.css"><script src="../qishloq/leaflet/leaflet.js"></script><script src="../qishloq/gsap.min.js"></script><script src="vodiy.js?v=2"></script><script src="vodiy3d.js?v=3"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
 <style>
 :root{--ink:#14283c;--mut:#5a6d80;--line:#d9e1e8;--bg:#eef2f5;--card:#fff;--navy:#1d4f3f;--ok:#17804f;--warn:#b87400;--bad:#c23b32;--no:#8a9bab;--sel:#e3efe4}
@@ -165,7 +165,7 @@ const mapr=()=>{if(!J)return;qat.clearLayers();J.opl.forEach(o=>{if(!op||o[0]==o
   const b=JSON.stringify([op,!!l.length]);if(mos!=b){mos=b;const p=l.map(x=>[x.lat,x.lon]).concat(J.opl.filter(o=>!op||o[0]==op).map(o=>[o[1],o[2]]));map.invalidateSize();if(p.length)map.fitBounds(p,{padding:[40,40],maxZoom:15})}};
 const vodr=()=>{if(!S)return;const g={};if(J)J.l.forEach(x=>{if(x.live)g[x.op]=(g[x.op]||0)+1});
   vod.yangi([...Array(20)].map((_,i)=>{const c=sanoq(odam().filter(p=>p.op==i+1));return{i:i+1,b:c[2],o:c[1],x:c[0],j:c[0]+c[1]+c[2],gps:J?.ochiq?g[i+1]||0:0}}),op,ts);
-  vod.xodim&&vod.xodim(op?odam().filter(p=>p.op==op).sort((x,y)=>(ORD[x.r]??99)-(ORD[y.r]??99)||String(x.n).localeCompare(y.n)).map(p=>({k:p.k,n:p.n,r:POS[p.r]||p.r,s:sh(p)})):[],k);
+  vod.xodim&&vod.xodim(op?odam().filter(p=>p.op==op).sort((x,y)=>(ORD[x.r]??99)-(ORD[y.r]??99)||String(x.n).localeCompare(y.n)).map(p=>({k:p.k,n:p.n,r:POS[p.r]||p.r,s:sh(p),t:(p.d||[]).map(i=>i[1])})):[],k);
   $('vx').innerHTML='Схема. <span class="h s2">Бажарган</span> &nbsp; <span class="h s1">Бажармаган</span> &nbsp; <span class="h s0">Очмаган</span> &nbsp; '+(J?.ochiq?'Йўлда юрган ҳамшира: шу ОПда GPS ёниқ.':'GPS ҳозир ўчиқ, шунинг учун йўлда ҳамшира йўқ.')};
 $('vod').onclick=e=>{const b=e.target.closest('.v-op'),n=b?+b.dataset.op:0;if(n||op)tanla(n==op?0:n)};$('vod').onkeydown=e=>{if((e.key=='Enter'||e.key==' ')&&e.target.closest('.v-op')){e.preventDefault();$('vod').onclick(e)}};
 const tanlangan=()=>S.people.find(p=>p.k==k);
