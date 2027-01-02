@@ -5,9 +5,9 @@
 <title>Оқдарё топшириқ: бошқарув</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="i192.png"><link rel="apple-touch-icon" href="i192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d4f3f">
-<link rel="stylesheet" href="../qishloq/leaflet/leaflet.css"><script src="../qishloq/leaflet/leaflet.js"></script><script src="../qishloq/gsap.min.js"></script><script src="vodiy.js?v=2"></script><script src="vodiy3d.js?v=4"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="i192.png"><link rel="apple-touch-icon" href="i192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d4f3f"><meta name="apple-mobile-web-app-title" content="Оқдарё">
+<link rel="stylesheet" href="../qishloq/leaflet/leaflet.css"><script src="../qishloq/leaflet/leaflet.js"></script><script src="../qishloq/gsap.min.js"></script><script src="vodiy.js?v=2"></script><script src="vodiy3d.js?v=5"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
 <style>
 :root{--ink:#14283c;--mut:#5a6d80;--line:#d9e1e8;--bg:#eef2f5;--card:#fff;--navy:#1d4f3f;--ok:#17804f;--warn:#b87400;--bad:#c23b32;--no:#8a9bab;--sel:#e3efe4}
@@ -66,6 +66,27 @@ table{border-collapse:collapse;width:100%}th{position:sticky;top:0;background:#f
 .leaflet-container{font:13px "Golos Text",Arial,sans-serif}.pn span{display:block;background:#fff;border:2px solid var(--navy);border-radius:7px;padding:0 6px;font-weight:700;white-space:nowrap;width:max-content;transform:translate(-50%,-50%)}
 @media(max-width:1000px){#kirish{height:auto;min-height:100%;grid-template-columns:1fr;grid-template-rows:auto 1fr}#kchap{padding:32px 22px}#kman{min-height:300px}#vod{height:70vw;flex:none}#oyna{min-width:0;height:auto}main{grid-template-columns:1fr}main section{order:-1}#k{grid-template-columns:auto 1fr;gap:8px 28px}#kyo{grid-column:1/-1;grid-row:2}#ks{flex-wrap:wrap}#m{height:60vh;flex:none}.ro{max-height:60vh}header{flex-wrap:wrap}}
 dialog{border:1px solid var(--line);border-radius:14px;padding:26px;width:460px;max-width:calc(100% - 32px);color:var(--ink)}dialog::backdrop{background:#0b2033a6}dialog h2{margin:0 0 10px;font-size:19px}dialog ol{margin:0;padding-left:22px;font-size:16px}dialog li{margin-bottom:9px;overflow-wrap:anywhere}dialog p{color:var(--mut)}
+/* ---------- телефон: пастда меню, битта устун ---------- */
+.mob{display:none!important}
+@media(max-width:760px),(max-height:500px) and (pointer:coarse){
+.mob{display:revert!important}.mob[hidden]{display:none!important}select{font-size:16px}
+#oyna{height:100dvh;min-width:0;grid-template-rows:auto auto minmax(0,1fr);grid-template-columns:minmax(0,1fr);padding-bottom:calc(58px + env(safe-area-inset-bottom));overflow:hidden}
+header{flex-wrap:nowrap;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px}header h1{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;margin-left:0;padding:8px 4px}header #vaqt,header #kim{display:none}header .o{gap:8px;flex:none}header button{height:40px;padding:0 12px}
+#k{display:block;padding:8px 12px 4px}#kb{gap:10px}#kb b{font-size:34px}#kb span{font-size:14px}#kb small{display:inline;font-size:13px;margin-left:5px}#kf{display:none}#yq{height:42px}
+#ks{display:grid;grid-template-columns:repeat(3,1fr);flex-wrap:nowrap}#ks button{white-space:normal;min-height:44px;padding:3px 4px;font-size:12px;line-height:1.2;text-align:left}#ks button b{font-size:16px;margin-right:4px}
+main{display:flex;flex-direction:column;min-height:0}main section{order:0;flex:1}
+#chap{display:none;border:0}body[data-tab=o] #chap{display:flex;flex:1}body[data-tab=o] main section{flex:none}body[data-tab=o] section .bosh{padding:0;border:0;min-height:0}
+#opl.ro{max-height:none}.op{min-height:46px;max-height:none;flex:none;grid-template-columns:56px minmax(40px,1fr) 52px auto}
+#ong{display:none;border:0;border-top:2px solid var(--navy);flex:none;max-height:46%;overflow:auto}body[data-k] #ong{display:flex}#ong .bosh{min-height:0;padding:8px 12px}#ong .t{height:40px}.kart{padding:10px 14px 14px;border:0}.kart a{color:#1d6a50;font-weight:600;font-size:17px;display:inline-block;padding:6px 0}
+section>.bosh{min-height:0;padding:7px 10px;gap:7px}section>.bosh>span{display:none}section>.bosh select{flex:1;max-width:none!important;height:40px}section>.bosh .t{height:40px;flex:none}
+#tab{position:fixed;left:0;right:0;bottom:0;z-index:30;gap:0;background:var(--card);border-top:1px solid var(--line);padding:0 2px env(safe-area-inset-bottom)}#tab button{flex:1 1 0;min-width:0;height:57px;padding:0 1px;font-size:12px;border-radius:0;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px}#tab button[aria-selected=true]{background:none;color:var(--navy);box-shadow:inset 0 3px var(--navy)}#tab svg{width:22px;height:22px;display:block}#tab i{font-style:normal;display:none}
+#vod{height:auto;flex:1}#vx,#mx{font-size:12px;padding:5px 12px}#vx .iz,#vx .iz0{display:none}#m{height:auto;flex:1}section>.ro{max-height:none}
+#jad table,#jad tbody{display:block}#jad thead{display:none}#jad tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;padding:9px 14px;border-bottom:1px solid #edf1f4}#jad td{padding:0;border:0;color:var(--mut);font-size:13px}#jad td:nth-child(2){order:-2;font-weight:600;font-size:15px;color:var(--ink)}
+body[data-tab=t] #jad td:nth-child(5){order:-1}body[data-tab=t] #jad td:nth-child(3){order:0}body[data-tab=t] #jad td:nth-child(1){order:1;text-align:right}body[data-tab=t] #jad td:nth-child(1)::after{content:"-ОП"}body[data-tab=t] #jad td:nth-child(4){display:none}
+body[data-tab=g] #jad td:nth-child(3){order:-1}body[data-tab=g] #jad td:nth-child(1)::after{content:"-ОП"}body[data-tab=g] #jad td:nth-child(n+4):empty{display:none}body[data-tab=g] #jad td:nth-child(n+4)::before{content:attr(data-h) ": "}
+.kom{display:none}#yol iframe{padding:0}#tip{display:none}#yor{width:calc(100vw - 24px)}
+}
+@media(max-height:500px) and (pointer:coarse){#k{display:none}#tab button{height:45px}#oyna{padding-bottom:calc(46px + env(safe-area-inset-bottom))}#tab svg{display:none}}
 </style>
 </head>
 <body>
@@ -74,19 +95,19 @@ dialog{border:1px solid var(--line);border-radius:14px;padding:26px;width:460px;
   <div id="b1"><label for="tel">Телефон рақамингиз ёки Telegram ID</label><input id="tel" inputmode="tel" autocomplete="username" placeholder="90 123 45 67" required></div>
   <div id="b2" hidden><label for="kod">Ботга келган 6 хонали код</label><input id="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" class="num"></div>
   <button class="asos" id="yb">Код олиш</button><button type="button" class="matn" id="qayta" hidden>Рақамни ўзгартириш</button><p id="kx" role="alert"></p>
-  <button type="button" class="matn orn" hidden>Компьютерга дастур қилиб ўрнатиш</button>
+  <button type="button" class="matn orn" data-tel="Телефонга дастур қилиб ўрнатиш" hidden>Компьютерга дастур қилиб ўрнатиш</button>
 </form><p class="avt">Муаллиф: Тимур Рахмонов</p></div><div id="kman"></div></div>
-<dialog id="yor" aria-labelledby="yt"><h2 id="yt">Дастур қилиб ўрнатиш</h2><ol id="yl"></ol><p>Менюда бундай банд бўлмаса, дастур аввал ўрнатилган бўлиши мумкин: «Пуск»га «Оқдарё» деб ёзиб кўринг.</p><form method="dialog"><button class="asos">Тушунарли</button></form></dialog>
+<dialog id="yor" aria-labelledby="yt"><h2 id="yt">Дастур қилиб ўрнатиш</h2><ol id="yl"></ol><p id="yi">Менюда бундай банд бўлмаса, дастур аввал ўрнатилган бўлиши мумкин: «Пуск»га «Оқдарё» деб ёзиб кўринг.</p><form method="dialog"><button class="asos">Тушунарли</button></form></dialog>
 <div id="oyna" hidden>
-  <header><h1 id="uy" role="button" tabindex="0" title="Бош саҳифага қайтиш">Оқдарё топшириқ: бошқарув</h1><span id="vaqt" class="num"></span><div class="o"><span id="kim"></span><button class="orn" hidden>Дастур қилиб ўрнатиш</button><button id="chiq">Чиқиш</button></div></header>
+  <header><h1 id="uy" role="button" tabindex="0" title="Бош саҳифага қайтиш">Оқдарё топшириқ<span class="kom">: бошқарув</span></h1><span id="vaqt" class="num"></span><div class="o"><span id="kim"></span><button class="orn" data-tel="Ўрнатиш" hidden>Дастур қилиб ўрнатиш</button><button id="chiq">Чиқиш</button></div></header>
   <div><div id="xat" role="alert" hidden></div><div id="k" class="num"><div id="kb"><b>0</b><span></span></div>
     <div id="kyo"><div id="yq"><div id="yt0"><i style="background:var(--ok)"></i><i style="background:#d08a12"></i><i style="background:var(--bad)"></i></div><svg id="yh" viewBox="-14 -39 28 41" aria-hidden="true"><path d="M-3 0V-9M3 0V-9" stroke="#123a5c" stroke-width="3.4" stroke-linecap="round"/><path d="M-7.5 -7Q-6 -24 0 -24T7.5 -7Z" fill="#fff" stroke="#7f9c8d" stroke-width="1.2"/><rect x="4.6" y="-15" width="8" height="8" rx="1.8" fill="#c23b32"/><path d="M8.6 -13.4V-8.6M6.2 -11H11" stroke="#fff" stroke-width="1.5"/><circle cy="-29" r="5.6" fill="#e9b995"/><path d="M-6 -30Q-6 -37 0 -37T6 -30Q0 -33 -6 -30Z" fill="#fff" stroke="#7f9c8d" stroke-width="1.2"/></svg><svg id="yu" viewBox="-52 -44 104 78" aria-hidden="true"><path d="M-44 -10H44V32H-44Z" fill="#fff" stroke="#9fb6c6" stroke-width="2"/><path d="M-51 -10L-39 -31H39L51 -10Z" fill="#2f6f9f"/><circle cy="-22" r="15" fill="#fff" stroke="#2f6f9f" stroke-width="3"/><path d="M0 -30V-14M-8 -22H8" stroke="#c23b32" stroke-width="5"/><path d="M-36 -1H-16V11H-36ZM16 -1H36V11H16Z" fill="#8fc0dc"/><path d="M-7 8H7V32H-7Z" fill="#123a5c"/></svg></div>
-    <div id="ks"><button data-f="2" class="s2" title="Рўйхатини очиш"><b>0</b>бажарди</button><button data-f="1" class="s1" title="Рўйхатини очиш"><b>0</b>очди, ҳали бажармади</button><button data-f="0" class="s0" title="Рўйхатини очиш"><b>0</b>очмади ёки кечикди</button></div></div><div id="kf"></div></div></div>
+    <div id="ks"><button data-f="2" class="s2" title="Рўйхатини очиш"><b>0</b><span>бажарди</span></button><button data-f="1" class="s1" title="Рўйхатини очиш"><b>0</b><span>очди, ҳали бажармади</span></button><button data-f="0" class="s0" title="Рўйхатини очиш"><b>0</b><span>очмади ёки кечикди</span></button></div></div><div id="kf"></div></div></div>
   <main>
     <aside id="chap"><div class="bosh"><h2>20 та ОП</h2><select id="tar" aria-label="Тартиблаш"><option value="op">Рақами бўйича</option><option value="past">Орқадагилар аввал</option></select></div><div class="ro num" id="opl"></div></aside>
     <section>
-      <div class="bosh"><div class="tab" role="tablist" id="tab"><button role="tab" data-t="d">Туман</button><button role="tab" data-t="x">Харита</button><button role="tab" data-t="t">Топшириқлар</button><button role="tab" data-t="g">GPS назорати</button></div><span style="flex:1"></span>
-        <select id="ts" aria-label="Топшириқ" style="max-width:260px" hidden></select><select id="kun" aria-label="Кун" hidden></select><select id="hol" aria-label="Ҳолат" hidden></select><button class="t" id="csv" hidden>Excel учун юклаш</button></div>
+      <div class="bosh"><div class="tab" role="tablist" id="tab"><button role="tab" data-t="d"><svg class="mob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3zM12 10v6M9 13h6"/></svg>Туман</button><button role="tab" data-t="o" class="mob"><svg class="mob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>ОПлар</button><button role="tab" data-t="x"><svg class="mob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 8v4M10 10h4"/></svg>Харита</button><button role="tab" data-t="t"><svg class="mob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v17H5zM9 11l2 2 4-4"/></svg>Топшириқлар</button><button role="tab" data-t="g"><svg class="mob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z"/></svg><span>GPS<span class="kom"> назорати</span></span></button></div><span style="flex:1"></span><button class="t mob" id="bt" hidden></button>
+        <select id="ts" aria-label="Топшириқ" style="max-width:260px" hidden></select><select id="kun" aria-label="Кун" hidden></select><select id="hol" aria-label="Ҳолат" hidden></select><button class="t" id="csv" hidden>Excel<span class="kom"> учун юклаш</span></button></div>
       <div id="yol" hidden></div><div id="vod"></div><div id="vx"></div><div id="m"></div><div id="mx"></div><div class="ro num" id="jad" hidden></div>
     </section>
     <aside id="ong"></aside>
@@ -99,7 +120,7 @@ const POS={nurse:'Патронаж ҳамшира',amaliy:'Амалиётчи ҳ
 const SN=['Очмаган','Бажармаган','Бажарган','Топшириқ йўқ'],GN=['Тўлиқ','Қисман','Ёқмаган','Розилик йўқ','Таътилда'],GS=[2,1,0,3,3];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),soat=v=>new Date(new Date(v).getTime()+18e6).toISOString().slice(11,16),sana=k=>k.split('-').reverse().join('.'),mud=n=>n<60?n+' дақ':(n/60|0)+' соат'+(n%60?' '+n%60+' дақ':''),tz=s=>String(s??'').replace(/\./g,' ').replace(/\s+/g,' ').trim();
 /* ўрнатилган дастурда ойна ёпилса ҳам 12 соат ичида код сўралмайди; оддий браузерда ойна ёпилгунча */
-const dast=matchMedia('(display-mode: standalone)').matches,OMB=()=>dast?localStorage:sessionStorage;
+const dast=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,OMB=()=>dast?localStorage:sessionStorage;
 const ol=k=>{try{return OMB().getItem(k)}catch(e){return null}},qoy=(k,v)=>{try{v==null?OMB().removeItem(k):OMB().setItem(k,v)}catch(e){}};
 let tok=ol('p_tok'),S,G,J,op=0,k=null,tab='d',ts='',kunT='',fl='',map,qat,joyO=false;
 const sor=async b=>{let r;try{r=await fetch(URLP,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...b,tok})})}catch(e){throw Error('Интернет узилди. Қайта уриниб кўринг.')}const d=await r.json().catch(()=>({}));if(d.chiq){kirishga(d.err);throw Error(d.err)}if(!r.ok)throw Error(d.err||'Серверда хатолик.');return d};
@@ -108,15 +129,23 @@ const api=(fn,body)=>sor({act:'api',fn,body});
 window.panelPost=(fn,body)=>api('patronaj-'+fn,body);
 
 /* ---------- ўрнатиш ---------- */
+const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),TEL=IOS||/Android/i.test(UA);if(TEL)document.querySelectorAll('.orn').forEach(b=>b.textContent=b.dataset.tel);
 let orn;const ornK=x=>document.querySelectorAll('.orn').forEach(b=>b.hidden=!x);ornK(!dast);
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();orn=e});addEventListener('appinstalled',()=>{orn=null;ornK(false);$('yor').close?.()});
 /* браузер ўзи ўрнатмаса, шу браузернинг менюсидаги йўли кўрсатилади */
 const yorq=()=>{const u=navigator.userAgent,M='https://timurrakhmonov252.github.io/boshqaruv/';
-  const y=/YaBrowser|OPR\/|Firefox|TelegramBot|Telegram/i.test(u)?['Бу браузер дастур қилиб ўрната олмаслиги мумкин.','Windows’даги <b>Microsoft Edge</b> ёки <b>Google Chrome</b> ни очинг.',`Манзилни ёзинг: <b>${M}</b>`,'Шу тугмани ўша ерда босинг.']
+  const tg=/Telegram/i.test(u)||!!window.TelegramWebview||!!window.TelegramWebviewProxy;
+  if(TEL)$('yi').textContent=IOS?'Бош экрандаги «Оқдарё бошқарув» белгисини очиб, код билан бир марта киринг.':'Тайёр бўлгач, бош экранда «Оқдарё бошқарув» белгиси чиқади. Чиқмаса, дастурлар рўйхатидан қидиринг.';
+  const nx=`<button type="button" class="matn" id="nus">Манзилни нусхалаш</button>`;
+  const y=IOS?(tg?[`Манзилни нусхаланг: <b>${M}</b> ${nx}`,'<b>Safari</b> ни очиб, шу манзилга киринг.','Пастдаги «Улашиш» (юқорига стрелкали квадрат) тугмасини босинг.','<b>На экран «Домой»</b> (Add to Home Screen) ни танлаб, <b>Добавить</b> ни босинг.']
+      :['«Улашиш» (юқорига стрелкали квадрат) тугмасини босинг. У кўринмаса, аввал <b>⋯</b> ни босинг.','Рўйхатни пастга суриб, <b>На экран «Домой»</b> (Add to Home Screen) ни танланг.','<b>Добавить</b> (Add) ни босинг.'])
+    :TEL?(tg||/YaBrowser|OPR\/|Firefox|; wv\)/i.test(u)?[`Манзилни нусхаланг: <b>${M}</b> ${nx}`,'<b>Google Chrome</b> ни очиб, шу манзилга киринг.','«Телефонга дастур қилиб ўрнатиш» тугмасини ўша ерда босинг.']
+      :['Браузер менюсини очинг (Chrome’да юқори ўнгдаги <b>⋮</b>).','<b>Добавить на главный экран</b> ёки <b>Установить приложение</b> ни танланг.','<b>Установить</b> ни босинг.'])
+    :/YaBrowser|OPR\/|Firefox|TelegramBot|Telegram/i.test(u)?['Бу браузер дастур қилиб ўрната олмаслиги мумкин.','Windows’даги <b>Microsoft Edge</b> ёки <b>Google Chrome</b> ни очинг.',`Манзилни ёзинг: <b>${M}</b>`,'Шу тугмани ўша ерда босинг.']
     :/Edg\//.test(u)?['Юқори ўнгдаги <b>⋯</b> ни босинг.','<b>Приложения</b> (Apps) ни танланг.','<b>Установить этот сайт как приложение</b> (Install this site as an app) ни босинг.']
     :/Chrome\//.test(u)?['Юқори ўнгдаги <b>⋮</b> ни босинг.','<b>Транслировать, сохранить и поделиться</b> (Cast, save, and share) ни танланг.','<b>Установить страницу как приложение</b> (Install page as app) ни босинг.']
     :[`<b>Google Chrome</b> ёки <b>Microsoft Edge</b> да очинг: <b>${M}</b>`,'Шу тугмани ўша ерда босинг.'];
-  $('yl').innerHTML=y.map(x=>`<li>${x}</li>`).join('');$('yor').showModal()};
+  $('yl').innerHTML=y.map(x=>`<li>${x}</li>`).join('');if($('nus'))$('nus').onclick=async e=>{try{await navigator.clipboard.writeText(M);e.target.textContent='Нусхаланди'}catch(x){e.target.textContent='Манзилни босиб туриб нусхаланг'}};$('yor').showModal()};
 document.querySelectorAll('.orn').forEach(b=>b.onclick=async()=>{if(!orn)return yorq();const e=orn;orn=null;e.prompt();await e.userChoice});
 
 /* ---------- кириш ---------- */
@@ -166,16 +195,20 @@ const mapr=()=>{if(!J)return;qat.clearLayers();J.opl.forEach(o=>{if(!op||o[0]==o
 const vodr=()=>{if(!S)return;const g={};if(J)J.l.forEach(x=>{if(x.live)g[x.op]=(g[x.op]||0)+1});
   vod.yangi([...Array(20)].map((_,i)=>{const c=sanoq(odam().filter(p=>p.op==i+1));return{i:i+1,b:c[2],o:c[1],x:c[0],j:c[0]+c[1]+c[2],gps:J?.ochiq?g[i+1]||0:0}}),op,ts);
   vod.xodim&&vod.xodim(op?odam().filter(p=>p.op==op).sort((x,y)=>(ORD[x.r]??99)-(ORD[y.r]??99)||String(x.n).localeCompare(y.n)).map(p=>({k:p.k,n:p.n,r:POS[p.r]||p.r,s:sh(p),t:(p.d||[]).map(i=>i[1])})):[],k);
-  $('vx').innerHTML='Схема. <span class="h s2">Бажарган</span> &nbsp; <span class="h s1">Бажармаган</span> &nbsp; <span class="h s0">Очмаган</span> &nbsp; '+(J?.ochiq?'Йўлда юрган ҳамшира: шу ОПда GPS ёниқ.':'GPS ҳозир ўчиқ, шунинг учун йўлда ҳамшира йўқ.')};
+  $('vx').innerHTML='<span class="iz0">Схема.</span> <span class="h s2">Бажарган</span> &nbsp; <span class="h s1">Бажармаган</span> &nbsp; <span class="h s0">Очмаган</span> &nbsp; <span class="iz">'+(J?.ochiq?'Йўлда юрган ҳамшира: шу ОПда GPS ёниқ.':'GPS ҳозир ўчиқ, шунинг учун йўлда ҳамшира йўқ.')+'</span>'};
 $('vod').onclick=e=>{const b=e.target.closest('.v-op'),n=b?+b.dataset.op:0;if(n||op)tanla(n==op?0:n)};$('vod').onkeydown=e=>{if((e.key=='Enter'||e.key==' ')&&e.target.closest('.v-op')){e.preventDefault();$('vod').onclick(e)}};
 const tanlangan=()=>S.people.find(p=>p.k==k);
 let CSV=[];
-const jadval=(h,l)=>{CSV=[h,...l.map(x=>x.c)];return`<table><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${l.map(x=>`<tr${x.k?` data-k="${esc(x.k)}" data-op="${x.op}" tabindex="0"`:''}>${x.c.map((v,i)=>`<td>${x.s&&i==x.s[0]?`<span class="h s${x.s[1]}">${esc(v)}</span>`:esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>${l.length?'':'<div class="bosh0">Бу танловда ҳеч ким йўқ.</div>'}`};
+const jadval=(h,l)=>{CSV=[h,...l.map(x=>x.c)];return`<table><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${l.map(x=>`<tr${x.k?` data-k="${esc(x.k)}" data-op="${x.op}" tabindex="0"`:''}>${x.c.map((v,i)=>`<td data-h="${h[i]}">${x.s&&i==x.s[0]?`<span class="h s${x.s[1]}">${esc(v)}</span>`:esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>${l.length?'':'<div class="bosh0">Бу танловда ҳеч ким йўқ.</div>'}`};
 const tanlov=(el,o,v)=>{const h=o.map(([a,b])=>`<option value="${esc(a)}">${esc(b)}</option>`).join('');if(el.dataset.h!=h){el.innerHTML=h;el.dataset.h=h}el.value=v;if(el.value!=v)el.value=o[0]?.[0]??''};
-const tabl=()=>{document.querySelectorAll('#tab button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==tab));const x=tab=='x';$('m').hidden=$('mx').hidden=!x;$('jad').hidden=x||tab=='d';$('vod').hidden=$('vx').hidden=tab!='d';$('ts').hidden=tab=='g';$('kun').hidden=tab!='g';$('hol').hidden=$('csv').hidden=x||tab=='d';
+const mob=()=>matchMedia('(max-width:760px),(max-height:500px) and (pointer:coarse)').matches;
+/* телефонда «орқага» тугмаси дастурдан чиқармай, бир қадам қайтаради */
+const tarix=()=>{if(mob()&&(k||op||tab!='d')&&!history.state?.i)history.pushState({i:1},'')};
+addEventListener('popstate',()=>{if($('oyna').hidden||!S||!(k||op||tab!='d'))return;if(k)k=null;else if(op&&tab=='d')op=0;else{op=0;tab='d';fl=''}$('ong').dataset.k='';chiz()});
+const tabl=()=>{if(tab=='o'&&!mob())tab='d';document.body.dataset.tab=tab;if(k)document.body.dataset.k=1;else delete document.body.dataset.k;$('bt').hidden=!op||tab=='o';$('bt').textContent='← '+op+'-ОП';$('bt').setAttribute('aria-label','Бутун туманга қайтиш');tarix();document.querySelectorAll('#tab button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==tab));const x=tab=='x';$('m').hidden=$('mx').hidden=!x;$('jad').hidden=x||tab=='d'||tab=='o';$('vod').hidden=$('vx').hidden=tab!='d';$('ts').hidden=tab=='g'||tab=='o';$('kun').hidden=tab!='g';$('hol').hidden=$('csv').hidden=x||tab=='d'||tab=='o';
   if(S)tanlov($('ts'),[['','Ҳамма топшириқ'],...S.ts.map(t=>[t.id,t.title])],ts);
   const yy=yolr();vod?.pauza(tab!='d'||yy);if(yy){$('vod').hidden=$('vx').hidden=$('m').hidden=$('mx').hidden=$('jad').hidden=$('csv').hidden=$('ts').hidden=$('kun').hidden=$('hol').hidden=true;return}
-  if(tab=='d')return vodr();
+  if(tab=='d')return vodr();if(tab=='o')return;
   if(x){map.invalidateSize();return mapr()}const tp=$('jad').scrollTop;
   if(tab=='t'&&S){tanlov($('hol'),[['','Ҳамма ҳолат'],...SN.map((t,i)=>[String(i),t])],fl);
     const l=odam().filter(p=>(!op||p.op==op)&&(fl===''||sh(p)==fl)).sort((a,b)=>a.op-b.op||(ORD[a.r]??99)-(ORD[b.r]??99)||(a.n<b.n?-1:1));
@@ -187,7 +220,7 @@ const tabl=()=>{document.querySelectorAll('#tab button').forEach(b=>b.setAttribu
   $('jad').scrollTop=tp};
 const ongr=()=>{const o=$('ong');if(!S)return;o.dataset.k=String(k)+op;const p=k&&tanlangan();
   if(p||k){const g=G&&G.rows.find(r=>r.k==k),n=tz(p?p.n:g?.n);
-    o.innerHTML=`<div class="bosh"><button class="t" id="orq">← Рўйхат</button><h2>${p?p.op:g?.op}-ОП</h2></div><div class="kart"><h3>${esc(n)}</h3><p>${POS[p?p.r:'nurse']||''}</p>${p?.t?`<p class="num">${esc(p.t)}</p>`:''}${p&&p.it?.length?`<ul>${p.it.map(i=>`<li><span class="h s${i.s}">${SN[i.s]}</span> ${esc(i.title)}<small>${i.done?'Топширган: '+sana(new Date(Date.parse(i.done)+18e6).toISOString().slice(0,10))+', '+soat(i.done):i.late?'Муддати ўтган':i.due?'Муддат: '+sana(new Date(Date.parse(i.due)+18e6).toISOString().slice(0,10))+', '+soat(i.due):''}</small></li>`).join('')}</ul>`:'<p>Очиқ топшириғи йўқ.</p>'}</div>`;$('orq').onclick=()=>{k=null;ongr();chiz()};return}
+    o.innerHTML=`<div class="bosh"><button class="t" id="orq">← Рўйхат</button><h2>${p?p.op:g?.op}-ОП</h2></div><div class="kart"><h3>${esc(n)}</h3><p>${POS[p?p.r:'nurse']||''}</p>${p?.t?`<p class="num">${/^[+\d][\d ()-]{8,}$/.test(p.t)?`<a href="tel:${p.t.replace(/[^+\d]/g,'')}">${esc(p.t)}</a>`:esc(p.t)}</p>`:''}${p&&p.it?.length?`<ul>${p.it.map(i=>`<li><span class="h s${i.s}">${SN[i.s]}</span> ${esc(i.title)}<small>${i.done?'Топширган: '+sana(new Date(Date.parse(i.done)+18e6).toISOString().slice(0,10))+', '+soat(i.done):i.late?'Муддати ўтган':i.due?'Муддат: '+sana(new Date(Date.parse(i.due)+18e6).toISOString().slice(0,10))+', '+soat(i.due):''}</small></li>`).join('')}</ul>`:'<p>Очиқ топшириғи йўқ.</p>'}</div>`;$('orq').onclick=()=>{k=null;ongr();chiz()};return}
   const l=odam().filter(q=>!op||q.op==op).filter(q=>op||sh(q)==0||q.d?.some(i=>i[2])).sort((a,b)=>sh(a)-sh(b)||a.op-b.op||(ORD[a.r]??99)-(ORD[b.r]??99)||(a.n<b.n?-1:1)),tp=o.querySelector('.ro')?.scrollTop||0;
   if(!op){dotlar(o,l);return}
   o.innerHTML=`<div class="bosh"><h2>${op+'-ОП ходимлари: '+l.length}</h2></div><div class="ro">${l.map(q=>`<button class="x" data-k="${esc(q.k)}" data-op="${q.op}"><b>${esc(tz(q.n))}</b><small>${POS[q.r]||q.r}</small><span class="h s${sh(q)}">${SN[sh(q)]}${q.d?.some(i=>i[2])?', муддати ўтган':''}</span></button>`).join('')||'<div class="bosh0">Ҳамма топшириғини очган.</div>'}</div>`;o.querySelector('.ro').scrollTop=tp};
@@ -212,7 +245,7 @@ const yolr=()=>{const p=k&&S&&tanlangan(),nur=!!k&&(p?p.r=='nurse':true),y=$('yo
 const uyga=()=>{if($('oyna').hidden)return;op=0;k=null;tab='d';fl='';$('ong').dataset.k='';$('jad').scrollTop=0;if(S)chiz();else tabl()};
 $('uy').onclick=uyga;$('uy').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();uyga()}};
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!document.querySelector('dialog[open]'))uyga()});
-$('opl').onclick=e=>{const b=e.target.closest('.op');if(b)tanla(+b.dataset.op)};$('tar').onchange=opr;
+$('opl').onclick=e=>{const b=e.target.closest('.op');if(!b)return;if(tab=='o')tab='d';tanla(+b.dataset.op)};$('tar').onchange=opr;$('bt').onclick=()=>tanla(0);let mb=mob();addEventListener('resize',()=>{if(mb!=mob()){mb=mob();if(tok&&S)chiz()}});
 $('ong').onclick=e=>{const b=e.target.closest('.x,.dn button');if(b)return tanlaK(b.dataset.k,+b.dataset.op);const d=e.target.closest('.dk');if(d)tanla(+d.dataset.op)};
 $('jad').onclick=e=>{const b=e.target.closest('tr[data-k]');if(b)tanlaK(b.dataset.k,+b.dataset.op)};$('jad').onkeydown=e=>{if(e.key=='Enter')$('jad').onclick(e)};
 $('ks').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab='t';fl=b.dataset.f;k=null;op=0;$('ong').dataset.k='';$('jad').scrollTop=0;chiz()};
