@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" href="i192.png"><link rel="apple-touch-icon" href="i192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="versiya" content="2027-01-02-1"><meta name="theme-color" content="#1d4f3f"><meta name="apple-mobile-web-app-title" content="Оқдарё">
+<link rel="icon" href="i192.png"><link rel="apple-touch-icon" href="i192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="versiya" content="2027-01-02-2"><meta name="theme-color" content="#1d4f3f"><meta name="apple-mobile-web-app-title" content="Оқдарё">
 <link rel="stylesheet" href="../qishloq/leaflet/leaflet.css">
 <link rel="preload" href="golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -75,7 +75,7 @@ dialog{border:1px solid var(--line);border-radius:14px;padding:26px;width:460px;
 #salom{position:fixed;inset:0;z-index:5000;overflow:hidden;color:#fff;background:linear-gradient(#1d4f3f,#1d4f3f 12%,#123a2d 45%,#2c6a55);will-change:transform}
 #salom i{position:absolute;top:-5%;background:#fff;border-radius:50%;animation:s-yog linear infinite;will-change:transform}@keyframes s-yog{to{transform:translate(22px,112vh) rotate(300deg)}}
 #salom .xo{position:absolute;left:50%;top:27%;width:104px;height:104px;margin-left:-52px;border-radius:30px;background:#fff;animation:s-sak .55s cubic-bezier(.2,1.5,.4,1) both}#salom .xo::before,#salom .xo::after{content:"";position:absolute;background:#c23b32;border-radius:7px;left:50%;top:50%;transform:translate(-50%,-50%)}#salom .xo::before{width:62px;height:22px}#salom .xo::after{width:22px;height:62px}@keyframes s-sak{from{transform:scale(0) rotate(-90deg)}}
-#salom div.ma{position:absolute;left:0;right:0;top:27%;margin-top:136px;text-align:center;padding:0 16px}#salom b{display:block;font-size:clamp(32px,10.5vw,46px);line-height:1.1;font-weight:700;letter-spacing:-.02em}#salom b span span{display:inline-block;animation:s-tush .5s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(.35s + var(--i)*.05s)}@keyframes s-tush{from{transform:translateY(-46px) rotate(-12deg);opacity:0}}#salom p{margin:10px 0 0;font-size:18px;font-weight:500;animation:s-chiq .5s 1.05s both}@keyframes s-chiq{from{opacity:0;transform:translateY(14px)}}
+#salom div.ma{position:absolute;left:0;right:0;top:27%;margin-top:136px;text-align:center;padding:0 16px}#salom b{display:block;font-size:clamp(32px,10.5vw,46px);line-height:1.1;font-weight:700;letter-spacing:-.02em}#salom b span span{display:inline-block;animation:s-tush .5s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(.35s + var(--i)*.05s)}@keyframes s-tush{from{transform:translateY(-46px) rotate(-12deg);opacity:0}}#salom p{margin:10px 0 0;font-size:clamp(15px,4.6vw,18px);white-space:nowrap;font-weight:500;animation:s-chiq .5s 1.05s both}@keyframes s-chiq{from{opacity:0;transform:translateY(14px)}}
 #salom.ket{transition:transform .5s cubic-bezier(.6,0,.3,1);transform:translateY(-102%)}
 /* ---------- телефон: пастда меню, битта устун ---------- */
 .mob{display:none!important}
@@ -114,7 +114,7 @@ body[data-tab=g] #jad td:nth-child(3){order:-1}body[data-tab=g] #jad td:nth-chil
   if(!q('(pointer:coarse)')||!q('(max-width:760px),(max-height:500px)')||q('(prefers-reduced-motion:reduce)'))return;
   const m=new Date().getMonth(),f=m==11||m<2?['#fff','50%']:m<5?['#ffc2d6','80% 10%']:m<8?['#ffe08a','50%']:['#f0a04b','80% 10%'],e=document.createElement('div');e.id='salom';
   let s='';for(let i=0;i<40;i++){const r=(f[1]=='50%'?2:6)+Math.random()*5;s+=`<i style="left:${Math.random()*100}%;width:${r}px;height:${r}px;background:${f[0]};border-radius:${f[1]};opacity:${.35+Math.random()*.6};animation-duration:${4+Math.random()*5}s;animation-delay:-${Math.random()*9}s"></i>`}
-  e.innerHTML=s+'<div class="xo"></div><div class="ma" role="status" aria-label="Хуш келибсиз! Оқдарё топшириқлар ботига"><b aria-hidden="true">'+'Хуш келибсиз!'.split(' ').map((w,a)=>`<span style="white-space:nowrap">${[...w].map((c,i)=>`<span style="--i:${i+a*4}">${c}</span>`).join('')}</span>`).join(' ')+'</b><p aria-hidden="true">Оқдарё топшириқлар ботига</p></div>';
+  e.innerHTML=s+'<div class="xo"></div><div class="ma" role="status" aria-label="Хуш келибсиз! Оқдарё топшириқлар платформасига"><b aria-hidden="true">'+'Хуш келибсиз!'.split(' ').map((w,a)=>`<span style="white-space:nowrap">${[...w].map((c,i)=>`<span style="--i:${i+a*4}">${c}</span>`).join('')}</span>`).join(' ')+'</b><p aria-hidden="true">Оқдарё топшириқлар платформасига</p></div>';
   document.body.appendChild(e);const t0=performance.now();let b=false;
   const ket=()=>{if(b)return;b=true;e.classList.add('ket');window.salomTugadi();setTimeout(()=>e.remove(),560)};e.onclick=ket;
   const kut=()=>{if(b)return;const t=performance.now()-t0,o=document.getElementById('oyna'),k=document.getElementById('kirish');if(t>2100&&(t>4000||(o&&!o.hidden)||(k&&!k.hidden)))ket();else setTimeout(kut,100)};kut()})();
