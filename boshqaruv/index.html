@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" href="i192.png"><link rel="apple-touch-icon" href="i192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d4f3f"><meta name="apple-mobile-web-app-title" content="Оқдарё">
+<link rel="icon" href="i192.png"><link rel="apple-touch-icon" href="i192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="versiya" content="2027-01-02-1"><meta name="theme-color" content="#1d4f3f"><meta name="apple-mobile-web-app-title" content="Оқдарё">
 <link rel="stylesheet" href="../qishloq/leaflet/leaflet.css">
 <link rel="preload" href="golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -104,6 +104,11 @@ body[data-tab=g] #jad td:nth-child(3){order:-1}body[data-tab=g] #jad td:nth-chil
 </head>
 <body>
 <script>
+/* янги версия чиққан бўлса, телефондаги эски нусха ўзи янгиланади (GitHub 10 дақиқа эскисини беради). «versiya» ни ҳар ўзгаришда оширинг */
+(()=>{const V=document.querySelector('meta[name=versiya]').content;let oxir=0;
+  const tek=async()=>{if(Date.now()-oxir<6e5)return;oxir=Date.now();try{const t=await(await fetch('./?v='+Date.now(),{cache:'no-store'})).text(),y=(t.match(/name="versiya" content="([^"]+)"/)||[])[1];
+    if(!y||y<=V||sessionStorage.getItem('yangi')==y)return;sessionStorage.setItem('yangi',y);await fetch(location.pathname,{cache:'reload'});location.reload()}catch(e){}};
+  tek();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.body.dataset.k)tek()})})();
 /* очилиш анимацияси: фақат телефонда, 2 сонияча; маълумот шу пайтда орқада юкланади, босилса дарров ўтади */
 (()=>{const q=x=>matchMedia(x).matches;window.salomTugadi=()=>{};
   if(!q('(pointer:coarse)')||!q('(max-width:760px),(max-height:500px)')||q('(prefers-reduced-motion:reduce)'))return;
