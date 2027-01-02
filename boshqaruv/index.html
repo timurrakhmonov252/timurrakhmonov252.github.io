@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" href="i192.png"><link rel="apple-touch-icon" href="i192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="versiya" content="2027-01-02-2"><meta name="theme-color" content="#1d4f3f"><meta name="apple-mobile-web-app-title" content="Оқдарё">
+<link rel="icon" href="i192.png"><link rel="apple-touch-icon" href="i192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="versiya" content="2027-01-02-3"><meta name="theme-color" content="#1d4f3f"><meta name="apple-mobile-web-app-title" content="Оқдарё">
 <link rel="stylesheet" href="../qishloq/leaflet/leaflet.css">
 <link rel="preload" href="golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -70,6 +70,8 @@ table{border-collapse:collapse;width:100%}th{position:sticky;top:0;background:#f
 @media(max-width:1000px){#kirish{height:auto;min-height:100%;grid-template-columns:1fr;grid-template-rows:auto 1fr}#kchap{padding:32px 22px}#kman{min-height:300px}#vod{height:70vw;flex:none}#oyna{min-width:0;height:auto}main{grid-template-columns:1fr}main section{order:-1}#k{grid-template-columns:auto 1fr;gap:8px 28px}#kyo{grid-column:1/-1;grid-row:2}#ks{flex-wrap:wrap}#m{height:60vh;flex:none}.ro{max-height:60vh}header{flex-wrap:wrap}}
 dialog{border:1px solid var(--line);border-radius:14px;padding:26px;width:460px;max-width:calc(100% - 32px);color:var(--ink)}dialog::backdrop{background:#0b2033a6}dialog h2{margin:0 0 10px;font-size:19px}dialog ol{margin:0;padding-left:22px;font-size:16px}dialog li{margin-bottom:9px;overflow-wrap:anywhere}dialog p{color:var(--mut)}
 .bel{width:26px;height:26px;padding:3px;vertical-align:-7px;border:1px solid var(--line);border-radius:7px;background:#f4f7f9;color:#1d6a50}#ym{margin:0 0 10px;color:var(--mut)}
+.xavf{background:#fff;color:var(--bad);border:1px solid var(--bad);margin-top:10px}.xavf:hover{background:#fdeceb}#chx{color:var(--bad)}#chx:empty{display:none}
+#uzil{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:24px;background:var(--bg);color:var(--ink)}#uzil b{font-size:22px}#uzil p{margin:0 0 12px;max-width:30ch;font-size:16px;color:var(--mut)}#uzil .asos{width:220px}
 /* ---------- телефонда очилиш анимацияси (раҳбар 1-намунани танлаган) ---------- */
 #m{isolation:isolate}/* Leaflet қатламлари (z-index 1000 гача) ташқарига чиқмасин */
 #salom{position:fixed;inset:0;z-index:5000;overflow:hidden;color:#fff;background:linear-gradient(#1d4f3f,#1d4f3f 12%,#123a2d 45%,#2c6a55);will-change:transform}
@@ -117,7 +119,7 @@ body[data-tab=g] #jad td:nth-child(3){order:-1}body[data-tab=g] #jad td:nth-chil
   e.innerHTML=s+'<div class="xo"></div><div class="ma" role="status" aria-label="Хуш келибсиз! Оқдарё топшириқлар платформасига"><b aria-hidden="true">'+'Хуш келибсиз!'.split(' ').map((w,a)=>`<span style="white-space:nowrap">${[...w].map((c,i)=>`<span style="--i:${i+a*4}">${c}</span>`).join('')}</span>`).join(' ')+'</b><p aria-hidden="true">Оқдарё топшириқлар платформасига</p></div>';
   document.body.appendChild(e);const t0=performance.now();let b=false;
   const ket=()=>{if(b)return;b=true;e.classList.add('ket');window.salomTugadi();setTimeout(()=>e.remove(),560)};e.onclick=ket;
-  const kut=()=>{if(b)return;const t=performance.now()-t0,o=document.getElementById('oyna'),k=document.getElementById('kirish');if(t>2100&&(t>4000||(o&&!o.hidden)||(k&&!k.hidden)))ket();else setTimeout(kut,100)};kut()})();
+  const kut=()=>{if(b)return;const t=performance.now()-t0,o=document.getElementById('oyna'),k=document.getElementById('kirish');if(t>2100&&(t>4000||(o&&!o.hidden)||(k&&!k.hidden)||document.getElementById('uzil')?.hidden===false))ket();else setTimeout(kut,100)};kut()})();
 </script>
 <script src="../qishloq/leaflet/leaflet.js"></script><script src="../qishloq/gsap.min.js"></script><script src="vodiy.js?v=2"></script><script src="vodiy3d.js?v=7"></script>
 <div id="kirish" hidden><div id="kchap"><form id="f">
@@ -127,6 +129,8 @@ body[data-tab=g] #jad td:nth-child(3){order:-1}body[data-tab=g] #jad td:nth-chil
   <button class="asos" id="yb">Код олиш</button><button type="button" class="matn" id="qayta" hidden>Рақамни ўзгартириш</button><p id="kx" role="alert"></p>
   <button type="button" class="matn orn" data-tel="Телефонга дастур қилиб ўрнатиш" hidden>Компьютерга дастур қилиб ўрнатиш</button>
 </form><p class="avt">Муаллиф: Тимур Рахмонов</p></div><div id="kman"></div></div>
+<dialog id="chd" aria-labelledby="cht"><h2 id="cht">Чиқиш</h2><button type="button" class="asos" id="ch1">Шу қурилмадан чиқиш</button><button type="button" class="asos xavf" id="ch2">Ҳамма қурилмадан чиқиш</button><p>Телефонингиз йўқолса, иккинчисини босинг: сизнинг номингиз билан кирилган ҳамма телефон ва компьютер ёпилади, шу қурилма ҳам. Кейин код билан қайта кирасиз.</p><p id="chx" role="alert"></p><form method="dialog"><button class="matn">Бекор қилиш</button></form></dialog>
+<div id="uzil" role="status" hidden><b>Интернет йўқ</b><p>Уланиши билан дастур ўзи очилади. Код сўралмайди.</p><button type="button" class="asos" id="uzq">Қайта уриниш</button></div>
 <dialog id="yor" aria-labelledby="yt"><h2 id="yt">Дастур қилиб ўрнатиш</h2><p id="ym" hidden></p><ol id="yl"></ol><p id="yi">Менюда бундай банд бўлмаса, дастур аввал ўрнатилган бўлиши мумкин: «Пуск»га «Оқдарё» деб ёзиб кўринг.</p><form method="dialog"><button class="asos">Тушунарли</button></form></dialog>
 <div id="oyna" hidden>
   <header><h1 id="uy" role="button" tabindex="0" title="Бош саҳифага қайтиш">Оқдарё топшириқ<span class="kom">: бошқарув</span></h1><span id="vaqt" class="num"></span><div class="o"><span id="kim"></span><button class="orn" data-tel="Ўрнатиш" hidden>Дастур қилиб ўрнатиш</button><button id="chiq">Чиқиш</button></div></header>
@@ -149,7 +153,7 @@ const $=i=>document.getElementById(i),URLP='https://yhljeyxcporqienvdjax.supabas
 const POS={nurse:'Патронаж ҳамшира',amaliy:'Амалиётчи ҳамшира',head:'Катта ҳамшира',mudir:'Мудир',oila:'Оила шифокори',ped:'Педиатр',gin:'Гинеколог',ekg:'ЭКГ ҳамшираси',kst:'Кундузги стационар ҳамшираси',muol:'Муолажа ҳамшираси',eml:'Эмлаш ҳамшираси',ster:'Стерилизация ҳамшираси',doya:'Доя',pedh:'Педиатр ҳамшираси'},ORD=Object.fromEntries(['mudir','head','gin','ped','oila','pedh','ekg','kst','muol','eml','ster','doya','amaliy','nurse'].map((r,i)=>[r,i]));
 const SN=['Очмаган','Бажармаган','Бажарган','Топшириқ йўқ'],GN=['Тўлиқ','Қисман','Ёқмаган','Розилик йўқ','Таътилда'],GS=[2,1,0,3,3];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),soat=v=>new Date(new Date(v).getTime()+18e6).toISOString().slice(11,16),sana=k=>k.split('-').reverse().join('.'),mud=n=>n<60?n+' дақ':(n/60|0)+' соат'+(n%60?' '+n%60+' дақ':''),tz=s=>String(s??'').replace(/\./g,' ').replace(/\s+/g,' ').trim();
-/* ўрнатилган дастурда ойна ёпилса ҳам 12 соат ичида код сўралмайди; оддий браузерда ойна ёпилгунча */
+/* телефонга ўрнатилган дастур: кириш 30 кун, ҳар очилганда узаяди (раҳбар қарори); компьютердаги дастурда 12 соат; оддий браузерда ойна ёпилгунча */
 const dast=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,OMB=()=>dast?localStorage:sessionStorage;
 const ol=k=>{try{return OMB().getItem(k)}catch(e){return null}},qoy=(k,v)=>{try{v==null?OMB().removeItem(k):OMB().setItem(k,v)}catch(e){}};
 let tok=ol('p_tok'),S,G,J,op=0,k=null,tab='d',ts='',kunT='',fl='',map,qat,joyO=false;
@@ -200,10 +204,13 @@ const kirishga=x=>{tok=null;qoy('p_tok',null);$('oyna').hidden=true;$('ong').inn
 const qadam=n=>{$('b1').hidden=n!=1;$('b2').hidden=$('qayta').hidden=n!=2;$('tel').required=n==1;$('yb').textContent=n==1?'Код олиш':'Кириш';$('yb').disabled=false;$('kod').value='';$(n==1?'tel':'kod').focus()};
 $('f').onsubmit=async e=>{e.preventDefault();$('kx').textContent='';$('yb').disabled=true;
   try{if(!$('b1').hidden){tel=$('tel').value;await sor({act:'kod',tel});qadam(2);$('kx').textContent=''}
-    else{const d=await sor({act:'kir',tel,kod:$('kod').value.trim()});tok=d.tok;qoy('p_tok',tok);och(d)}}
+    else{const d=await sor({act:'kir',tel,kod:$('kod').value.trim(),uzoq:!!(dast&&TEL)});tok=d.tok;qoy('p_tok',tok);if(dast)navigator.storage?.persist?.().catch(()=>{});och(d)}}
   catch(x){$('kx').textContent=x.message;$('yb').disabled=false}};
 $('qayta').onclick=()=>{$('kx').textContent='';qadam(1)};
-$('chiq').onclick=()=>{const p=sor({act:'chiq'}).catch(()=>{});p.finally(()=>kirishga())};
+$('chiq').onclick=()=>{$('chx').textContent='';$('chd').showModal()};
+$('ch1').onclick=()=>{$('chd').close();sor({act:'chiq'}).catch(()=>{}).finally(()=>{if(tok)kirishga()})};
+/* ҳамма қурилмадан: сервер тасдиқламагунча «чиқилди» дейилмайди */
+$('ch2').onclick=async()=>{const b=$('ch2');b.disabled=true;try{await sor({act:'chiqall'});$('chd').close();kirishga('Ҳамма қурилмадан чиқилди.')}catch(e){if(!tok)$('chd').close();else $('chx').textContent='Бажарилмади: '+e.message}b.disabled=false};
 
 /* ---------- маълумот ---------- */
 const gh=r=>r.dam?4:r.h?(r.h.m>=Math.max(1,Math.min(480,G.kun==G.bugun?(G.now-Date.parse(G.kun+'T08:00:00+05:00'))/6e4:480))*.85?0:1):r.r==1?2:3;
@@ -302,7 +309,10 @@ $('ts').onchange=()=>{ts=$('ts').value;$('ong').dataset.k='';chiz()};$('hol').on
 $('kun').onchange=async()=>{kunT=$('kun').value;$('jad').innerHTML='<div class="bosh0">Юкланмоқда…</div>';try{await yukG();xato('')}catch(e){xato(e.message)}if(kunT==G?.bugun)kunT='';tabl()};
 /* Excel формула деб ўқимасин */
 $('csv').onclick=()=>{const q=v=>{v=String(v);if(/^[=+\-@]/.test(v)&&!/^\+?\d+$/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+CSV.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv'}));a.download=`${tab=='g'?'GPS_'+G.kun:'Topshiriq_'+S.day}${op?'_'+op+'-OP':''}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-tok?sor({act:'men'}).then(och).catch(e=>{if(tok){kirishga(e.message)}}):kirishga();
+/* интернет ёки сервер узилса, калит ўчирилмайди (акс ҳолда код қайта сўраларди): ўзи қайта уринади */
+let utm;const boshla=()=>{clearTimeout(utm);if(!tok)return;sor({act:'men'}).then(d=>{$('uzil').hidden=true;return och(d)}).catch(()=>{if(!tok){$('uzil').hidden=true;return}if(!$('oyna').hidden)return;$('uzil').hidden=false;utm=setTimeout(boshla,4000)})};
+$('uzq').onclick=boshla;addEventListener('online',()=>{if(!$('uzil').hidden)boshla()});
+tok?boshla():kirishga();
 </script>
 </body>
 </html>
