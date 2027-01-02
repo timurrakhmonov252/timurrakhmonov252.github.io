@@ -249,7 +249,7 @@ const tick=(dt,t)=>{time+=dt;U.t.value=t;
 
 /* ---- цикл, сифат ---- */
 let run=true,raf=0,tp=0,ft=[],tq=0;
-let nf=0;const loop=tm=>{if(TEST&&nf>=4){if(nf==4){nf++;const im=new Image();im.src=cv.toDataURL();const r=cv.getBoundingClientRect();im.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;z-index:5`;document.body.appendChild(im)}return}raf=requestAnimationFrame(loop);if(!run)return;nf++;const dt=Math.min(.05,(tm-tp)/1000||.016);tp=tm;
+let nf=0;const loop=tm=>{if(TEST&&nf>=4){if(nf==4){nf++;const im=new Image();im.src=cv.toDataURL();const r=cv.getBoundingClientRect();im.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;z-index:5`;document.body.appendChild(im)}return}raf=requestAnimationFrame(loop);if(!run)return;nf++;const dt=Math.max(.001,Math.min(.05,(tm-tp)/1000||.016));tp=tm;
   tick(dt,tm/1000);R.render(S,cam);
   ft.push(dt);if(ft.length>90){const av=ft.reduce((a,b)=>a+b,0)/ft.length;ft=[];
     if(av>.042&&!TEST){if(pr>1){pr=1;sm=1024;setQ();resize()}else if(R.shadowMap.enabled&&sm>1024){sm=1024;setQ()}else if(R.shadowMap.enabled&&av>.06){R.shadowMap.enabled=false;sun.castShadow=false;world.traverse(n=>{if(n.material)n.material.needsUpdate=true})}}}};
@@ -274,7 +274,7 @@ window.V3_dbg=TEST?{S,cam,R,set:(f,t)=>{fasl=f;tun=t;build()}}:0;
 return{
   yangi(l,op,kalit){l.forEach(d=>{const e=oldB[d.i];if(e&&e.k===kalit&&d.b>e.b&&introT>=99)popup(d.i-1,d.b-e.b);oldB[d.i]={b:d.b,k:kalit};D[d.i]=d});const yo=selOp;selOp=op||0;badgeAll();if(yo!==selOp){fly();buildStaff()}},
   xodim(l,kk){const had=staffD.length;staffD=l||[];staffK=kk||null;if(selOp&&!had&&staffD.length)fly();buildStaff()},
-  pauza(x){if(x==!run)return;run=!x;if(!run)cancelAnimationFrame(raf);else{tp=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}},
+  pauza(x){if(x==!run)return;run=!x;if(!run)cancelAnimationFrame(raf);else{tp=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}},
   kirish(){if(!TEST)introT=0},
   fasl(x){if(PAL[x]){fasl=x;build()}}
 }}
