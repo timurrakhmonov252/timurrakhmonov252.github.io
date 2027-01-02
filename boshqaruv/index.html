@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="i192.png"><link rel="apple-touch-icon" href="i192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d4f3f"><meta name="apple-mobile-web-app-title" content="Оқдарё">
-<link rel="stylesheet" href="../qishloq/leaflet/leaflet.css"><script src="../qishloq/leaflet/leaflet.js"></script><script src="../qishloq/gsap.min.js"></script><script src="vodiy.js?v=2"></script><script src="vodiy3d.js?v=5"></script>
+<link rel="stylesheet" href="../qishloq/leaflet/leaflet.css"><script src="../qishloq/leaflet/leaflet.js"></script><script src="../qishloq/gsap.min.js"></script><script src="vodiy.js?v=2"></script><script src="vodiy3d.js?v=6"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
 <style>
 :root{--ink:#14283c;--mut:#5a6d80;--line:#d9e1e8;--bg:#eef2f5;--card:#fff;--navy:#1d4f3f;--ok:#17804f;--warn:#b87400;--bad:#c23b32;--no:#8a9bab;--sel:#e3efe4}
@@ -66,6 +66,7 @@ table{border-collapse:collapse;width:100%}th{position:sticky;top:0;background:#f
 .leaflet-container{font:13px "Golos Text",Arial,sans-serif}.pn span{display:block;background:#fff;border:2px solid var(--navy);border-radius:7px;padding:0 6px;font-weight:700;white-space:nowrap;width:max-content;transform:translate(-50%,-50%)}
 @media(max-width:1000px){#kirish{height:auto;min-height:100%;grid-template-columns:1fr;grid-template-rows:auto 1fr}#kchap{padding:32px 22px}#kman{min-height:300px}#vod{height:70vw;flex:none}#oyna{min-width:0;height:auto}main{grid-template-columns:1fr}main section{order:-1}#k{grid-template-columns:auto 1fr;gap:8px 28px}#kyo{grid-column:1/-1;grid-row:2}#ks{flex-wrap:wrap}#m{height:60vh;flex:none}.ro{max-height:60vh}header{flex-wrap:wrap}}
 dialog{border:1px solid var(--line);border-radius:14px;padding:26px;width:460px;max-width:calc(100% - 32px);color:var(--ink)}dialog::backdrop{background:#0b2033a6}dialog h2{margin:0 0 10px;font-size:19px}dialog ol{margin:0;padding-left:22px;font-size:16px}dialog li{margin-bottom:9px;overflow-wrap:anywhere}dialog p{color:var(--mut)}
+.bel{width:26px;height:26px;padding:3px;vertical-align:-7px;border:1px solid var(--line);border-radius:7px;background:#f4f7f9;color:#1d6a50}#ym{margin:0 0 10px;color:var(--mut)}
 /* ---------- телефон: пастда меню, битта устун ---------- */
 .mob{display:none!important}
 @media(max-width:760px),(max-height:500px) and (pointer:coarse){
@@ -86,6 +87,8 @@ body[data-tab=t] #jad td:nth-child(5){order:-1}body[data-tab=t] #jad td:nth-chil
 body[data-tab=g] #jad td:nth-child(3){order:-1}body[data-tab=g] #jad td:nth-child(1)::after{content:"-ОП"}body[data-tab=g] #jad td:nth-child(n+4):empty{display:none}body[data-tab=g] #jad td:nth-child(n+4)::before{content:attr(data-h) ": "}
 .kom{display:none}#yol iframe{padding:0}#tip{display:none}#yor{width:calc(100vw - 24px)}
 }
+@media(max-width:350px){#tab button{font-size:11px}#kb b{font-size:28px}header h1{font-size:14px}header button{padding:0 8px;font-size:13px}#ks button{font-size:11px}}
+@media(max-height:620px) and (max-width:760px){#yq{display:none}}
 @media(max-height:500px) and (pointer:coarse){#k{display:none}#tab button{height:45px}#oyna{padding-bottom:calc(46px + env(safe-area-inset-bottom))}#tab svg{display:none}}
 </style>
 </head>
@@ -97,7 +100,7 @@ body[data-tab=g] #jad td:nth-child(3){order:-1}body[data-tab=g] #jad td:nth-chil
   <button class="asos" id="yb">Код олиш</button><button type="button" class="matn" id="qayta" hidden>Рақамни ўзгартириш</button><p id="kx" role="alert"></p>
   <button type="button" class="matn orn" data-tel="Телефонга дастур қилиб ўрнатиш" hidden>Компьютерга дастур қилиб ўрнатиш</button>
 </form><p class="avt">Муаллиф: Тимур Рахмонов</p></div><div id="kman"></div></div>
-<dialog id="yor" aria-labelledby="yt"><h2 id="yt">Дастур қилиб ўрнатиш</h2><ol id="yl"></ol><p id="yi">Менюда бундай банд бўлмаса, дастур аввал ўрнатилган бўлиши мумкин: «Пуск»га «Оқдарё» деб ёзиб кўринг.</p><form method="dialog"><button class="asos">Тушунарли</button></form></dialog>
+<dialog id="yor" aria-labelledby="yt"><h2 id="yt">Дастур қилиб ўрнатиш</h2><p id="ym" hidden></p><ol id="yl"></ol><p id="yi">Менюда бундай банд бўлмаса, дастур аввал ўрнатилган бўлиши мумкин: «Пуск»га «Оқдарё» деб ёзиб кўринг.</p><form method="dialog"><button class="asos">Тушунарли</button></form></dialog>
 <div id="oyna" hidden>
   <header><h1 id="uy" role="button" tabindex="0" title="Бош саҳифага қайтиш">Оқдарё топшириқ<span class="kom">: бошқарув</span></h1><span id="vaqt" class="num"></span><div class="o"><span id="kim"></span><button class="orn" data-tel="Ўрнатиш" hidden>Дастур қилиб ўрнатиш</button><button id="chiq">Чиқиш</button></div></header>
   <div><div id="xat" role="alert" hidden></div><div id="k" class="num"><div id="kb"><b>0</b><span></span></div>
@@ -106,7 +109,7 @@ body[data-tab=g] #jad td:nth-child(3){order:-1}body[data-tab=g] #jad td:nth-chil
   <main>
     <aside id="chap"><div class="bosh"><h2>20 та ОП</h2><select id="tar" aria-label="Тартиблаш"><option value="op">Рақами бўйича</option><option value="past">Орқадагилар аввал</option></select></div><div class="ro num" id="opl"></div></aside>
     <section>
-      <div class="bosh"><div class="tab" role="tablist" id="tab"><button role="tab" data-t="d"><svg class="mob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3zM12 10v6M9 13h6"/></svg>Туман</button><button role="tab" data-t="o" class="mob"><svg class="mob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>ОПлар</button><button role="tab" data-t="x"><svg class="mob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 8v4M10 10h4"/></svg>Харита</button><button role="tab" data-t="t"><svg class="mob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v17H5zM9 11l2 2 4-4"/></svg>Топшириқлар</button><button role="tab" data-t="g"><svg class="mob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z"/></svg><span>GPS<span class="kom"> назорати</span></span></button></div><span style="flex:1"></span><button class="t mob" id="bt" hidden></button>
+      <div class="bosh"><div class="tab" role="tablist" id="tab"><button role="tab" data-t="d"><svg class="mob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3zM12 10v6M9 13h6"/></svg>Туман</button><button role="tab" data-t="o" class="mob"><svg class="mob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>ОПлар</button><button role="tab" data-t="x"><svg class="mob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 8v4M10 10h4"/></svg>Харита</button><button role="tab" data-t="t"><svg class="mob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v17H5zM9 11l2 2 4-4"/></svg>Топшириқ<span class="kom">лар</span></button><button role="tab" data-t="g"><svg class="mob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z"/></svg><span>GPS<span class="kom"> назорати</span></span></button></div><span style="flex:1"></span><button class="t mob" id="bt" hidden></button>
         <select id="ts" aria-label="Топшириқ" style="max-width:260px" hidden></select><select id="kun" aria-label="Кун" hidden></select><select id="hol" aria-label="Ҳолат" hidden></select><button class="t" id="csv" hidden>Excel<span class="kom"> учун юклаш</span></button></div>
       <div id="yol" hidden></div><div id="vod"></div><div id="vx"></div><div id="m"></div><div id="mx"></div><div class="ro num" id="jad" hidden></div>
     </section>
@@ -129,18 +132,34 @@ const api=(fn,body)=>sor({act:'api',fn,body});
 window.panelPost=(fn,body)=>api('patronaj-'+fn,body);
 
 /* ---------- ўрнатиш ---------- */
-const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),TEL=IOS||/Android/i.test(UA);if(TEL)document.querySelectorAll('.orn').forEach(b=>b.textContent=b.dataset.tel);
+const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),TEL=IOS||/Android/i.test(UA);
+/* телефон тури: фақат шу қурилмада ишлатилади, серверга юборилмайди. iPhone моделини Apple сайтга айтмайди */
+let MOD='';
+const nomi=m=>/^SM-/i.test(m)?"Samsung "+m:m;
+if(TEL&&!IOS){const m=(UA.match(/Android [\d.]+; ([^;)]+?)(?: Build|\)|;)/)||[])[1]||'';if(m.length>1)MOD=nomi(m);
+  navigator.userAgentData?.getHighEntropyValues?.(['model']).then(d=>{if(d.model)MOD=nomi(d.model)}).catch(()=>{})}
+document.documentElement.classList.add(IOS?'ios':TEL?'android':'komp');
+if(TEL)document.querySelectorAll('.orn').forEach(b=>b.textContent=b.dataset.tel);
 let orn;const ornK=x=>document.querySelectorAll('.orn').forEach(b=>b.hidden=!x);ornK(!dast);
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();orn=e});addEventListener('appinstalled',()=>{orn=null;ornK(false);$('yor').close?.()});
 /* браузер ўзи ўрнатмаса, шу браузернинг менюсидаги йўли кўрсатилади */
 const yorq=()=>{const u=navigator.userAgent,M='https://timurrakhmonov252.github.io/boshqaruv/';
   const tg=/Telegram/i.test(u)||!!window.TelegramWebview||!!window.TelegramWebviewProxy;
-  if(TEL)$('yi').textContent=IOS?'Бош экрандаги «Оқдарё бошқарув» белгисини очиб, код билан бир марта киринг.':'Тайёр бўлгач, бош экранда «Оқдарё бошқарув» белгиси чиқади. Чиқмаса, дастурлар рўйхатидан қидиринг.';
-  const nx=`<button type="button" class="matn" id="nus">Манзилни нусхалаш</button>`;
-  const y=IOS?(tg?[`Манзилни нусхаланг: <b>${M}</b> ${nx}`,'<b>Safari</b> ни очиб, шу манзилга киринг.','Пастдаги «Улашиш» (юқорига стрелкали квадрат) тугмасини босинг.','<b>На экран «Домой»</b> (Add to Home Screen) ни танлаб, <b>Добавить</b> ни босинг.']
-      :['«Улашиш» (юқорига стрелкали квадрат) тугмасини босинг. У кўринмаса, аввал <b>⋯</b> ни босинг.','Рўйхатни пастга суриб, <b>На экран «Домой»</b> (Add to Home Screen) ни танланг.','<b>Добавить</b> (Add) ни босинг.'])
-    :TEL?(tg||/YaBrowser|OPR\/|Firefox|; wv\)/i.test(u)?[`Манзилни нусхаланг: <b>${M}</b> ${nx}`,'<b>Google Chrome</b> ни очиб, шу манзилга киринг.','«Телефонга дастур қилиб ўрнатиш» тугмасини ўша ерда босинг.']
-      :['Браузер менюсини очинг (Chrome’да юқори ўнгдаги <b>⋮</b>).','<b>Добавить на главный экран</b> ёки <b>Установить приложение</b> ни танланг.','<b>Установить</b> ни босинг.'])
+  const B=(d,t)=>`<svg class="bel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="${t}">${d}</svg>`;
+  const ul=B('<path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/>','Улашиш белгиси'),qo=B('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>','Қўшиш белгиси'),n3=B('<path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="4"/>','Уч нуқта'),g3=B('<path d="M5 12v.01M12 12v.01M19 12v.01" stroke-width="4"/>','Уч нуқта'),ch=B('<path d="M4 6h16M4 12h16M4 18h16"/>','Уч чизиқ');
+  const nx=`<button type="button" class="matn" id="nus">Манзилни нусхалаш</button>`,UY='<b>На экран «Домой»</b> (Add to Home Screen)';
+  if(TEL){$('yt').textContent=IOS?(/iPad|Macintosh/.test(u)?'iPad’га ўрнатиш':'iPhone’га ўрнатиш'):'Android телефонга ўрнатиш';
+    $('ym').hidden=!MOD;$('ym').textContent=MOD?'Телефонингиз: '+MOD:'';
+    $('yi').textContent=IOS?'Кейин бош экрандаги «Оқдарё» белгисини очиб, код билан бир марта киринг.':'Тайёр бўлгач, бош экранда «Оқдарё бошқарув» белгиси чиқади. Чиқмаса, дастурлар рўйхатидан қидиринг.'}
+  const sv=+(u.match(/Version\/(\d+)/)||[])[1]||0,chr=/CriOS/.test(u),boshqa=/FxiOS|EdgiOS|OPiOS|OPT\/|YaBrowser|GSA\//.test(u);
+  const y=IOS?(tg||boshqa?[`Манзилни нусхаланг: <b>${M}</b> ${nx}`,'<b>Safari</b> ни очиб, шу манзилга киринг.','«Ўрнатиш» тугмасини ўша ерда яна босинг, қолган қадамларни кўрсатади.']
+      :chr?[`Юқори ўнгда, манзил ёнидаги ${ul} ни босинг.`,`Рўйхатни пастга суриб, ${qo} ${UY} ни танланг.`,'<b>Добавить</b> (Add) ни босинг.']
+      :sv>=26?[`Пастда, ўнгдаги ${g3} ни босинг.`,`${ul} <b>Поделиться</b> (Share) ни танланг.`,`Рўйхатни пастга суриб, ${qo} ${UY} ни танланг. Кўринмаса, аввал <b>Ещё</b> (More) ни босинг.`,'<b>Добавить</b> (Add) ни босинг.']
+      :[`Экран пастидаги ${ul} ни босинг.`,`Рўйхатни пастга суриб, ${qo} ${UY} ни танланг.`,'Юқори ўнгдаги <b>Добавить</b> (Add) ни босинг.'])
+    :TEL?(tg||/YaBrowser|OPR\/|MiuiBrowser|HuaweiBrowser|UCBrowser|; wv\)/i.test(u)?[`Манзилни нусхаланг: <b>${M}</b> ${nx}`,'<b>Google Chrome</b> ни очиб, шу манзилга киринг.','«Ўрнатиш» тугмасини ўша ерда яна босинг.']
+      :/SamsungBrowser/.test(u)?[`Пастдаги ${ch} ни босинг.`,'<b>Добавить страницу на</b> (Add page to) ни танланг.','<b>Главный экран</b> (Home screen), кейин <b>Добавить</b> ни босинг.']
+      :/Firefox/.test(u)?[`${n3} менюни очинг.`,'<b>Установить</b> ёки <b>Добавить на домашний экран</b> ни танланг.','<b>Добавить</b> ни босинг.']
+      :[`Юқори ўнгдаги ${n3} ни босинг.`,'<b>Добавить на главный экран</b> ёки <b>Установить приложение</b> ни танланг.','<b>Установить</b> ни босинг.'])
     :/YaBrowser|OPR\/|Firefox|TelegramBot|Telegram/i.test(u)?['Бу браузер дастур қилиб ўрната олмаслиги мумкин.','Windows’даги <b>Microsoft Edge</b> ёки <b>Google Chrome</b> ни очинг.',`Манзилни ёзинг: <b>${M}</b>`,'Шу тугмани ўша ерда босинг.']
     :/Edg\//.test(u)?['Юқори ўнгдаги <b>⋯</b> ни босинг.','<b>Приложения</b> (Apps) ни танланг.','<b>Установить этот сайт как приложение</b> (Install this site as an app) ни босинг.']
     :/Chrome\//.test(u)?['Юқори ўнгдаги <b>⋮</b> ни босинг.','<b>Транслировать, сохранить и поделиться</b> (Cast, save, and share) ни танланг.','<b>Установить страницу как приложение</b> (Install page as app) ни босинг.']

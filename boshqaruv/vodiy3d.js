@@ -47,7 +47,9 @@ const hemi=new T.HemisphereLight(0xffffff,0x888888,1),sun=new T.DirectionalLight
 sun.castShadow=true;{const c=sun.shadow.camera;c.left=-100;c.right=100;c.top=80;c.bottom=-80;c.near=1;c.far=520}sun.shadow.bias=-.0004;sun.shadow.normalBias=.04;
 S.add(hemi,sun);let world=new T.Group();S.add(world);
 const U={t:{value:0}};
-let tor=el.clientWidth>0&&el.clientWidth<600;let pr=Math.min(devicePixelRatio||1,tor?2:1.5),sm=tor?1024:2048;const setQ=()=>{R.setPixelRatio(pr);sun.shadow.mapSize.set(sm,sm);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}};
+let tor=el.clientWidth>0&&el.clientWidth<600;let pr=Math.min(devicePixelRatio||1,tor?2:1.5),sm=tor?1024:2048;
+/* кучсиз телефон (хотираси 3 ГБ гача): бошиданоқ енгил режим */
+if(tor&&navigator.deviceMemory&&navigator.deviceMemory<=3){pr=Math.min(pr,1.25);R.shadowMap.enabled=false}const setQ=()=>{R.setPixelRatio(pr);sun.shadow.mapSize.set(sm,sm);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}};
 
 /* ---- ёрдамчилар ---- */
 let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*rnd(),pick=a=>a[rnd()*a.length|0];
