@@ -7,9 +7,12 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="i192.png"><link rel="apple-touch-icon" href="i192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d4f3f"><meta name="apple-mobile-web-app-title" content="Оқдарё">
-<link rel="stylesheet" href="../qishloq/leaflet/leaflet.css"><script src="../qishloq/leaflet/leaflet.js"></script><script src="../qishloq/gsap.min.js"></script><script src="vodiy.js?v=2"></script><script src="vodiy3d.js?v=7"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../qishloq/leaflet/leaflet.css">
+<link rel="preload" href="golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Golos Text";font-weight:400 900;font-display:swap;src:url(golos-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";font-weight:400 900;font-display:swap;src:url(golos-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"Golos Text";font-weight:400 900;font-display:swap;src:url(golos-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--ink:#14283c;--mut:#5a6d80;--line:#d9e1e8;--bg:#eef2f5;--card:#fff;--navy:#1d4f3f;--ok:#17804f;--warn:#b87400;--bad:#c23b32;--no:#8a9bab;--sel:#e3efe4}
 *{box-sizing:border-box}html,body{height:100%;margin:0}body{font:14px/1.4 "Golos Text","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #2f7fc1;outline-offset:1px}[hidden]{display:none!important}
@@ -67,6 +70,12 @@ table{border-collapse:collapse;width:100%}th{position:sticky;top:0;background:#f
 @media(max-width:1000px){#kirish{height:auto;min-height:100%;grid-template-columns:1fr;grid-template-rows:auto 1fr}#kchap{padding:32px 22px}#kman{min-height:300px}#vod{height:70vw;flex:none}#oyna{min-width:0;height:auto}main{grid-template-columns:1fr}main section{order:-1}#k{grid-template-columns:auto 1fr;gap:8px 28px}#kyo{grid-column:1/-1;grid-row:2}#ks{flex-wrap:wrap}#m{height:60vh;flex:none}.ro{max-height:60vh}header{flex-wrap:wrap}}
 dialog{border:1px solid var(--line);border-radius:14px;padding:26px;width:460px;max-width:calc(100% - 32px);color:var(--ink)}dialog::backdrop{background:#0b2033a6}dialog h2{margin:0 0 10px;font-size:19px}dialog ol{margin:0;padding-left:22px;font-size:16px}dialog li{margin-bottom:9px;overflow-wrap:anywhere}dialog p{color:var(--mut)}
 .bel{width:26px;height:26px;padding:3px;vertical-align:-7px;border:1px solid var(--line);border-radius:7px;background:#f4f7f9;color:#1d6a50}#ym{margin:0 0 10px;color:var(--mut)}
+/* ---------- телефонда очилиш анимацияси (раҳбар 1-намунани танлаган) ---------- */
+#salom{position:fixed;inset:0;z-index:100;overflow:hidden;color:#fff;background:linear-gradient(#1d4f3f,#1d4f3f 12%,#123a2d 45%,#2c6a55);will-change:transform}
+#salom i{position:absolute;top:-5%;background:#fff;border-radius:50%;animation:s-yog linear infinite;will-change:transform}@keyframes s-yog{to{transform:translate(22px,112vh) rotate(300deg)}}
+#salom .xo{position:absolute;left:50%;top:27%;width:104px;height:104px;margin-left:-52px;border-radius:30px;background:#fff;animation:s-sak .55s cubic-bezier(.2,1.5,.4,1) both}#salom .xo::before,#salom .xo::after{content:"";position:absolute;background:#c23b32;border-radius:7px;left:50%;top:50%;transform:translate(-50%,-50%)}#salom .xo::before{width:62px;height:22px}#salom .xo::after{width:22px;height:62px}@keyframes s-sak{from{transform:scale(0) rotate(-90deg)}}
+#salom div.ma{position:absolute;left:0;right:0;top:27%;margin-top:136px;text-align:center;padding:0 16px}#salom b{display:block;font-size:clamp(32px,10.5vw,46px);line-height:1.1;font-weight:700;letter-spacing:-.02em}#salom b span span{display:inline-block;animation:s-tush .5s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(.35s + var(--i)*.05s)}@keyframes s-tush{from{transform:translateY(-46px) rotate(-12deg);opacity:0}}#salom p{margin:10px 0 0;font-size:18px;font-weight:500;animation:s-chiq .5s 1.05s both}@keyframes s-chiq{from{opacity:0;transform:translateY(14px)}}
+#salom.ket{transition:transform .5s cubic-bezier(.6,0,.3,1);transform:translateY(-102%)}
 /* ---------- телефон: пастда меню, битта устун ---------- */
 .mob{display:none!important}
 @media(max-width:760px),(max-height:500px) and (pointer:coarse){
@@ -93,6 +102,18 @@ body[data-tab=g] #jad td:nth-child(3){order:-1}body[data-tab=g] #jad td:nth-chil
 </style>
 </head>
 <body>
+<script>
+/* очилиш анимацияси: фақат телефонда, 2 сонияча; маълумот шу пайтда орқада юкланади, босилса дарров ўтади */
+(()=>{const q=x=>matchMedia(x).matches;window.salomTugadi=()=>{};
+  if(!q('(pointer:coarse)')||!q('(max-width:760px),(max-height:500px)')||q('(prefers-reduced-motion:reduce)'))return;
+  const m=new Date().getMonth(),f=m==11||m<2?['#fff','50%']:m<5?['#ffc2d6','80% 10%']:m<8?['#ffe08a','50%']:['#f0a04b','80% 10%'],e=document.createElement('div');e.id='salom';
+  let s='';for(let i=0;i<40;i++){const r=(f[1]=='50%'?2:6)+Math.random()*5;s+=`<i style="left:${Math.random()*100}%;width:${r}px;height:${r}px;background:${f[0]};border-radius:${f[1]};opacity:${.35+Math.random()*.6};animation-duration:${4+Math.random()*5}s;animation-delay:-${Math.random()*9}s"></i>`}
+  e.innerHTML=s+'<div class="xo"></div><div class="ma" role="status" aria-label="Хуш келибсиз! Оқдарё топшириқлар ботига"><b aria-hidden="true">'+'Хуш келибсиз!'.split(' ').map((w,a)=>`<span style="white-space:nowrap">${[...w].map((c,i)=>`<span style="--i:${i+a*4}">${c}</span>`).join('')}</span>`).join(' ')+'</b><p aria-hidden="true">Оқдарё топшириқлар ботига</p></div>';
+  document.body.appendChild(e);const t0=performance.now();let b=false;
+  const ket=()=>{if(b)return;b=true;e.classList.add('ket');window.salomTugadi();setTimeout(()=>e.remove(),560)};e.onclick=ket;
+  const kut=()=>{if(b)return;const t=performance.now()-t0,o=document.getElementById('oyna'),k=document.getElementById('kirish');if(t>2100&&(t>4000||(o&&!o.hidden)||(k&&!k.hidden)))ket();else setTimeout(kut,100)};kut()})();
+</script>
+<script src="../qishloq/leaflet/leaflet.js"></script><script src="../qishloq/gsap.min.js"></script><script src="vodiy.js?v=2"></script><script src="vodiy3d.js?v=7"></script>
 <div id="kirish" hidden><div id="kchap"><form id="f">
   <h1>Оқдарё топшириқ</h1><p>20 та поликлиниканинг кунлик иши битта ойнада. Кириш коди Telegram ботингизга келади.</p>
   <div id="b1"><label for="tel">Телефон рақамингиз ёки Telegram ID</label><input id="tel" inputmode="tel" autocomplete="username" placeholder="90 123 45 67" required></div>
@@ -186,6 +207,7 @@ const yukS=async()=>{S=await api('patronaj-app',{act:'state'})},yukJ=async()=>{J
 let band=false;
 const yangila=async hammasi=>{if(band||!tok)return;band=true;try{const l=[yukJ()];if(hammasi)l.push(yukS(),yukG());const r=await Promise.allSettled(l),x=r.find(q=>q.status=='rejected');xato(x&&tok?x.reason.message:'');if(tok)chiz()}finally{band=false}};
 const och=async d=>{$('kirish').hidden=true;kman?.pauza(true);$('oyna').hidden=false;if(!vod){vod=(window.Vodiy3D||Vodiy)($('vod'),{bos:true,tanla:n=>{if(n||op)tanla(n==op?0:n)},odam:q=>tanlaK(q,op)});vod.kirish()}$('kim').textContent=d.n+(d.l?', '+d.l:'');$('ong').innerHTML='<div class="bosh0">Юкланмоқда…</div>';xarita();await yangila(true)};
+window.salomTugadi=()=>{if(vod&&!$('oyna').hidden)vod.kirish()};
 let n=0;setInterval(()=>{if(!document.hidden&&tok&&!$('oyna').hidden)yangila(++n%3==0)},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tok&&!$('oyna').hidden)yangila(true)});
 setInterval(()=>{const d=new Date(Date.now()+18e6).toISOString();$('vaqt').textContent=sana(d.slice(0,10))+', '+d.slice(11,16)},1000);
