@@ -218,7 +218,7 @@ const buildStaff=()=>{if(staffG){world.remove(staffG);staffG.traverse(n=>{if(n.i
     const f=new T.Group();f.position.set(x,.3,z);const b=new T.Mesh(fgeo.b,fm(SCOL[d.s]));b.position.y=.95;b.castShadow=true;const h=new T.Mesh(fgeo.h,fm(0xf1c9a5));h.position.y=2.0;h.castShadow=true;f.add(b,h);
     if(d.k==staffK){const r=new T.Mesh(fgeo.r,new T.MeshBasicMaterial({color:0xf0a81c,side:T.DoubleSide,transparent:true,opacity:.9}));r.rotation.x=-Math.PI/2;r.position.y=.08;f.add(r)}
     const c=document.createElement('canvas');c.width=300;c.height=96;const k=c.getContext('2d');k.fillStyle='#fff';k.strokeStyle=d.k==staffK?'#f0a81c':'#123a5c';k.lineWidth=d.k==staffK?7:4;rrect(k,4,4,292,88,22);k.fill();k.stroke();k.fillStyle='#123a5c';k.font=`700 30px ${FN}`;k.textAlign='center';k.textBaseline='middle';let t=nomQ(d.n);while(k.measureText(t).width>270&&t.length>4)t=t.slice(0,-2);k.fillText(t,150,30);k.fillStyle='#5a6b7b';k.font=`500 21px ${FN}`;let r2=String(d.r||'');while(k.measureText(r2).width>270&&r2.length>4)r2=r2.slice(0,-2);k.fillText(r2,150,57);{const ts=(d.t||[]).slice(0,8),gp=34,x0=150-(ts.length-1)*gp/2;ts.forEach((st,j)=>{k.beginPath();k.arc(x0+j*gp,79,12,0,7);k.fillStyle='#'+(SCOL[st]??SCOL[3]).toString(16).padStart(6,'0');k.fill();k.lineWidth=2;k.strokeStyle='#fff';k.stroke()})}
-    const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;const sp=new T.Sprite(new T.SpriteMaterial({map:tx,transparent:true}));sp.scale.set(4.0,1.28,1);sp.position.set(0,3.3+slot*(tor?1.55:1.3),0);sp.renderOrder=9;f.add(sp);
+    const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;const sp=new T.Sprite(new T.SpriteMaterial({map:tx,transparent:true}));sp.scale.set(4.0,1.28,1);sp.position.set(0,3.3+slot*(tor?2.25:1.3),0);sp.renderOrder=9;sp.userData.k=d.k;f.add(sp);hit.push(sp);
     const hb=new T.Mesh(new T.BoxGeometry(2.3,3.4,2.3),new T.MeshBasicMaterial({visible:false}));hb.position.y=1.7;hb.userData.k=d.k;f.add(hb);hit.push(hb);
     g.add(f);FIG.push({f,ph:i*.7,s:d.s})})};
 
@@ -260,7 +260,7 @@ let nf=0;const loop=tm=>{if(TEST&&nf>=4){if(nf==4){nf++;const im=new Image();im.
 
 /* ---- сичқонча ва тегиш ---- */
 const rc=new T.Raycaster(),nd=new T.Vector2();
-const pickH=e=>{const r=cv.getBoundingClientRect();nd.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));rc.setFromCamera(nd,cam);const h=rc.intersectObjects(hit,false);return h.length?h[0].object.userData:null};
+const pickH=e=>{const r=cv.getBoundingClientRect();nd.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));rc.setFromCamera(nd,cam);const h=rc.intersectObjects(selOp?hit.filter(q=>q.userData.k||(!tor&&q.visible)):hit,false),y=h.find(q=>q.object.isSprite&&q.object.userData.k)||h[0];return y?y.object.userData:null};
 let dn=null,mv=0;const PT=new Map();let pin=null;
 const zmin=()=>selOp?(tor?.08:.18):(tor?.25:.55);
 const surish=(dx,dy)=>{const u=2*Math.tan(HF/2)*D0*cm.zm/W;ctrT.x-=dx*u;ctrT.z-=dy*u/Math.sin(cm.el*Math.PI/180);
@@ -272,11 +272,12 @@ cv.addEventListener('pointermove',e=>{lastAct=performance.now()/1000;if(PT.has(e
   if(pin&&PT.size>1){const[a,b]=[...PT.values()];ct.zm=cm.zm=Math.max(zmin(),Math.min(1.3,pin.z*pin.d/(Math.hypot(a.x-b.x,a.y-b.y)||1)));return}
   if(dn){const dx=e.clientX-dn.x,dy=e.clientY-dn.y;mv=Math.max(mv,Math.hypot(dx,dy));if(mv>(dn.b?9:5)){if(dn.b)surish(e.clientX-dn.lx,e.clientY-dn.ly);else{ct.az=Math.max(-40,Math.min(40,dn.az-dx*.22));ct.el=Math.max(32,Math.min(72,dn.el+dy*.18))}}dn.lx=e.clientX;dn.ly=e.clientY}
   else if(e.pointerType=='mouse'){const h=pickH(e),n=h&&h.op||0;if(n!=hov){hov=n;dimAll()}cv.style.cursor=h?'pointer':'grab'}});
-const qoyv=e=>{PT.delete(e.pointerId);if(PT.size<2)pin=null};
+let tanBos=null;const qoyv=e=>{PT.delete(e.pointerId);if(PT.size<2)pin=null};
 cv.addEventListener('pointercancel',e=>{qoyv(e);dn=null});
-cv.addEventListener('pointerup',e=>{qoyv(e);const was=dn&&mv<=(dn.b?9:5),bq=dn&&dn.b;dn=null;cv.style.cursor=hov?'pointer':'grab';if(was){const h=pickH(e);e.stopPropagation();if(h&&h.k)o.odam&&o.odam(h.k);else if(bq&&selOp)return;else o.tanla&&o.tanla(h?h.op:0)}});
+cv.addEventListener('pointerup',e=>{qoyv(e);const was=dn&&mv<=(dn.b?9:5),bq=dn&&dn.b;dn=null;cv.style.cursor=hov?'pointer':'grab';tanBos=was?()=>{const h=pickH(e);if(h&&h.k)o.odam&&o.odam(h.k);else if(bq&&selOp)return;else o.tanla&&o.tanla(h?h.op:0)}:null});
 cv.addEventListener('pointerleave',()=>{if(hov){hov=0;dimAll()}});
-cv.addEventListener('click',e=>e.stopPropagation());
+/* танлов click'да: pointerup'да қилинса, ўша босиш янги чиққан карта тугмасига ҳам тушади */
+cv.addEventListener('click',e=>{e.stopPropagation();const f=tanBos;tanBos=null;f&&f()});
 cv.addEventListener('wheel',e=>{e.preventDefault();lastAct=performance.now()/1000;ct.zm=Math.max(zmin(),Math.min(1.3,ct.zm*Math.exp(e.deltaY*.0012)))},{passive:false});
 cv.addEventListener('dblclick',()=>{if(tor)return fly();Object.assign(ct,cam0);lastAct=performance.now()/1000});
 cv.tabIndex=0;cv.addEventListener('keydown',e=>{if(e.key=='Escape'&&selOp)o.tanla&&o.tanla(0)});
@@ -287,7 +288,7 @@ window.V3_dbg=TEST?{S,cam,R,set:(f,t)=>{fasl=f;tun=t;build()}}:0;
 
 return{
   yangi(l,op,kalit){l.forEach(d=>{const e=oldB[d.i];if(e&&e.k===kalit&&d.b>e.b&&introT>=99)popup(d.i-1,d.b-e.b);oldB[d.i]={b:d.b,k:kalit};D[d.i]=d});const yo=selOp;selOp=op||0;badgeAll();if(yo!==selOp){fly();buildStaff()}},
-  xodim(l,kk){const had=staffD.length;staffD=l||[];staffK=kk||null;if(selOp&&!had&&staffD.length)fly();buildStaff()},
+  xodim(l,kk){const had=staffD.length,yn=kk&&kk!=staffK;staffD=l||[];staffK=kk||null;if(selOp&&!had&&staffD.length)fly();buildStaff();if(tor&&yn&&ich){const i=staffD.findIndex(q=>q.k==kk);if(i>=0)ctrT.z=ich.zb+((i>>2)+.5)*5.2-1}},
   pauza(x){if(x==!run)return;run=!x;if(!run)cancelAnimationFrame(raf);else{tp=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}},
   kirish(){if(!TEST)introT=0},
   fasl(x){if(PAL[x]){fasl=x;build()}}
