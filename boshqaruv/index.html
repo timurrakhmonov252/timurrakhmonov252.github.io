@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="i192.png"><link rel="apple-touch-icon" href="i192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d4f3f">
-<link rel="stylesheet" href="../qishloq/leaflet/leaflet.css"><script src="../qishloq/leaflet/leaflet.js"></script><script src="../qishloq/gsap.min.js"></script><script src="vodiy.js?v=2"></script>
+<link rel="stylesheet" href="../qishloq/leaflet/leaflet.css"><script src="../qishloq/leaflet/leaflet.js"></script><script src="../qishloq/gsap.min.js"></script><script src="vodiy.js?v=2"></script><script src="vodiy3d.js?v=1"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
 <style>
 :root{--ink:#14283c;--mut:#5a6d80;--line:#d9e1e8;--bg:#eef2f5;--card:#fff;--navy:#1d4f3f;--ok:#17804f;--warn:#b87400;--bad:#c23b32;--no:#8a9bab;--sel:#e3efe4}
@@ -39,7 +39,7 @@ aside,section{min-height:0;display:flex;flex-direction:column;background:var(--c
 .op{display:grid;grid-template-columns:58px minmax(40px,1fr) 46px auto;gap:0 10px;align-items:center;flex:1 1 0;min-height:27px;max-height:56px;width:100%;text-align:left;border:0;border-bottom:1px solid #edf1f4;background:none;padding:0 14px}.op:hover{background:#f5f8fa}.op[aria-pressed=true]{background:var(--sel);box-shadow:inset 4px 0 var(--navy)}
 .op b{font-size:15px;white-space:nowrap}.op em{font-style:normal;color:var(--mut);font-size:13px;white-space:nowrap}.op em.gps{font-size:12px;text-align:right}.op[data-op="0"]{grid-template-columns:auto 1fr}.op em.all{grid-column:auto}.bar{height:8px;border-radius:4px;background:#e3e9ee;overflow:hidden;display:flex}.bar i{height:100%}
 .tab{display:flex;gap:4px}.tab button,.bosh .t{white-space:nowrap;flex:none}.tab button{border:0;background:none;height:36px;border-radius:8px;padding:0 14px;font-weight:600;color:var(--mut)}.tab button[aria-selected=true]{background:var(--sel);color:var(--ink)}
-#vod{flex:1;min-height:0;background:#e3e9d6;overflow:hidden}.v-op{cursor:pointer;transition:opacity .25s;outline:0}#vod .v-op:hover .v-tom,#vod .v-op:focus-visible .v-tom,#vod .v-op[aria-pressed=true] .v-tom{fill:#c98212}#vod .v-op:focus-visible .v-yor>rect:first-child,#vod .v-op[aria-pressed=true] .v-yor>rect:first-child{stroke:#123a5c;stroke-opacity:1;stroke-width:3}#vx{padding:7px 14px;color:var(--mut);border-top:1px solid var(--line)}
+#vod{flex:1;min-height:0;background:#e3e9d6;overflow:hidden;position:relative}#vod canvas{position:absolute;left:0;top:0;width:100%;height:100%}.v-op{cursor:pointer;transition:opacity .25s;outline:0}#vod .v-op:hover .v-tom,#vod .v-op:focus-visible .v-tom,#vod .v-op[aria-pressed=true] .v-tom{fill:#c98212}#vod .v-op:focus-visible .v-yor>rect:first-child,#vod .v-op[aria-pressed=true] .v-yor>rect:first-child{stroke:#123a5c;stroke-opacity:1;stroke-width:3}#vx{padding:7px 14px;color:var(--mut);border-top:1px solid var(--line)}
 #m{flex:1;min-height:200px}#mx{padding:7px 14px;color:var(--mut);border-top:1px solid var(--line)}
 table{border-collapse:collapse;width:100%}th{position:sticky;top:0;background:#f4f7f9;text-align:left;font-weight:600;color:var(--mut);padding:9px 12px;border-bottom:1px solid var(--line);z-index:1}td{padding:8px 12px;border-bottom:1px solid #edf1f4;vertical-align:top}tr[data-k]{cursor:pointer}tr[data-k]:hover{background:#f5f8fa}
 .h{display:inline-block;white-space:nowrap;font-weight:600}.h::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:currentColor}.s0{color:var(--bad)}.s1{color:var(--warn)}.s2{color:var(--ok)}.s3{color:var(--no)}
@@ -137,7 +137,7 @@ const xato=e=>{$('xat').hidden=!e;$('xat').textContent=e?`${e} Экрандаг�
 const yukS=async()=>{S=await api('patronaj-app',{act:'state'})},yukJ=async()=>{J=await sor({act:'jonli'})},yukG=async()=>{const d=await api('patronaj-joy',{act:'naz',kun:kunT||undefined});d.rows.forEach(r=>0);G=d};
 let band=false;
 const yangila=async hammasi=>{if(band||!tok)return;band=true;try{const l=[yukJ()];if(hammasi)l.push(yukS(),yukG());const r=await Promise.allSettled(l),x=r.find(q=>q.status=='rejected');xato(x&&tok?x.reason.message:'');if(tok)chiz()}finally{band=false}};
-const och=async d=>{$('kirish').hidden=true;kman?.pauza(true);$('oyna').hidden=false;if(!vod){vod=Vodiy($('vod'),{bos:true});vod.kirish()}$('kim').textContent=d.n+(d.l?', '+d.l:'');$('ong').innerHTML='<div class="bosh0">Юкланмоқда…</div>';xarita();await yangila(true)};
+const och=async d=>{$('kirish').hidden=true;kman?.pauza(true);$('oyna').hidden=false;if(!vod){vod=(window.Vodiy3D||Vodiy)($('vod'),{bos:true,tanla:n=>{if(n||op)tanla(n==op?0:n)},odam:q=>tanlaK(q,op)});vod.kirish()}$('kim').textContent=d.n+(d.l?', '+d.l:'');$('ong').innerHTML='<div class="bosh0">Юкланмоқда…</div>';xarita();await yangila(true)};
 let n=0;setInterval(()=>{if(!document.hidden&&tok&&!$('oyna').hidden)yangila(++n%3==0)},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tok&&!$('oyna').hidden)yangila(true)});
 setInterval(()=>{const d=new Date(Date.now()+18e6).toISOString();$('vaqt').textContent=sana(d.slice(0,10))+', '+d.slice(11,16)},1000);
@@ -165,6 +165,7 @@ const mapr=()=>{if(!J)return;qat.clearLayers();J.opl.forEach(o=>{if(!op||o[0]==o
   const b=JSON.stringify([op,!!l.length]);if(mos!=b){mos=b;const p=l.map(x=>[x.lat,x.lon]).concat(J.opl.filter(o=>!op||o[0]==op).map(o=>[o[1],o[2]]));map.invalidateSize();if(p.length)map.fitBounds(p,{padding:[40,40],maxZoom:15})}};
 const vodr=()=>{if(!S)return;const g={};if(J)J.l.forEach(x=>{if(x.live)g[x.op]=(g[x.op]||0)+1});
   vod.yangi([...Array(20)].map((_,i)=>{const c=sanoq(odam().filter(p=>p.op==i+1));return{i:i+1,b:c[2],o:c[1],x:c[0],j:c[0]+c[1]+c[2],gps:J?.ochiq?g[i+1]||0:0}}),op,ts);
+  vod.xodim&&vod.xodim(op?odam().filter(p=>p.op==op).sort((x,y)=>(ORD[x.r]??99)-(ORD[y.r]??99)||String(x.n).localeCompare(y.n)).map(p=>({k:p.k,n:p.n,r:POS[p.r]||p.r,s:sh(p)})):[],k);
   $('vx').innerHTML='Схема. <span class="h s2">Бажарган</span> &nbsp; <span class="h s1">Бажармаган</span> &nbsp; <span class="h s0">Очмаган</span> &nbsp; '+(J?.ochiq?'Йўлда юрган ҳамшира: шу ОПда GPS ёниқ.':'GPS ҳозир ўчиқ, шунинг учун йўлда ҳамшира йўқ.')};
 $('vod').onclick=e=>{const b=e.target.closest('.v-op'),n=b?+b.dataset.op:0;if(n||op)tanla(n==op?0:n)};$('vod').onkeydown=e=>{if((e.key=='Enter'||e.key==' ')&&e.target.closest('.v-op')){e.preventDefault();$('vod').onclick(e)}};
 const tanlangan=()=>S.people.find(p=>p.k==k);
